@@ -162,7 +162,8 @@
    "nota": "",
    "imagen": "img/05-alba.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/05-alba.glb"
   },
   {
    "ref": "SN-BRUMA",
@@ -186,7 +187,8 @@
    "nota": "",
    "imagen": "img/06-bruma.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/06-bruma.glb"
   },
   {
    "ref": "SN-AURA",
@@ -258,7 +260,8 @@
    "nota": "",
    "imagen": "img/09-marea.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/09-marea.glb"
   },
   {
    "ref": "SN-LAGUNA",
@@ -402,7 +405,8 @@
    "nota": "",
    "imagen": "img/15-punto.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/15-punto.glb"
   },
   {
    "ref": "SN-NUBE",
@@ -595,7 +599,8 @@
    "nota": "",
    "imagen": "img/23-savia.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/23-savia.glb"
   },
   {
    "ref": "SN-GOTA",
@@ -619,7 +624,8 @@
    "nota": "",
    "imagen": "img/24-gota.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/24-gota.glb"
   },
   {
    "ref": "SN-DELTA",
