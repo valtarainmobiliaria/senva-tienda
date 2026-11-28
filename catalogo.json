@@ -114,7 +114,8 @@
    "nota": "",
    "imagen": "img/03-duna.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/03-duna.glb"
   },
   {
    "ref": "SN-ESTELA",
@@ -309,7 +310,8 @@
    "nota": "",
    "imagen": "img/11-veta.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/11-veta.glb"
   },
   {
    "ref": "SN-RONDA",
@@ -480,7 +482,8 @@
    "nota": "",
    "imagen": "img/18-tacto.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/18-tacto.glb"
   },
   {
    "ref": "SN-ISLA",
@@ -504,7 +507,8 @@
    "nota": "",
    "imagen": "img/19-isla.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/19-isla.glb"
   },
   {
    "ref": "SN-ONDA",
@@ -749,7 +753,8 @@
    "nota": "",
    "imagen": "img/29-nexo.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/29-nexo.glb"
   },
   {
    "ref": "SN-ARCO",
