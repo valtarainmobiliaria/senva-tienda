@@ -1,0 +1,19 @@
+name = "tienda-pagos"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+TIENDA_URL = "https://CAMBIAR-POR-LA-DIRECCION-DE-LA-TIENDA"
+# Entorno de PRUEBAS de Redsys. Para cobrar de verdad: https://sis.redsys.es/sis/realizarPago
+REDSYS_URL = "https://sis-t.redsys.es:25443/sis/realizarPago"
+REDSYS_COMERCIO = "CODIGO-DE-COMERCIO-QUE-DA-EL-BANCO"
+REDSYS_TERMINAL = "1"
+AVISO_URL = ""   # dirección de la aplicación web de Apps Script (ver aviso-pedidos.gs)
+
+[[kv_namespaces]]
+binding = "PEDIDOS"
+id = "PEGAR-AQUI-EL-ID-QUE-DEVUELVE: npx wrangler kv namespace create PEDIDOS"
+
+# Secretos (se guardan aparte, nunca aquí ni en un chat):
+#   npx wrangler secret put REDSYS_CLAVE    <- clave SHA-256 del comercio, la da el banco
+#   npx wrangler secret put AVISO_TOKEN     <- una contraseña larga inventada, la misma que en Apps Script

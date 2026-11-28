@@ -1,0 +1,3 @@
+{ "name": "tienda-pagos", "private": true, "type": "module",
+  "scripts": { "test": "node prueba.mjs", "deploy": "wrangler deploy" },
+  "dependencies": { "des.js": "^1.1.0" } }

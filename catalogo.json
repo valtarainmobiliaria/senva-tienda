@@ -1,0 +1,768 @@
+{
+ "tienda": {
+  "marca": "SENVA Studios",
+  "lema": "Objetos que dan forma a tu espacio.",
+  "promesa": "Beautiful by design. Useful by nature.",
+  "etiqueta": "Colección 01 · Artistic + Everyday",
+  "intro": "Objetos escultóricos impresos en 3D. Piezas de autor y objetos útiles para el día a día, fabricados por encargo en Valladolid.",
+  "lugar": "Valladolid, España",
+  "heroImagen": "img/portada.jpg",
+  "whatsapp": "34600000000",
+  "email": "hola@senvastudios.es",
+  "envio": 4.5,
+  "envioGratisDesde": 60,
+  "plazo": "Fabricación y envío en 3-6 días laborables",
+  "pagoUrl": "",
+  "colores": {
+   "Cal": "#F2EFE8",
+   "Arena": "#C9B59C",
+   "Arcilla": "#B16A50",
+   "Oliva": "#777D60",
+   "Vino": "#682C3D",
+   "Cobalto": "#2848AA",
+   "Mantequilla": "#E9DB99",
+   "Grafito": "#333333",
+   "Lila": "#B6A8C5"
+  },
+  "destacado": {
+   "ref": "SN-ECO",
+   "titulo": "Eco",
+   "texto": "Ondas amplias, valles profundos y crestas suaves que atraviesan las juntas. Un relieve mural modular que se compone a la medida de tu pared."
+  },
+  "estudioTitulo": "El estudio",
+  "estudioTexto": "SENVA Studios nace para elevar lo cotidiano mediante formas escultóricas, color y utilidad. Usamos la impresión 3D al servicio del diseño, nunca al revés: cada pieza se fabrica por encargo, capa a capa, en nuestro taller de Valladolid.",
+  "lineas": [
+   {
+    "nombre": "Artistic",
+    "texto": "Piezas de autor. Relieves, esculturas y jarrones pensados para mirarse."
+   },
+   {
+    "nombre": "Everyday",
+    "texto": "Objetos útiles y accesibles para el salón, el dormitorio, el baño y el escritorio."
+   }
+  ],
+  "encargosTexto": "¿Una medida concreta, un color de la carta o una composición para tu pared? Cuéntanos la idea y te preparamos una propuesta."
+ },
+ "productos": [
+  {
+   "ref": "SN-ECO",
+   "num": "01",
+   "nombre": "Eco",
+   "sub": "Relieve mural modular",
+   "categoria": "Arte y Escultura",
+   "linea": "Artistic",
+   "precio": 139,
+   "pvpOrientativo": [
+    79,
+    199
+   ],
+   "descripcion": "Ondas amplias, valles profundos y crestas suaves que atraviesan las juntas.",
+   "medidas": "800 × 28 × 600 mm (ancho × fondo × alto)",
+   "colores": [
+    "Cal",
+    "Arena",
+    "Oliva"
+   ],
+   "nota": "",
+   "imagen": "img/01-eco.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-SURCO",
+   "num": "02",
+   "nombre": "Surco",
+   "sub": "Relieve radial",
+   "categoria": "Arte y Escultura",
+   "linea": "Artistic",
+   "precio": 89,
+   "pvpOrientativo": [
+    59,
+    109
+   ],
+   "descripcion": "Abanico de canales curvos que convergen fuera del centro.",
+   "medidas": "400 × 25 × 400 mm (ancho × fondo × alto)",
+   "colores": [
+    "Arcilla",
+    "Cal",
+    "Grafito"
+   ],
+   "nota": "",
+   "imagen": "img/02-surco.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-DUNA",
+   "num": "03",
+   "nombre": "Duna",
+   "sub": "Escultura de arcos",
+   "categoria": "Arte y Escultura",
+   "linea": "Artistic",
+   "precio": 39,
+   "pvpOrientativo": [
+    29,
+    49
+   ],
+   "descripcion": "Dos arcos escalonados con esfera decorativa integrada o desmontable.",
+   "medidas": "180 × 75 × 195 mm (ancho × fondo × alto)",
+   "colores": [
+    "Arena",
+    "Cal",
+    "Vino"
+   ],
+   "nota": "",
+   "imagen": "img/03-duna.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-ESTELA",
+   "num": "04",
+   "nombre": "Estela",
+   "sub": "Escultura helicoidal",
+   "categoria": "Arte y Escultura",
+   "linea": "Artistic",
+   "precio": 49,
+   "pvpOrientativo": [
+    35,
+    59
+   ],
+   "descripcion": "Tres cintas gruesas giran formando una silueta vertical.",
+   "medidas": "110 × 100 × 210 mm (ancho × fondo × alto)",
+   "colores": [
+    "Cobalto",
+    "Vino",
+    "Cal"
+   ],
+   "nota": "",
+   "imagen": "img/04-estela.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-ALBA",
+   "num": "05",
+   "nombre": "Alba",
+   "sub": "Jarrón asimétrico",
+   "categoria": "Arte y Escultura",
+   "linea": "Artistic",
+   "precio": 49,
+   "pvpOrientativo": [
+    34,
+    49
+   ],
+   "descripcion": "Cuerpo bulboso con boca inclinada y estrías finas.",
+   "medidas": "145 × 120 × 205 mm (ancho × fondo × alto)",
+   "colores": [
+    "Lila",
+    "Cal",
+    "Cobalto"
+   ],
+   "nota": "",
+   "imagen": "img/05-alba.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-BRUMA",
+   "num": "06",
+   "nombre": "Bruma",
+   "sub": "Jarrón de pliegues oblicuos",
+   "categoria": "Arte y Escultura",
+   "linea": "Artistic",
+   "precio": 49,
+   "pvpOrientativo": [
+    34,
+    49
+   ],
+   "descripcion": "Cintura suave y estrías helicoidales profundas.",
+   "medidas": "130 × 120 × 230 mm (ancho × fondo × alto)",
+   "colores": [
+    "Oliva",
+    "Vino",
+    "Cal"
+   ],
+   "nota": "",
+   "imagen": "img/06-bruma.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-AURA",
+   "num": "07",
+   "nombre": "Aura",
+   "sub": "Lámpara ambiental",
+   "categoria": "Salón y Hogar",
+   "linea": "Everyday",
+   "precio": 99,
+   "pvpOrientativo": [
+    69,
+    119
+   ],
+   "descripcion": "Pantalla de cúpula plisada y pie ondulado.",
+   "medidas": "240 × 240 × 250 mm (ancho × fondo × alto)",
+   "colores": [
+    "Mantequilla",
+    "Cal",
+    "Lila"
+   ],
+   "nota": "",
+   "imagen": "img/07-aura.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-SOLSTICIO",
+   "num": "08",
+   "nombre": "Solsticio",
+   "sub": "Portaluces LED",
+   "categoria": "Salón y Hogar",
+   "linea": "Everyday",
+   "precio": 19,
+   "pvpOrientativo": [
+    15,
+    24
+   ],
+   "descripcion": "Pétalos envolventes de altura variable.",
+   "medidas": "105 × 105 × 90 mm (ancho × fondo × alto)",
+   "colores": [
+    "Vino",
+    "Arcilla",
+    "Cal"
+   ],
+   "nota": "Usar únicamente led sin llama",
+   "imagen": "img/08-solsticio.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-MAREA",
+   "num": "09",
+   "nombre": "Marea",
+   "sub": "Cubremaceta escultórico",
+   "categoria": "Salón y Hogar",
+   "linea": "Everyday",
+   "precio": 39,
+   "pvpOrientativo": [
+    25,
+    39
+   ],
+   "descripcion": "Estrías oblicuas de ritmo amplio.",
+   "medidas": "155 × 155 × 145 mm (ancho × fondo × alto)",
+   "colores": [
+    "Oliva",
+    "Arena",
+    "Arcilla"
+   ],
+   "nota": "",
+   "imagen": "img/09-marea.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-LAGUNA",
+   "num": "10",
+   "nombre": "Laguna",
+   "sub": "Centro de mesa",
+   "categoria": "Salón y Hogar",
+   "linea": "Everyday",
+   "precio": 39,
+   "pvpOrientativo": [
+    25,
+    39
+   ],
+   "descripcion": "Cuenco bajo de cuatro ondas amplias.",
+   "medidas": "200 × 165 × 65 mm (ancho × fondo × alto)",
+   "colores": [
+    "Arena",
+    "Cal",
+    "Vino"
+   ],
+   "nota": "",
+   "imagen": "img/10-laguna.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-VETA",
+   "num": "11",
+   "nombre": "Veta",
+   "sub": "Organizador de mandos",
+   "categoria": "Salón y Hogar",
+   "linea": "Everyday",
+   "precio": 27,
+   "pvpOrientativo": [
+    22,
+    32
+   ],
+   "descripcion": "Tres ondas que ascienden como páginas.",
+   "medidas": "180 × 100 × 125 mm (ancho × fondo × alto)",
+   "colores": [
+    "Vino",
+    "Oliva",
+    "Grafito"
+   ],
+   "nota": "",
+   "imagen": "img/11-veta.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-RONDA",
+   "num": "12",
+   "nombre": "Ronda",
+   "sub": "Posavasos y soporte",
+   "categoria": "Salón y Hogar",
+   "linea": "Everyday",
+   "precio": 23,
+   "pvpOrientativo": [
+    18,
+    28
+   ],
+   "descripcion": "Cuatro discos lobulados en cuna ondulada.",
+   "medidas": "120 × 110 × 65 mm (ancho × fondo × alto)",
+   "colores": [
+    "Cobalto",
+    "Mantequilla",
+    "Oliva"
+   ],
+   "nota": "",
+   "imagen": "img/12-ronda.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-LUNA",
+   "num": "13",
+   "nombre": "Luna",
+   "sub": "Organizador de joyas",
+   "categoria": "Dormitorio",
+   "linea": "Everyday",
+   "precio": 39,
+   "pvpOrientativo": [
+    24,
+    39
+   ],
+   "descripcion": "Tres brazos orgánicos con extremos curvos y bandeja oval.",
+   "medidas": "180 × 120 × 260 mm (ancho × fondo × alto)",
+   "colores": [
+    "Arena",
+    "Vino",
+    "Cal"
+   ],
+   "nota": "",
+   "imagen": "img/13-luna.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-MIRADA",
+   "num": "14",
+   "nombre": "Mirada",
+   "sub": "Portagafas",
+   "categoria": "Dormitorio",
+   "linea": "Everyday",
+   "precio": 15,
+   "pvpOrientativo": [
+    12,
+    19
+   ],
+   "descripcion": "Cuna ondulada con dos elevaciones laterales.",
+   "medidas": "165 × 95 × 85 mm (ancho × fondo × alto)",
+   "colores": [
+    "Oliva",
+    "Cal",
+    "Lila"
+   ],
+   "nota": "",
+   "imagen": "img/14-mirada.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-PUNTO",
+   "num": "15",
+   "nombre": "Punto",
+   "sub": "Portaanillos",
+   "categoria": "Dormitorio",
+   "linea": "Everyday",
+   "precio": 13,
+   "pvpOrientativo": [
+    10,
+    16
+   ],
+   "descripcion": "Cono estriado dentro de bandeja lobulada.",
+   "medidas": "105 × 105 × 110 mm (ancho × fondo × alto)",
+   "colores": [
+    "Lila",
+    "Arcilla",
+    "Cal"
+   ],
+   "nota": "",
+   "imagen": "img/15-punto.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-NUBE",
+   "num": "16",
+   "nombre": "Nube",
+   "sub": "Funda de pañuelos",
+   "categoria": "Dormitorio",
+   "linea": "Everyday",
+   "precio": 39,
+   "pvpOrientativo": [
+    25,
+    39
+   ],
+   "descripcion": "Carcasa rectangular de ondas suaves.",
+   "medidas": "245 × 135 × 105 mm (ancho × fondo × alto)",
+   "colores": [
+    "Cal",
+    "Arena",
+    "Mantequilla"
+   ],
+   "nota": "",
+   "imagen": "img/16-nube.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-RITUAL",
+   "num": "17",
+   "nombre": "Ritual",
+   "sub": "Funda para mikado",
+   "categoria": "Dormitorio",
+   "linea": "Everyday",
+   "precio": 24,
+   "pvpOrientativo": [
+    19,
+    29
+   ],
+   "descripcion": "Volumen helicoidal compacto.",
+   "medidas": "105 × 105 × 125 mm (ancho × fondo × alto)",
+   "colores": [
+    "Vino",
+    "Oliva",
+    "Cal"
+   ],
+   "nota": "",
+   "imagen": "img/17-ritual.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-TACTO",
+   "num": "18",
+   "nombre": "Tacto",
+   "sub": "Organizador de maquillaje",
+   "categoria": "Dormitorio",
+   "linea": "Everyday",
+   "precio": 27,
+   "pvpOrientativo": [
+    22,
+    32
+   ],
+   "descripcion": "Dos niveles curvos que abrazan los útiles.",
+   "medidas": "180 × 110 × 120 mm (ancho × fondo × alto)",
+   "colores": [
+    "Mantequilla",
+    "Lila",
+    "Arena"
+   ],
+   "nota": "",
+   "imagen": "img/18-tacto.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-ISLA",
+   "num": "19",
+   "nombre": "Isla",
+   "sub": "Organizador de lavabo",
+   "categoria": "Baño",
+   "linea": "Everyday",
+   "precio": 24,
+   "pvpOrientativo": [
+    19,
+    29
+   ],
+   "descripcion": "Dos cilindros abrazados por una pared ondulada.",
+   "medidas": "175 × 100 × 115 mm (ancho × fondo × alto)",
+   "colores": [
+    "Oliva",
+    "Cal",
+    "Grafito"
+   ],
+   "nota": "",
+   "imagen": "img/19-isla.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-ONDA",
+   "num": "20",
+   "nombre": "Onda",
+   "sub": "Toallero mural",
+   "categoria": "Baño",
+   "linea": "Everyday",
+   "precio": 20,
+   "pvpOrientativo": [
+    15,
+    25
+   ],
+   "descripcion": "Placa suave con tres ganchos redondeados.",
+   "medidas": "190 × 55 × 65 mm (ancho × fondo × alto)",
+   "colores": [
+    "Grafito",
+    "Oliva",
+    "Cal"
+   ],
+   "nota": "",
+   "imagen": "img/20-onda.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-ESPUMA",
+   "num": "21",
+   "nombre": "Espuma",
+   "sub": "Jabonera drenante",
+   "categoria": "Baño",
+   "linea": "Everyday",
+   "precio": 15,
+   "pvpOrientativo": [
+    12,
+    19
+   ],
+   "descripcion": "Bandeja oval con costillas amplias.",
+   "medidas": "135 × 95 × 28 mm (ancho × fondo × alto)",
+   "colores": [
+    "Arena",
+    "Cal",
+    "Oliva"
+   ],
+   "nota": "",
+   "imagen": "img/21-espuma.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-ORILLA",
+   "num": "22",
+   "nombre": "Orilla",
+   "sub": "Bandeja de baño",
+   "categoria": "Baño",
+   "linea": "Everyday",
+   "precio": 19,
+   "pvpOrientativo": [
+    15,
+    24
+   ],
+   "descripcion": "Borde sinuoso, interior amplio y liso.",
+   "medidas": "180 × 100 × 28 mm (ancho × fondo × alto)",
+   "colores": [
+    "Lila",
+    "Cal",
+    "Arcilla"
+   ],
+   "nota": "",
+   "imagen": "img/22-orilla.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-SAVIA",
+   "num": "23",
+   "nombre": "Savia",
+   "sub": "Funda dispensador",
+   "categoria": "Baño",
+   "linea": "Everyday",
+   "precio": 27,
+   "pvpOrientativo": [
+    22,
+    32
+   ],
+   "descripcion": "Cuerpo plisado envolviendo botella de bomba.",
+   "medidas": "105 × 105 × 165 mm (ancho × fondo × alto)",
+   "colores": [
+    "Cal",
+    "Oliva",
+    "Arena"
+   ],
+   "nota": "",
+   "imagen": "img/23-savia.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-GOTA",
+   "num": "24",
+   "nombre": "Gota",
+   "sub": "Maceta con plato",
+   "categoria": "Baño",
+   "linea": "Everyday",
+   "precio": 29,
+   "pvpOrientativo": [
+    24,
+    35
+   ],
+   "descripcion": "Paredes en torsión suave y plato bajo.",
+   "medidas": "145 × 145 × 145 mm (ancho × fondo × alto)",
+   "colores": [
+    "Arcilla",
+    "Oliva",
+    "Cal"
+   ],
+   "nota": "",
+   "imagen": "img/24-gota.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-DELTA",
+   "num": "25",
+   "nombre": "Delta",
+   "sub": "Vaciabolsillos",
+   "categoria": "Organización",
+   "linea": "Everyday",
+   "precio": 20,
+   "pvpOrientativo": [
+    16,
+    24
+   ],
+   "descripcion": "Bandeja de cuatro pétalos con borde sinuoso.",
+   "medidas": "175 × 150 × 45 mm (ancho × fondo × alto)",
+   "colores": [
+    "Vino",
+    "Cobalto",
+    "Arena"
+   ],
+   "nota": "",
+   "imagen": "img/25-delta.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-PLIEGUE",
+   "num": "26",
+   "nombre": "Pliegue",
+   "sub": "Soporte para móvil",
+   "categoria": "Organización",
+   "linea": "Everyday",
+   "precio": 18,
+   "pvpOrientativo": [
+    15,
+    22
+   ],
+   "descripcion": "Respaldo escultórico con base ancha y ondas laterales.",
+   "medidas": "90 × 105 × 120 mm (ancho × fondo × alto)",
+   "colores": [
+    "Cobalto",
+    "Grafito",
+    "Mantequilla"
+   ],
+   "nota": "",
+   "imagen": "img/26-pliegue.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-UMBRAL",
+   "num": "27",
+   "nombre": "Umbral",
+   "sub": "Sujetalibros (pareja)",
+   "categoria": "Organización",
+   "linea": "Everyday",
+   "precio": 39,
+   "pvpOrientativo": [
+    29,
+    45
+   ],
+   "descripcion": "Dos bloques curvos que abrazan los libros.",
+   "medidas": "120 × 110 × 155 mm (ancho × fondo × alto)",
+   "colores": [
+    "Arena",
+    "Cal",
+    "Vino"
+   ],
+   "nota": "",
+   "imagen": "img/27-umbral.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-LLAVE",
+   "num": "28",
+   "nombre": "Llave",
+   "sub": "Colgador de llaves",
+   "categoria": "Organización",
+   "linea": "Everyday",
+   "precio": 20,
+   "pvpOrientativo": [
+    16,
+    25
+   ],
+   "descripcion": "Placa de onda con tres pomos suaves.",
+   "medidas": "185 × 45 × 65 mm (ancho × fondo × alto)",
+   "colores": [
+    "Oliva",
+    "Cal",
+    "Cobalto"
+   ],
+   "nota": "",
+   "imagen": "img/28-llave.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-NEXO",
+   "num": "29",
+   "nombre": "Nexo",
+   "sub": "Organizador de escritorio",
+   "categoria": "Organización",
+   "linea": "Everyday",
+   "precio": 29,
+   "pvpOrientativo": [
+    24,
+    35
+   ],
+   "descripcion": "Compartimentos escalonados con frente fluido.",
+   "medidas": "190 × 125 × 115 mm (ancho × fondo × alto)",
+   "colores": [
+    "Mantequilla",
+    "Oliva",
+    "Lila"
+   ],
+   "nota": "",
+   "imagen": "img/29-nexo.jpg",
+   "concepto": true,
+   "disponible": false
+  },
+  {
+   "ref": "SN-ARCO",
+   "num": "30",
+   "nombre": "Arco",
+   "sub": "Soporte de auriculares",
+   "categoria": "Organización",
+   "linea": "Everyday",
+   "precio": 39,
+   "pvpOrientativo": [
+    25,
+    39
+   ],
+   "descripcion": "Arco hueco con coronación curva y base ensanchada.",
+   "medidas": "145 × 115 × 245 mm (ancho × fondo × alto)",
+   "colores": [
+    "Grafito",
+    "Arena",
+    "Cobalto"
+   ],
+   "nota": "",
+   "imagen": "img/30-arco.jpg",
+   "concepto": true,
+   "disponible": false
+  }
+ ]
+}

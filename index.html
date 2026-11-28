@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENVA Studios · Objetos escultóricos impresos en 3D</title>
+<meta name="description" content="SENVA Studios: objetos escultóricos impresos en 3D. Piezas de autor y objetos útiles para tu casa, fabricados por encargo en Valladolid.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SENVA Studios">
+<meta property="og:description" content="Objetos que dan forma a tu espacio. Beautiful by design. Useful by nature.">
+<meta property="og:image" content="img/portada.jpg">
+<link rel="icon" href="img/icono.png">
+<link rel="preload" href="fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"DejaVu Serif";src:url(fonts/dejavu-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"DejaVu Serif";src:url(fonts/dejavu-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Lato";src:url(fonts/lato-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lato";src:url(fonts/lato-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Paleta del manual de identidad SENVA */
+:root{--cal:#F2EFE8;--arena:#C9B59C;--arcilla:#B16A50;--oliva:#777D60;--vino:#682C3D;--cobalto:#2848AA;--mantequilla:#E9DB99;--grafito:#333333;--lila:#B6A8C5;
+  --papel:#F6F2EA;--arena-clara:#E7DFD2;--linea:#D3BFA1;--tenue:#6B5D4F;--error:#9B2C1F;
+  --serif:"DejaVu Serif",Georgia,"Times New Roman",serif;--sans:"Lato","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--grafito);font:16px/1.5 var(--sans)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance}
+.it{font-family:var(--serif);font-style:italic}
+.ancho{max-width:1200px;margin:0 auto;padding:0 24px}
+.sec{padding:80px 0}
+.etq{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
+.btn{display:inline-block;border:1px solid var(--grafito);padding:14px 28px;background:var(--grafito);color:var(--cal);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#1f1f1f}
+.btn.linea{background:transparent;color:var(--grafito)}
+.btn.linea:hover{background:var(--grafito);color:var(--cal)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--cobalto);outline-offset:2px}
+
+header.top{position:sticky;top:0;z-index:5;background:rgba(246,242,234,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
+header.top .ancho{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo img{height:34px;width:auto}
+header.top nav{display:flex;gap:30px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+header.top nav a{text-decoration:none}
+header.top nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.cesta-btn{border:0;background:none;cursor:pointer;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:10px 0}
+
+.hero{background:var(--arena-clara)}
+.hero .rej{display:grid;grid-template-columns:5fr 6fr;align-items:stretch;min-height:min(80vh,700px)}
+.hero .txt{padding:72px 48px 72px 0;align-self:center}
+.hero h1{font-size:clamp(34px,4.6vw,60px);line-height:1.08;margin:18px 0 16px}
+.hero .it{font-size:clamp(18px,2vw,24px);margin:0 0 18px}
+.hero p.intro{max-width:44ch;margin:0 0 30px;font-size:18px}
+.hero .img{background:var(--arena) center/cover no-repeat;min-height:360px}
+.ventajas{display:flex;flex-wrap:wrap;gap:8px 32px;margin:0;padding:16px 24px;list-style:none;justify-content:center;border-bottom:1px solid var(--linea)}
+
+.cab-sec{margin-bottom:32px}
+.cab-sec h2{font-size:clamp(30px,4vw,48px);line-height:1.1;margin-top:10px}
+.cab-sec p{max-width:60ch;margin:12px 0 0;font-size:18px}
+.familias{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.familia{background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.familia .img{aspect-ratio:4/5;background:var(--arena-clara) center/cover no-repeat;transition:filter .2s}
+.familia:hover .img{filter:brightness(.95)}
+.familia span{display:block;margin-top:12px}
+.familia small{color:var(--tenue)}
+
+.filtros{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center;padding:14px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);margin-bottom:36px}
+.chip{border:0;background:none;padding:6px 0;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
+.chip[aria-pressed=true]{color:var(--grafito);text-decoration:underline;text-underline-offset:7px}
+.colores{display:flex;gap:8px;align-items:center;margin-left:auto}
+.punto{width:22px;height:22px;border-radius:50%;border:1px solid rgba(51,51,51,.25);padding:0;cursor:pointer;background:var(--c)}
+.punto[aria-pressed=true]{outline:2px solid var(--grafito);outline-offset:2px}
+.punto.mini{width:14px;height:14px;cursor:default}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:44px 24px}
+.prod{background:none;border:0;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column}
+.foto{position:relative;aspect-ratio:4/5;background:var(--arena-clara);overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.prod:hover .foto img{transform:scale(1.03)}
+.sello{position:absolute;left:10px;bottom:10px;background:rgba(242,239,232,.92);padding:4px 8px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.prod h3{font-size:20px;margin-top:14px}
+.prod .it{font-size:15px;color:var(--tenue)}
+.prod .pie-p{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.precio{font-weight:700}
+.puntos{display:flex;gap:5px}
+.vacio{grid-column:1/-1;color:var(--tenue)}
+
+.destacado{background:var(--arena)}
+.destacado .rej{display:grid;grid-template-columns:5fr 7fr;align-items:center;gap:48px}
+.destacado h2{font-size:clamp(30px,4vw,48px);margin:10px 0 6px}
+.destacado p{max-width:46ch;margin:14px 0 26px}
+.ondas{height:56px;background:var(--oliva) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='56'%3E%3Cpath d='M12 0c14 14-14 42 0 56' fill='none' stroke='%23F2EFE8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x}
+.lineas{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.linea-m{padding:36px;background:var(--arena-clara)}
+.linea-m:nth-child(2){background:var(--vino);color:var(--cal)}
+.linea-m:nth-child(2) .etq{color:var(--cal)}
+.linea-m h3{font-size:30px;margin:8px 0 10px}
+.linea-m p{margin:0;max-width:40ch}
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.dos-col h2{font-size:clamp(30px,4vw,48px);line-height:1.1;margin-top:10px}
+.dos-col p{font-size:18px;margin:0}
+.encargos form{background:var(--arena-clara);padding:32px;display:grid;gap:18px}
+label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);display:block;margin-bottom:4px}
+.campo{width:100%;border:0;border-bottom:1px solid var(--tenue);border-radius:0;padding:9px 0;background:transparent}
+.campo:focus{outline:0;border-bottom-color:var(--grafito);box-shadow:0 1px 0 var(--grafito)}
+textarea.campo{resize:vertical;min-height:84px}
+.nota{font-size:13px;color:var(--tenue);margin:0}
+
+.cajon{position:fixed;inset:0 0 0 auto;width:min(430px,100%);background:var(--papel);border-left:1px solid var(--linea);transform:translateX(100%);transition:transform .2s;z-index:10;display:flex;flex-direction:column}
+.cajon.abierto{transform:none}
+.velo{position:fixed;inset:0;background:rgba(51,51,51,.45);z-index:9;display:none}
+.velo.abierto{display:block}
+.cajon header{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--linea)}
+.cajon header strong{font-family:var(--serif);font-weight:400;font-size:22px}
+.lineas-c{flex:1;overflow:auto;padding:6px 24px}
+.linea{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:16px 0;border-bottom:1px solid var(--linea)}
+.linea small{color:var(--tenue);display:block}
+.cant{display:flex;align-items:center;gap:10px}
+.cant button{width:28px;height:28px;border:1px solid var(--linea);background:transparent;cursor:pointer}
+.pie{padding:18px 24px;border-top:1px solid var(--linea);display:grid;gap:8px}
+.fila{display:flex;justify-content:space-between}
+.total{font-size:18px;font-weight:700}
+
+dialog{border:0;padding:0;color:var(--grafito);background:var(--papel);max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgba(51,51,51,.55)}
+#ficha{width:min(980px,calc(100% - 24px))}
+#ficha .rej{display:grid;grid-template-columns:1fr 1fr}
+#ficha .img{background:var(--arena-clara);position:relative}
+#ficha .img img{width:100%;height:100%;object-fit:cover;min-height:320px}
+#ficha .txt{padding:36px;display:grid;gap:14px;align-content:start}
+#ficha h2{font-size:34px}
+#ficha .it{font-size:18px;color:var(--tenue);margin-top:-8px}
+#ficha dl{margin:0;display:grid;gap:12px}
+#ficha dd{margin:2px 0 0}
+.sel-color{display:flex;gap:8px;flex-wrap:wrap}
+.sel-color button{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);background:transparent;padding:7px 12px 7px 8px;cursor:pointer;font-size:14px}
+.sel-color button[aria-pressed=true]{border-color:var(--grafito);background:var(--arena-clara)}
+.aviso-p{background:var(--mantequilla);padding:10px 14px;font-size:14px;margin:0}
+.cerrar-x{position:absolute;top:10px;right:10px;z-index:2;border:0;background:rgba(242,239,232,.92);width:36px;height:36px;font-size:20px;cursor:pointer;line-height:1}
+#compra{width:min(540px,calc(100% - 24px))}
+#compra form{padding:28px;display:grid;gap:14px}
+#compra h2{font-size:26px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.metodos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metodos label{border:1px solid var(--linea);padding:12px;color:var(--grafito);font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;cursor:pointer;margin:0}
+.metodos label:has(input:checked){border-color:var(--grafito);background:var(--arena-clara)}
+.acepto{display:flex;gap:8px;align-items:flex-start;font-size:14px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--grafito)}
+.aviso{background:#fbe9e6;color:#7d2016;padding:12px 16px;margin:0;text-align:center}
+
+footer{background:var(--grafito);color:var(--cal);padding:48px 0 40px;font-size:14px}
+footer .rej{display:flex;justify-content:space-between;gap:28px 40px;flex-wrap:wrap;align-items:flex-end}
+footer img{height:40px;width:auto;margin-bottom:14px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer .it{font-size:16px}
+@media (max-width:860px){
+  header.top nav{display:none}
+  .sec{padding:56px 0}
+  .hero .rej,.destacado .rej,.dos-col,.lineas,#ficha .rej{grid-template-columns:1fr}
+  .hero .rej{min-height:0}.hero .txt{padding:48px 0 40px}.hero .img{margin:0 -24px;min-height:300px}
+  .familias{grid-template-columns:repeat(2,1fr)}
+  .rejilla{grid-template-columns:repeat(2,1fr);gap:32px 14px}
+  .prod h3{font-size:17px}
+  .colores{margin-left:0;width:100%}
+  .dos-col{gap:24px}
+  #ficha .txt{padding:24px}
+  .dos{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foto img,.cajon{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="ancho">
+  <a class="logo" href="#inicio"><img src="img/logo.png" alt="SENVA Studios" width="900" height="277"></a>
+  <nav><a href="#coleccion">Colección</a><a href="#lineas">Artistic + Everyday</a><a href="#estudio">El estudio</a><a href="#encargos">Encargos</a></nav>
+  <button class="cesta-btn" id="abrir">Cesta (<span id="contador">0</span>)</button>
+</div></header>
+
+<main id="inicio">
+  <p class="aviso" id="aviso-ko" hidden>El pago no se ha completado y no se te ha cobrado nada. Tu cesta sigue guardada: puedes intentarlo de nuevo.</p>
+  <section class="hero"><div class="ancho"><div class="rej">
+    <div class="txt">
+      <span class="etq" id="etiqueta"></span>
+      <h1 id="lema"></h1>
+      <p class="it" id="promesa"></p>
+      <p class="intro" id="intro"></p>
+      <a class="btn" href="#coleccion">Ver la colección</a>
+    </div>
+    <div class="img" id="hero-img" role="img" aria-label="Jarrón, relieve mural y bandeja de la colección"></div>
+  </div></div></section>
+  <ul class="ventajas etq"><li>Hecho por encargo</li><li id="v-plazo"></li><li id="v-envio"></li></ul>
+
+  <section class="sec"><div class="ancho">
+    <div class="cab-sec"><span class="etq">Cinco familias</span><h2>Formas que habitan</h2></div>
+    <div class="familias" id="familias"></div>
+  </div></section>
+
+  <section class="sec" id="coleccion" style="padding-top:0"><div class="ancho">
+    <div class="cab-sec"><span class="etq">Colección 01</span><h2>Treinta piezas originales</h2></div>
+    <div class="filtros"><div id="filtros" style="display:contents"></div><div class="colores" id="colores" aria-label="Filtrar por color"></div></div>
+    <div class="rejilla" id="rejilla"></div>
+  </div></section>
+
+  <section class="destacado sec" id="destacado" hidden><div class="ancho"><div class="rej">
+    <div><span class="etq">Pieza de autor</span><h2 id="d-titulo"></h2><p class="it" id="d-sub"></p><p id="d-texto"></p><button class="btn" id="d-boton">Ver la pieza</button></div>
+    <img id="d-img" alt="" loading="lazy">
+  </div></div></section>
+  <div class="ondas" aria-hidden="true"></div>
+
+  <section class="sec" id="lineas"><div class="ancho">
+    <div class="cab-sec"><span class="etq">Dos líneas, una misma mano</span><h2>Artistic + Everyday</h2></div>
+    <div class="lineas" id="lineas-m"></div>
+  </div></section>
+
+  <section class="sec" id="estudio" style="padding-top:0"><div class="ancho"><div class="dos-col">
+    <div><span class="etq">Valladolid</span><h2 id="e-titulo"></h2></div><p id="e-texto"></p>
+  </div></div></section>
+
+  <section class="encargos sec" id="encargos" style="padding-top:0"><div class="ancho"><div class="dos-col">
+    <div><span class="etq">A medida</span><h2>Encargos</h2><p id="enc-texto" style="margin-top:18px"></p></div>
+    <form id="form-encargo">
+      <div><label for="en-nombre">Nombre</label><input class="campo" id="en-nombre" required maxlength="80" autocomplete="name"></div>
+      <div><label for="en-idea">Cuéntanos tu idea</label><textarea class="campo" id="en-idea" required maxlength="600"></textarea></div>
+      <button class="btn">Enviar por WhatsApp</button>
+      <p class="nota">Se abre WhatsApp con tu mensaje ya escrito. Te respondemos con propuesta y presupuesto.</p>
+    </form>
+  </div></div></section>
+</main>
+
+<div class="velo" id="velo"></div>
+<aside class="cajon" id="cajon" aria-label="Cesta">
+  <header><strong>Tu cesta</strong><button class="cesta-btn" id="cerrar">Cerrar</button></header>
+  <div class="lineas-c" id="lineas-c"></div>
+  <div class="pie">
+    <div class="fila"><span>Productos</span><span id="subtotal"></span></div>
+    <div class="fila"><span>Envío</span><span id="envio"></span></div>
+    <div class="fila total"><span>Total (IVA incluido)</span><span id="total"></span></div>
+    <button class="btn" id="pedir">Finalizar compra</button>
+    <p class="nota" id="nota-pago"></p>
+    <a class="nota" id="dudas" target="_blank" rel="noopener">¿Dudas? Escríbenos por WhatsApp</a>
+  </div>
+</aside>
+
+<dialog id="ficha" aria-labelledby="f-nombre">
+  <div class="rej">
+    <div class="img"><img id="f-img" alt=""><span class="sello" id="f-sello">Visualización conceptual</span></div>
+    <div class="txt">
+      <button class="cerrar-x" id="f-cerrar" aria-label="Cerrar">×</button>
+      <span class="etq" id="f-familia"></span>
+      <h2 id="f-nombre"></h2>
+      <p class="it" id="f-sub"></p>
+      <dl>
+        <div><dt class="etq">Diseño</dt><dd id="f-diseno"></dd></div>
+        <div><dt class="etq">Medidas</dt><dd id="f-medidas"></dd></div>
+        <div><dt class="etq">Color</dt><dd><div class="sel-color" id="f-colores"></div></dd></div>
+      </dl>
+      <p class="aviso-p" id="f-nota" hidden></p>
+      <div class="fila total"><span id="f-precio"></span><span class="etq" id="f-estado"></span></div>
+      <button class="btn" id="f-boton"></button>
+      <p class="nota" id="f-pie"></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="compra">
+  <form id="form-compra">
+    <h2>Datos de envío</h2>
+    <div><label for="c-nombre">Nombre y apellidos</label><input class="campo" id="c-nombre" name="nombre" autocomplete="name" required minlength="3" maxlength="80"></div>
+    <div class="dos">
+      <div><label for="c-email">Correo</label><input class="campo" id="c-email" name="email" type="email" autocomplete="email" required maxlength="120"></div>
+      <div><label for="c-tel">Teléfono</label><input class="campo" id="c-tel" name="telefono" type="tel" autocomplete="tel" required pattern="\+?[0-9 ]{9,19}" maxlength="20"></div>
+    </div>
+    <div><label for="c-dir">Dirección (calle, número, piso)</label><input class="campo" id="c-dir" name="direccion" autocomplete="street-address" required minlength="5" maxlength="140"></div>
+    <div class="dos">
+      <div><label for="c-cp">Código postal</label><input class="campo" id="c-cp" name="cp" inputmode="numeric" autocomplete="postal-code" required pattern="[0-9]{5}" maxlength="5"></div>
+      <div><label for="c-ciudad">Localidad</label><input class="campo" id="c-ciudad" name="ciudad" autocomplete="address-level2" required maxlength="60"></div>
+    </div>
+    <div><label for="c-prov">Provincia</label><input class="campo" id="c-prov" name="provincia" autocomplete="address-level1" required maxlength="40"></div>
+    <div><label for="c-notas">Notas para el pedido (opcional)</label><input class="campo" id="c-notas" name="notas" maxlength="300"></div>
+    <div class="metodos">
+      <label><input type="radio" name="metodo" value="tarjeta" checked> Tarjeta</label>
+      <label><input type="radio" name="metodo" value="bizum"> Bizum</label>
+    </div>
+    <label class="acepto"><input type="checkbox" name="acepta" required> <span>He leído y acepto las <a href="legal.html#condiciones" target="_blank" rel="noopener">condiciones de venta</a> y la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
+    <div class="fila total"><span>Total a pagar</span><span id="total-compra"></span></div>
+    <p class="nota" id="error-compra" role="alert" style="color:var(--error)"></p>
+    <button class="btn" id="btn-pagar">Ir al pago seguro</button>
+    <button class="btn linea" type="button" id="cancelar-compra">Volver a la cesta</button>
+    <p class="nota">Pagas en la pasarela de tu banco (Redsys). No vemos ni guardamos los datos de tu tarjeta.</p>
+  </form>
+</dialog>
+
+<footer><div class="ancho"><div class="rej">
+  <div><img src="img/logo-claro.png" alt="SENVA Studios" width="900" height="277" loading="lazy"><div class="it" id="pie-promesa"></div></div>
+  <div><span id="pie-lugar"></span> · <a id="correo"></a></div>
+  <nav><a href="legal.html#aviso">Aviso legal</a><a href="legal.html#condiciones">Condiciones de venta</a><a href="legal.html#privacidad">Privacidad</a></nav>
+  <span id="pie-marca"></span>
+</div></div></footer>
+
+<script>
+let T, P;
+const eur = n => n.toLocaleString("es-ES", {style: "currency", currency: "EUR"});
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, hijos = []) => { const e = Object.assign(document.createElement(tag), props); hijos.forEach(h => e.append(h)); return e; };
+const wa = txt => window.open("https://wa.me/" + T.whatsapp + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
+const punto = (color, clase = "punto mini") => { const s = el("span", {className: clase, title: color}); s.style.setProperty("--c", T.colores[color] || "#ccc"); return s; };
+
+let cesta = [];
+try { cesta = JSON.parse(localStorage.getItem("cesta") || "[]"); } catch (e) {}
+const guardar = () => { try { localStorage.setItem("cesta", JSON.stringify(cesta)); } catch (e) {} };
+
+function cabecera() {
+  $("etiqueta").textContent = T.etiqueta; $("lema").textContent = T.lema; $("promesa").textContent = T.promesa; $("intro").textContent = T.intro;
+  if (T.heroImagen) $("hero-img").style.backgroundImage = `url("${T.heroImagen}")`;
+  $("v-plazo").textContent = T.plazo;
+  $("v-envio").textContent = T.envioGratisDesde > 0 ? "Envío gratis desde " + eur(T.envioGratisDesde) : "Envío a península y Baleares";
+  $("e-titulo").textContent = T.estudioTitulo; $("e-texto").textContent = T.estudioTexto; $("enc-texto").textContent = T.encargosTexto;
+  $("pie-marca").textContent = "© " + new Date().getFullYear() + " " + T.marca; $("pie-lugar").textContent = T.lugar; $("pie-promesa").textContent = T.promesa;
+  $("correo").textContent = T.email; $("correo").href = "mailto:" + T.email;
+  $("dudas").href = "https://wa.me/" + T.whatsapp;
+  $("lineas-m").replaceChildren(...(T.lineas || []).map(l => el("div", {className: "linea-m"}, [el("span", {className: "etq", textContent: "SENVA"}), el("h3", {textContent: l.nombre}), el("p", {textContent: l.texto})])));
+  const d = T.destacado && P.find(p => p.ref === T.destacado.ref);
+  if (d) {
+    $("destacado").hidden = false; $("d-titulo").textContent = d.num + " / " + T.destacado.titulo; $("d-sub").textContent = d.sub; $("d-texto").textContent = T.destacado.texto;
+    $("d-img").src = d.imagen; $("d-img").alt = d.nombre + ", " + d.sub.toLowerCase(); $("d-boton").onclick = () => abrirFicha(d);
+  }
+}
+
+let filtro = "Todo", filtroColor = "";
+function elegir(c) { filtro = c; pintarFiltros(); pintarProductos(); $("coleccion").scrollIntoView(); }
+function pintarFamilias() {
+  const cats = [...new Set(P.map(p => p.categoria))];
+  $("familias").replaceChildren(...cats.map(c => {
+    const deCat = P.filter(p => p.categoria === c), img = el("div", {className: "img"});
+    const foto = (deCat.find(p => p.imagen) || {}).imagen; if (foto) img.style.backgroundImage = `url("${foto}")`;
+    const b = el("button", {className: "familia"}, [img, el("span", {className: "etq", textContent: c}), el("small", {textContent: deCat.length + " piezas"})]);
+    b.onclick = () => elegir(c);
+    return b;
+  }));
+}
+function pintarFiltros() {
+  const cats = ["Todo", ...new Set(P.map(p => p.categoria))];
+  $("filtros").replaceChildren(...cats.map(c => {
+    const b = el("button", {className: "chip", textContent: c});
+    b.setAttribute("aria-pressed", c === filtro);
+    b.onclick = () => { filtro = c; pintarFiltros(); pintarProductos(); };
+    return b;
+  }));
+  $("colores").replaceChildren(...Object.keys(T.colores).map(c => {
+    const b = el("button", {className: "punto", title: c, ariaLabel: "Color " + c}); b.style.setProperty("--c", T.colores[c]);
+    b.setAttribute("aria-pressed", c === filtroColor);
+    b.onclick = () => { filtroColor = filtroColor === c ? "" : c; pintarFiltros(); pintarProductos(); };
+    return b;
+  }));
+}
+function pintarProductos() {
+  const lista = P.filter(p => (filtro === "Todo" || p.categoria === filtro) && (!filtroColor || (p.colores || []).includes(filtroColor)));
+  $("rejilla").replaceChildren(...(lista.length ? lista.map(p => {
+    const foto = el("div", {className: "foto"}, [el("img", {src: p.imagen, alt: p.nombre + ", " + p.sub.toLowerCase(), loading: "lazy"})]);
+    if (p.concepto) foto.append(el("span", {className: "sello", textContent: "Concepto"}));
+    const b = el("button", {className: "prod"}, [foto, el("h3", {textContent: p.num + " / " + p.nombre}), el("span", {className: "it", textContent: p.sub}),
+      el("div", {className: "pie-p"}, [el("span", {className: "precio", textContent: eur(p.precio)}), el("span", {className: "puntos"}, (p.colores || []).map(c => punto(c)))])]);
+    b.onclick = () => abrirFicha(p);
+    return b;
+  }) : [el("p", {className: "vacio", textContent: "No hay piezas con ese filtro. Prueba con otra familia u otro color."})]));
+}
+
+let enFicha = null, colorFicha = "";
+function abrirFicha(p) {
+  enFicha = p; colorFicha = filtroColor && (p.colores || []).includes(filtroColor) ? filtroColor : (p.colores || [])[0] || "";
+  $("f-img").src = p.imagen; $("f-img").alt = p.nombre + ", " + p.sub.toLowerCase(); $("f-sello").hidden = !p.concepto;
+  $("f-familia").textContent = p.linea + " · " + p.categoria; $("f-nombre").textContent = p.num + " / " + p.nombre; $("f-sub").textContent = p.sub;
+  $("f-diseno").textContent = p.descripcion; $("f-medidas").textContent = p.medidas;
+  $("f-nota").hidden = !p.nota; $("f-nota").textContent = p.nota || "";
+  $("f-precio").textContent = eur(p.precio);
+  const hay = p.disponible !== false;
+  $("f-estado").textContent = hay ? "Hecho por encargo" : "Próximamente";
+  $("f-boton").textContent = hay ? "Añadir a la cesta" : "Avísame cuando esté";
+  $("f-pie").textContent = hay ? T.plazo + "." : "Esta pieza está en fase de prototipo. La imagen es una visualización conceptual y el precio es orientativo. Escríbenos y te avisamos cuando esté disponible.";
+  pintarColoresFicha(); $("ficha").showModal();
+}
+function pintarColoresFicha() {
+  $("f-colores").replaceChildren(...(enFicha.colores || []).map(c => {
+    const b = el("button", {type: "button"}, [punto(c), c]); b.setAttribute("aria-pressed", c === colorFicha);
+    b.onclick = () => { colorFicha = c; pintarColoresFicha(); };
+    return b;
+  }));
+}
+$("f-cerrar").onclick = () => $("ficha").close();
+$("ficha").onclick = ev => { if (ev.target === $("ficha")) $("ficha").close(); };
+$("f-boton").onclick = () => {
+  const p = enFicha;
+  if (p.disponible === false) return wa(`Hola, me interesa ${p.nombre} (${p.sub.toLowerCase()})${colorFicha ? " en color " + colorFicha : ""}. ¿Me avisáis cuando esté disponible?`);
+  const item = {ref: p.ref, nombre: p.nombre, precio: p.precio, color: colorFicha, texto: "", uds: 1};
+  const igual = cesta.find(l => l.ref === item.ref && l.color === item.color);
+  if (igual) igual.uds++; else cesta.push(item);
+  guardar(); pintarCesta(); $("ficha").close(); abrir(true);
+};
+
+function cuentas() {
+  const sub = cesta.reduce((s, l) => s + l.precio * l.uds, 0);
+  const env = !cesta.length ? 0 : (T.envioGratisDesde > 0 && sub >= T.envioGratisDesde ? 0 : T.envio);
+  return {sub, env, total: sub + env};
+}
+function pintarCesta() {
+  // Lo guardado en el navegador puede ser de un catálogo anterior: se queda solo lo que sigue a la venta, al precio actual.
+  cesta = cesta.filter(l => { const p = P.find(x => x.ref === l.ref); if (!p || p.disponible === false) return false; l.precio = p.precio; l.nombre = p.nombre; return true; });
+  $("contador").textContent = cesta.reduce((s, l) => s + l.uds, 0);
+  $("lineas-c").replaceChildren(...(cesta.length ? cesta.map((l, i) => {
+    const menos = el("button", {textContent: "−", ariaLabel: "Quitar uno"}), mas = el("button", {textContent: "+", ariaLabel: "Añadir uno"});
+    menos.onclick = () => { l.uds--; if (l.uds < 1) cesta.splice(i, 1); guardar(); pintarCesta(); };
+    mas.onclick = () => { l.uds++; guardar(); pintarCesta(); };
+    return el("div", {className: "linea"}, [
+      el("div", {}, [el("strong", {textContent: l.nombre}), el("small", {textContent: l.color})]),
+      el("div", {textContent: eur(l.precio * l.uds)}),
+      el("div", {className: "cant"}, [menos, el("span", {textContent: l.uds}), mas])
+    ]);
+  }) : [el("p", {className: "nota", textContent: "Tu cesta está vacía."})]));
+  const c = cuentas();
+  $("subtotal").textContent = eur(c.sub); $("envio").textContent = c.env ? eur(c.env) : (cesta.length ? "Gratis" : "—"); $("total").textContent = eur(c.total);
+  $("pedir").disabled = !cesta.length;
+}
+function abrir(si) { $("cajon").classList.toggle("abierto", si); $("velo").classList.toggle("abierto", si); }
+$("abrir").onclick = () => abrir(true); $("cerrar").onclick = $("velo").onclick = () => abrir(false);
+
+function pedirPorWhatsApp() {
+  const c = cuentas();
+  wa(["Hola, quiero hacer este pedido:", ""]
+    .concat(cesta.map(l => `• ${l.uds} x ${l.nombre} (${l.ref})` + (l.color ? `, color ${l.color}` : "") + ` = ${eur(l.precio * l.uds)}`))
+    .concat(["", `Envío: ${c.env ? eur(c.env) : "gratis"}`, `Total: ${eur(c.total)}`, "", "Mi nombre y dirección de envío:"]).join("\n"));
+}
+function pagar() { $("total-compra").textContent = eur(cuentas().total); $("error-compra").textContent = ""; abrir(false); $("compra").showModal(); }
+$("cancelar-compra").onclick = () => { $("compra").close(); abrir(true); };
+$("form-compra").onsubmit = async ev => {
+  ev.preventDefault();
+  const f = new FormData(ev.target), b = $("btn-pagar");
+  b.disabled = true; b.textContent = "Conectando con el banco…"; $("error-compra").textContent = "";
+  try {
+    // Solo se envían referencia, color y unidades: el precio lo pone el servidor.
+    const r = await fetch(T.pagoUrl + "/pedido", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({
+      lineas: cesta.map(l => ({ref: l.ref, color: l.color, texto: l.texto, uds: l.uds})),
+      cliente: Object.fromEntries(["nombre", "email", "telefono", "direccion", "cp", "ciudad", "provincia", "notas"].map(k => [k, f.get(k)])),
+      metodo: f.get("metodo"), acepta: f.get("acepta") === "on"})});
+    const d = await r.json();
+    if (!r.ok || !d.accion) throw new Error(d.error || "No se ha podido iniciar el pago");
+    const salto = el("form", {method: "POST", action: d.accion, hidden: true});
+    Object.entries(d.campos).forEach(([k, v]) => salto.append(el("input", {type: "hidden", name: k, value: v})));
+    document.body.append(salto); salto.submit();
+  } catch (e) {
+    $("error-compra").textContent = e.message + ".";
+    b.disabled = false; b.textContent = "Ir al pago seguro";
+  }
+};
+$("pedir").onclick = () => T.pagoUrl ? pagar() : pedirPorWhatsApp();
+$("form-encargo").onsubmit = ev => {
+  ev.preventDefault();
+  wa("Hola, soy " + $("en-nombre").value.trim() + ". Quiero haceros un encargo a medida:\n\n" + $("en-idea").value.trim());
+};
+if (new URLSearchParams(location.search).get("pago") === "ko") $("aviso-ko").hidden = false;
+
+fetch("catalogo.json").then(r => r.json()).then(c => {
+  T = c.tienda; P = c.productos;
+  $("pedir").textContent = T.pagoUrl ? "Finalizar compra" : "Hacer pedido por WhatsApp";
+  $("nota-pago").textContent = T.pagoUrl ? "Pago con tarjeta o Bizum en la pasarela segura de tu banco."
+    : "Se abre WhatsApp con tu pedido ya escrito. Te confirmamos plazo y forma de pago antes de fabricar.";
+  cabecera(); pintarFamilias(); pintarFiltros(); pintarProductos(); pintarCesta();
+}).catch(() => { $("rejilla").textContent = "No se ha podido cargar el catálogo. Recarga la página."; });
+</script>
+</body>
+</html>

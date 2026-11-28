@@ -1,0 +1,191 @@
+// Servidor de pagos de la tienda (Cloudflare Worker, plan gratuito) para TPV virtual Redsys.
+//
+//   POST /pedido        valida la cesta y los datos del cliente, pone los precios desde el catálogo
+//                       publicado (nunca los del navegador), guarda el pedido y devuelve el formulario
+//                       firmado con el que el navegador salta a la página de pago del banco.
+//   POST /notificacion  aviso de Redsys (servidor a servidor) con el resultado. Se comprueba la firma
+//                       y el importe antes de marcar el pedido como pagado y avisar al dueño.
+//
+// Configuración (wrangler.toml): TIENDA_URL, REDSYS_URL, REDSYS_COMERCIO, REDSYS_TERMINAL, AVISO_URL
+// Secretos (wrangler secret put): REDSYS_CLAVE, AVISO_TOKEN
+// Almacén: espacio KV enlazado como PEDIDOS
+import des from "des.js";
+
+const MAX_LINEAS = 30, MAX_UDS = 20;
+const CP_SIN_ENVIO = ["35", "38", "51", "52"]; // Canarias, Ceuta y Melilla: aduana, se gestionan a mano
+
+// ---------- pedido ----------
+export function construirPedido(catalogo, lineas) {
+  if (!Array.isArray(lineas) || !lineas.length) throw new Error("La cesta está vacía");
+  if (lineas.length > MAX_LINEAS) throw new Error("Demasiados productos en un pedido");
+  const t = catalogo.tienda;
+  const items = lineas.map(l => {
+    const p = catalogo.productos.find(x => x.ref === l.ref);
+    if (!p) throw new Error("Producto no disponible: " + String(l.ref).slice(0, 30));
+    if (p.disponible === false) throw new Error(p.nombre + " todavía no está a la venta");
+    const uds = Number(l.uds);
+    if (!Number.isInteger(uds) || uds < 1 || uds > MAX_UDS) throw new Error("Cantidad no válida");
+    let color = "";
+    if (p.colores && p.colores.length) {
+      if (!p.colores.includes(l.color)) throw new Error("Color no disponible en " + p.nombre);
+      color = l.color;
+    }
+    let texto = "";
+    if (p.personalizable) {
+      texto = String(l.texto || "").trim();
+      if (!texto) throw new Error("Falta el texto de personalización en " + p.nombre);
+      if (texto.length > (p.maxLetras || 15)) throw new Error("Texto demasiado largo en " + p.nombre);
+    }
+    return { ref: p.ref, nombre: p.nombre, centimos: Math.round(p.precio * 100), uds, color, texto };
+  });
+  const subtotal = items.reduce((s, i) => s + i.centimos * i.uds, 0);
+  const gratis = t.envioGratisDesde > 0 && subtotal >= Math.round(t.envioGratisDesde * 100);
+  const envio = gratis ? 0 : Math.round(t.envio * 100);
+  return { items, subtotal, envio, total: subtotal + envio };
+}
+
+export function validarCliente(c) {
+  c = c || {};
+  const campo = (k, nombre, min, max) => {
+    const v = String(c[k] || "").trim().replace(/\s+/g, " ");
+    if (v.length < min) throw new Error("Falta " + nombre);
+    if (v.length > max) throw new Error(nombre + " es demasiado largo");
+    return v;
+  };
+  const cliente = {
+    nombre: campo("nombre", "el nombre y apellidos", 3, 80),
+    email: campo("email", "el correo", 5, 120),
+    telefono: campo("telefono", "el teléfono", 9, 20),
+    direccion: campo("direccion", "la dirección", 5, 140),
+    cp: campo("cp", "el código postal", 5, 5),
+    ciudad: campo("ciudad", "la localidad", 2, 60),
+    provincia: campo("provincia", "la provincia", 2, 40),
+    notas: String(c.notas || "").trim().slice(0, 300),
+  };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cliente.email)) throw new Error("El correo no es válido");
+  if (!/^\+?[\d ]{9,19}$/.test(cliente.telefono)) throw new Error("El teléfono no es válido");
+  if (!/^\d{5}$/.test(cliente.cp)) throw new Error("El código postal no es válido");
+  if (CP_SIN_ENVIO.includes(cliente.cp.slice(0, 2))) throw new Error("Para envíos a Canarias, Ceuta o Melilla escríbenos por WhatsApp");
+  return cliente;
+}
+
+// Redsys exige 4 cifras al principio y 12 caracteres alfanuméricos como máximo.
+export function nuevoNumeroPedido(ahora = Date.now()) {
+  const abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const azar = crypto.getRandomValues(new Uint8Array(8));
+  return String(ahora % 10000).padStart(4, "0") + Array.from(azar, b => abc[b % abc.length]).join("");
+}
+
+// ---------- firma Redsys (HMAC_SHA256_V1) ----------
+const b64 = bytes => btoa(String.fromCharCode(...bytes));
+const deB64 = s => Uint8Array.from(atob(s), ch => ch.charCodeAt(0));
+const b64Texto = s => b64(new TextEncoder().encode(s));
+const textoDeB64 = s => new TextDecoder().decode(deB64(s.replace(/-/g, "+").replace(/_/g, "/")));
+
+// Clave propia de cada pedido: 3DES-CBC (IV a ceros, relleno con ceros) del número de pedido con la clave del comercio.
+export function claveDePedido(claveComercioB64, numeroPedido) {
+  const datos = new TextEncoder().encode(numeroPedido);
+  const bloque = new Uint8Array(Math.ceil(datos.length / 8) * 8);
+  bloque.set(datos);
+  const cifrador = des.CBC.instantiate(des.EDE).create({ type: "encrypt", key: Array.from(deB64(claveComercioB64)), iv: new Array(8).fill(0), padding: false });
+  return Uint8Array.from(cifrador.update(Array.from(bloque)).concat(cifrador.final()));
+}
+
+export async function firmar(claveComercioB64, numeroPedido, parametrosB64) {
+  const k = await crypto.subtle.importKey("raw", claveDePedido(claveComercioB64, numeroPedido), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64(new Uint8Array(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode(parametrosB64))));
+}
+
+// Comparación en tiempo constante, admitiendo base64 normal o "url-safe" (así llega en la notificación).
+export function firmasIguales(a, b) {
+  const n = s => String(s || "").replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
+  a = n(a); b = n(b);
+  if (a.length !== b.length || !a.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+
+export async function formularioRedsys(env, numero, pedido, metodo, urlWorker) {
+  const p = {
+    DS_MERCHANT_AMOUNT: String(pedido.total),
+    DS_MERCHANT_ORDER: numero,
+    DS_MERCHANT_MERCHANTCODE: env.REDSYS_COMERCIO,
+    DS_MERCHANT_CURRENCY: "978",
+    DS_MERCHANT_TRANSACTIONTYPE: "0",
+    DS_MERCHANT_TERMINAL: env.REDSYS_TERMINAL,
+    DS_MERCHANT_MERCHANTURL: urlWorker + "/notificacion",
+    DS_MERCHANT_URLOK: env.TIENDA_URL + "/gracias.html",
+    DS_MERCHANT_URLKO: env.TIENDA_URL + "/index.html?pago=ko",
+    DS_MERCHANT_PRODUCTDESCRIPTION: ("Pedido " + numero).slice(0, 125),
+    DS_MERCHANT_CONSUMERLANGUAGE: "001",
+  };
+  if (metodo === "bizum") p.DS_MERCHANT_PAYMETHODS = "z";
+  const parametros = b64Texto(JSON.stringify(p));
+  return {
+    accion: env.REDSYS_URL,
+    campos: { Ds_SignatureVersion: "HMAC_SHA256_V1", Ds_MerchantParameters: parametros, Ds_Signature: await firmar(env.REDSYS_CLAVE, numero, parametros) },
+  };
+}
+
+// ---------- aviso al dueño (hoja de Google mediante Apps Script) ----------
+async function avisar(env, registro) {
+  if (!env.AVISO_URL) return false;
+  try {
+    const r = await fetch(env.AVISO_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token: env.AVISO_TOKEN, pedido: registro }) });
+    return r.ok;
+  } catch (e) { console.log("Aviso fallido:", e.message); return false; }
+}
+
+// ---------- rutas ----------
+async function crearPedido(req, env) {
+  const cuerpo = await req.json();
+  if (cuerpo.acepta !== true) throw new Error("Tienes que aceptar las condiciones de venta");
+  const metodo = cuerpo.metodo === "bizum" ? "bizum" : "tarjeta";
+  const cliente = validarCliente(cuerpo.cliente);
+  const r = await fetch(env.TIENDA_URL + "/catalogo.json", { cf: { cacheTtl: 60 } });
+  if (!r.ok) throw new Error("Catálogo no disponible");
+  const pedido = construirPedido(await r.json(), cuerpo.lineas);
+  const numero = nuevoNumeroPedido();
+  const registro = { numero, estado: "pendiente", creado: new Date().toISOString(), metodo, cliente, ...pedido };
+  await env.PEDIDOS.put("pedido:" + numero, JSON.stringify(registro));
+  return formularioRedsys(env, numero, pedido, metodo, new URL(req.url).origin);
+}
+
+async function notificacion(req, env) {
+  const f = await req.formData();
+  const parametros = String(f.get("Ds_MerchantParameters") || "");
+  let d;
+  try {
+    const crudo = textoDeB64(parametros);
+    try { d = JSON.parse(decodeURIComponent(crudo)); } catch (e) { d = JSON.parse(crudo); }
+  } catch (e) { return new Response("Parámetros ilegibles", { status: 400 }); }
+  const numero = String(d.Ds_Order || "");
+  if (!/^[0-9]{4}[A-Za-z0-9]{0,8}$/.test(numero)) return new Response("Pedido no válido", { status: 400 });
+  if (!firmasIguales(await firmar(env.REDSYS_CLAVE, numero, parametros), f.get("Ds_Signature"))) return new Response("Firma incorrecta", { status: 403 });
+  const guardado = await env.PEDIDOS.get("pedido:" + numero);
+  if (!guardado) return new Response("Pedido desconocido", { status: 404 });
+  const registro = JSON.parse(guardado);
+  if (registro.estado === "pagado") return new Response("OK"); // Redsys puede repetir el aviso
+  const respuesta = parseInt(d.Ds_Response, 10);
+  const autorizado = respuesta >= 0 && respuesta <= 99;
+  const importeOk = String(d.Ds_Amount) === String(registro.total) && String(d.Ds_Currency) === "978";
+  registro.estado = autorizado && importeOk ? "pagado" : (autorizado ? "revisar-importe" : "rechazado");
+  registro.redsys = { respuesta: d.Ds_Response, autorizacion: d.Ds_AuthorisationCode || "", importe: d.Ds_Amount, fecha: new Date().toISOString() };
+  if (registro.estado !== "rechazado") registro.avisado = await avisar(env, registro);
+  await env.PEDIDOS.put("pedido:" + numero, JSON.stringify(registro));
+  return new Response("OK");
+}
+
+export default {
+  async fetch(req, env) {
+    const ruta = new URL(req.url).pathname;
+    if (ruta === "/notificacion" && req.method === "POST") return notificacion(req, env);
+    const cors = { "Access-Control-Allow-Origin": env.TIENDA_URL, "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" };
+    const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", ...cors } });
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+    if (ruta !== "/pedido" || req.method !== "POST") return json({ error: "No encontrado" }, 404);
+    try { return json(await crearPedido(req, env)); }
+    catch (e) { return json({ error: e.message || "Pedido no válido" }, 400); }
+  },
+};

@@ -1,0 +1,53 @@
+# Tienda SENVA Studios
+
+Tienda estática (sin cuotas) con pago por TPV virtual Redsys: tarjeta y Bizum.
+
+## Identidad
+Sigue el manual de identidad de SENVA Studios: paleta de nueve tonos, DejaVu Serif para titulares y Lato para
+texto (servidas desde `fonts/`), logo en `img/logo.png` y `img/logo-claro.png`.
+
+## Qué se cambia en `catalogo.json`
+- `tienda`: textos de portada, WhatsApp, correo, envío, pieza destacada, textos de estudio y encargos.
+- `productos`: una entrada por pieza. Los campos que más vas a tocar:
+  - `disponible`: `false` = "Próximamente" con botón "Avísame cuando esté" (no se puede comprar).
+    Ponlo en `true` cuando la pieza esté impresa, probada, fotografiada y con precio decidido.
+  - `concepto`: `true` muestra el sello "Concepto" sobre la imagen. Ponlo en `false` al subir la foto real.
+  - `precio`: ahora es provisional, sacado del rango `pvpOrientativo` del catálogo.
+  - `imagen`: sustituye el render por la foto real (misma ruta o una nueva dentro de `img/`).
+
+## Archivos
+- `catalogo.json`: marca, WhatsApp, envío y productos. Es lo único que se toca para cambiar la tienda.
+  Lo leen la web y el servidor de pagos: los precios salen siempre de aquí.
+- `index.html` (tienda), `gracias.html` (tras pagar), `legal.html` (textos legales, borrador).
+- `img/`: fotos de producto. En el catálogo, `"imagen": "img/nombre.jpg"`.
+- `pagos/worker.js`: servidor de pagos para Cloudflare Workers (plan gratuito).
+- `pagos/prueba.mjs`: sus pruebas. Dentro de `pagos/`: `npm install` y `npm test`.
+- `pagos/aviso-pedidos.gs`: script para la hoja de Google que apunta cada pedido pagado y manda un correo.
+
+## Cómo funciona una compra
+1. El cliente llena la cesta, pulsa "Finalizar compra" y rellena sus datos de envío.
+2. La web envía al servidor referencia, color, texto, unidades y datos de envío. Nunca precios.
+3. El servidor valida todo contra `catalogo.json`, calcula el total, guarda el pedido como "pendiente"
+   y devuelve un formulario firmado con la clave del comercio.
+4. El cliente paga en la página del banco (Redsys). La tienda no ve la tarjeta.
+5. El banco avisa al servidor. Se comprueban firma e importe; si cuadran, el pedido pasa a "pagado",
+   se apunta en la hoja de control y llega un correo.
+
+Mientras `pagoUrl` esté vacío en `catalogo.json`, el botón hace el pedido por WhatsApp.
+
+## Puesta en marcha
+1. Publicar la tienda y anotar su dirección.
+2. Pedir al banco el TPV virtual Redsys con Bizum. Entregan: código de comercio, terminal y
+   clave SHA-256, primero de pruebas y luego reales.
+3. Cuenta gratuita de Cloudflare. En `pagos/`: rellenar `wrangler.toml`, crear el almacén
+   (`npx wrangler kv namespace create PEDIDOS`), guardar los secretos y `npx wrangler deploy`.
+4. Instalar `aviso-pedidos.gs` en la hoja y poner su dirección en `AVISO_URL`.
+5. Poner la dirección del Worker en `pagoUrl` de `catalogo.json`.
+6. Hacer compras de prueba en el entorno de pruebas del banco (pago aceptado, pago denegado, Bizum).
+   El banco suele exigir esas pruebas antes de pasar a real.
+7. Cambiar `REDSYS_URL` y las claves a las reales.
+
+## Pendiente de verificar
+La firma está comprobada contra la criptografía estándar (3DES + HMAC-SHA256) y sigue la
+especificación HMAC_SHA256_V1 de Redsys, pero todavía no se ha probado contra el banco:
+esa es la primera prueba del paso 6.
