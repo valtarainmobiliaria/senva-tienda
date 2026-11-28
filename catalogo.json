@@ -450,7 +450,8 @@
    "nota": "",
    "imagen": "img/17-ritual.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/17-ritual.glb"
   },
   {
    "ref": "SN-TACTO",

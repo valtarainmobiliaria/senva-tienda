@@ -27,6 +27,7 @@ body{margin:0;background:var(--papel);color:var(--grafito);font:16px/1.5 var(--s
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
 img{max-width:100%;display:block}
+[hidden]{display:none!important}
 h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance}
 .it{font-family:var(--serif);font-style:italic}
 .ancho{max-width:1200px;margin:0 auto;padding:0 24px}
@@ -127,7 +128,16 @@ dialog::backdrop{background:rgba(51,51,51,.55)}
 #ficha{width:min(980px,calc(100% - 24px))}
 #ficha .rej{display:grid;grid-template-columns:1fr 1fr}
 #ficha .img{background:var(--arena-clara);position:relative}
+#ficha .img{min-height:440px}
 #ficha .img img{width:100%;height:100%;object-fit:cover;min-height:320px}
+#f-visor{position:absolute;inset:0;touch-action:none;cursor:grab}
+#f-visor:active{cursor:grabbing}
+#f-visor canvas{display:block;width:100%;height:100%}
+.pista{position:absolute;right:10px;bottom:10px;background:rgba(242,239,232,.92);padding:4px 8px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;pointer-events:none}
+.vista{position:absolute;left:10px;top:10px;z-index:2;display:flex;gap:0}
+.vista button{border:1px solid var(--grafito);background:rgba(242,239,232,.92);padding:6px 12px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.vista button[aria-pressed=true]{background:var(--grafito);color:var(--cal)}
+.nota-color{font-size:13px;color:var(--tenue);margin:6px 0 0}
 #ficha .txt{padding:36px;display:grid;gap:14px;align-content:start}
 #ficha h2{font-size:34px}
 #ficha .it{font-size:18px;color:var(--tenue);margin-top:-8px}
@@ -164,6 +174,7 @@ footer .it{font-size:16px}
   .colores{margin-left:0;width:100%}
   .dos-col{gap:24px}
   #ficha .txt{padding:24px}
+  #ficha .img{min-height:340px}
   .dos{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foto img,.cajon{transition:none}}
@@ -243,7 +254,9 @@ footer .it{font-size:16px}
 
 <dialog id="ficha" aria-labelledby="f-nombre">
   <div class="rej">
-    <div class="img"><img id="f-img" alt=""><span class="sello" id="f-sello">Visualización conceptual</span></div>
+    <div class="img"><img id="f-img" alt=""><div id="f-visor" hidden role="img" aria-label="Vista en 3D de la pieza: arrastra para girarla"></div>
+      <div class="vista" id="f-vista" hidden><button type="button" id="v-3d">3D</button><button type="button" id="v-foto">Imagen</button></div>
+      <span class="sello" id="f-sello">Visualización conceptual</span><span class="pista" id="f-pista" hidden>Arrastra para girar</span></div>
     <div class="txt">
       <button class="cerrar-x" id="f-cerrar" aria-label="Cerrar">×</button>
       <span class="etq" id="f-familia"></span>
@@ -252,7 +265,7 @@ footer .it{font-size:16px}
       <dl>
         <div><dt class="etq">Diseño</dt><dd id="f-diseno"></dd></div>
         <div><dt class="etq">Medidas</dt><dd id="f-medidas"></dd></div>
-        <div><dt class="etq">Color</dt><dd><div class="sel-color" id="f-colores"></div></dd></div>
+        <div><dt class="etq">Color</dt><dd><div class="sel-color" id="f-colores"></div><p class="nota-color" id="f-nota-color" hidden></p></dd></div>
       </dl>
       <p class="aviso-p" id="f-nota" hidden></p>
       <div class="fila total"><span id="f-precio"></span><span class="etq" id="f-estado"></span></div>
@@ -366,9 +379,66 @@ function pintarProductos() {
 }
 
 let enFicha = null, colorFicha = "";
+
+// ---------- Visor 3D: se carga solo cuando la pieza tiene modelo ----------
+let visor = null, tresListo = null;
+const cargarScript = src => new Promise((ok, mal) => { const sc = el("script", {src}); sc.onload = ok; sc.onerror = mal; document.head.append(sc); });
+const cargarTres = () => tresListo || (tresListo = cargarScript("vendor/three.min.js").then(() => cargarScript("vendor/GLTFLoader.js")).then(() => cargarScript("vendor/OrbitControls.js")));
+function cerrarVisor() {
+  if (!visor) return;
+  cancelAnimationFrame(visor.raf); visor.ro.disconnect(); visor.controles.dispose(); visor.renderer.dispose();
+  visor.geo.forEach(g => g.dispose()); visor.mat.dispose(); $("f-visor").replaceChildren(); visor = null;
+}
+async function abrirVisor(p) {
+  cerrarVisor();
+  const caja = $("f-visor"), pieza = p.ref;
+  await cargarTres();
+  const gltf = await new Promise((ok, mal) => new THREE.GLTFLoader().load(p.modelo3d, ok, undefined, mal));
+  if (!enFicha || enFicha.ref !== pieza || !$("ficha").open) return;                 // se cerró o se cambió de pieza mientras cargaba
+  const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.outputEncoding = THREE.sRGBEncoding;
+  caja.replaceChildren(renderer.domElement);
+  const escena = new THREE.Scene(), camara = new THREE.PerspectiveCamera(32, 1, 1, 5000);
+  const tono = c => new THREE.Color(T.colores[c] || "#C9B59C").convertSRGBToLinear();       // los colores de la carta son sRGB
+  const mat = new THREE.MeshStandardMaterial({color: tono(colorFicha), roughness: 0.85, metalness: 0, side: THREE.DoubleSide});
+  const geo = [];
+  gltf.scene.traverse(o => { if (o.isMesh) { o.geometry.computeVertexNormals(); o.material = mat; geo.push(o.geometry); } });
+  const caja3 = new THREE.Box3().setFromObject(gltf.scene), centro = caja3.getCenter(new THREE.Vector3()), tam = caja3.getSize(new THREE.Vector3());
+  gltf.scene.position.sub(centro); escena.add(gltf.scene);
+  escena.add(new THREE.HemisphereLight(0xffffff, 0xb9aa98, 0.85));
+  const sol = new THREE.DirectionalLight(0xffffff, 0.95); sol.position.set(-2.2, 2.4, 2.6); escena.add(sol);
+  const relleno = new THREE.DirectionalLight(0xffffff, 0.35); relleno.position.set(2.5, 0.6, -1.5); escena.add(relleno);
+  const radio = Math.max(tam.x, tam.y, tam.z) * 0.72, dist = radio / Math.sin(camara.fov * Math.PI / 360);
+  camara.position.set(dist * 0.55, dist * 0.34, dist * 0.78);
+  const controles = new THREE.OrbitControls(camara, renderer.domElement);
+  controles.enablePan = false; controles.enableDamping = true; controles.minDistance = dist * 0.6; controles.maxDistance = dist * 1.6;
+  controles.autoRotate = !window.matchMedia("(prefers-reduced-motion: reduce)").matches; controles.autoRotateSpeed = 1.1;
+  controles.addEventListener("start", () => { controles.autoRotate = false; });      // al tocarla, deja de girar sola
+  const ajustar = () => { const w = caja.clientWidth, h = caja.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); camara.aspect = w / h; camara.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(ajustar); ro.observe(caja); ajustar();
+  visor = {renderer, controles, mat, geo, ro, tono, raf: 0};
+  const pinta = () => { if (!visor) return; controles.update(); renderer.render(escena, camara); visor.raf = requestAnimationFrame(pinta); };
+  pinta();
+}
+function ponerVista(en3d) {
+  $("f-visor").hidden = !en3d; $("f-img").hidden = en3d; $("f-pista").hidden = !en3d;
+  $("v-3d").setAttribute("aria-pressed", en3d); $("v-foto").setAttribute("aria-pressed", !en3d);
+  $("f-sello").hidden = en3d ? false : !enFicha.concepto;
+  $("f-sello").textContent = en3d ? "Modelo 3D · prototipo" : "Visualización conceptual";
+  notaColor();
+}
+function notaColor() {
+  // La imagen solo existe en un color: se avisa cuando el elegido es otro, en vez de enseñar un color que no corresponde.
+  const p = enFicha, en3d = !$("f-visor").hidden, base = (p.colores || [])[0];
+  const avisar = !en3d && colorFicha && base && colorFicha !== base;
+  $("f-nota-color").hidden = !avisar;
+  if (avisar) $("f-nota-color").textContent = `La imagen muestra la pieza en ${base}. Tu pedido irá en ${colorFicha}.` + (p.modelo3d ? " Mírala en ese color en la vista 3D." : "");
+}
+$("v-3d").onclick = () => ponerVista(true); $("v-foto").onclick = () => ponerVista(false);
+
 function abrirFicha(p) {
   enFicha = p; colorFicha = filtroColor && (p.colores || []).includes(filtroColor) ? filtroColor : (p.colores || [])[0] || "";
-  $("f-img").src = p.imagen; $("f-img").alt = p.nombre + ", " + p.sub.toLowerCase(); $("f-sello").hidden = !p.concepto;
+  $("f-img").src = p.imagen; $("f-img").alt = p.nombre + ", " + p.sub.toLowerCase();
   $("f-familia").textContent = p.linea + " · " + p.categoria; $("f-nombre").textContent = p.num + " / " + p.nombre; $("f-sub").textContent = p.sub;
   $("f-diseno").textContent = p.descripcion; $("f-medidas").textContent = p.medidas;
   $("f-nota").hidden = !p.nota; $("f-nota").textContent = p.nota || "";
@@ -377,15 +447,19 @@ function abrirFicha(p) {
   $("f-estado").textContent = hay ? "Hecho por encargo" : "Próximamente";
   $("f-boton").textContent = hay ? "Añadir a la cesta" : "Avísame cuando esté";
   $("f-pie").textContent = hay ? T.plazo + "." : "Esta pieza está en fase de prototipo. La imagen es una visualización conceptual y el precio es orientativo. Escríbenos y te avisamos cuando esté disponible.";
+  $("f-vista").hidden = !p.modelo3d;
   pintarColoresFicha(); $("ficha").showModal();
+  ponerVista(false);
+  if (p.modelo3d) abrirVisor(p).then(() => { if (visor) ponerVista(true); }).catch(() => { $("f-vista").hidden = true; ponerVista(false); });
 }
 function pintarColoresFicha() {
   $("f-colores").replaceChildren(...(enFicha.colores || []).map(c => {
     const b = el("button", {type: "button"}, [punto(c), c]); b.setAttribute("aria-pressed", c === colorFicha);
-    b.onclick = () => { colorFicha = c; pintarColoresFicha(); };
+    b.onclick = () => { colorFicha = c; if (visor) visor.mat.color.copy(visor.tono(c)); pintarColoresFicha(); notaColor(); };
     return b;
   }));
 }
+$("ficha").addEventListener("close", cerrarVisor);
 $("f-cerrar").onclick = () => $("ficha").close();
 $("ficha").onclick = ev => { if (ev.target === $("ficha")) $("ficha").close(); };
 $("f-boton").onclick = () => {
