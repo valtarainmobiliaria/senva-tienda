@@ -333,7 +333,8 @@
    "nota": "",
    "imagen": "img/12-ronda.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/12-ronda.glb"
   },
   {
    "ref": "SN-LUNA",
@@ -551,7 +552,8 @@
    "nota": "",
    "imagen": "img/21-espuma.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/21-espuma.glb"
   },
   {
    "ref": "SN-ORILLA",
@@ -575,7 +577,8 @@
    "nota": "",
    "imagen": "img/22-orilla.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/22-orilla.glb"
   },
   {
    "ref": "SN-SAVIA",
@@ -649,7 +652,8 @@
    "nota": "",
    "imagen": "img/25-delta.jpg",
    "concepto": true,
-   "disponible": false
+   "disponible": false,
+   "modelo3d": "modelos/25-delta.glb"
   },
   {
    "ref": "SN-PLIEGUE",
