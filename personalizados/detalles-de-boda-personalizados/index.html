@@ -13,10 +13,10 @@
 <meta property="og:image" content="../../personalizados/compartir.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../img/icono.png">
-<link rel="preload" href="../../fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"DejaVu Serif";src:url(../../fonts/dejavu-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Bricolage";src:url(../../fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"DejaVu Serif";src:url(../../fonts/dejavu-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}
 @font-face{font-family:"Lato";src:url(../../fonts/lato-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Lato";src:url(../../fonts/lato-bold.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -26,32 +26,40 @@
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<header class="top"><div class="ancho">
+<header class="top" id="top"><div class="barra">
   <a class="logo" href="../../personalizados/" aria-label="SENVA Personalizados, inicio"><img src="../../img/logo.png" alt="SENVA" width="900" height="277"><span>Personalizados</span></a>
-  <nav aria-label="Principal"><a href="../../personalizados/#categorias">Qué hacemos</a><a href="../../personalizados/#como">Cómo pedir</a><a href="#presupuesto">Presupuesto</a><a href="../../index.html#cesta">Cesta</a></nav>
-</div>
-<div class="sub"><div class="ancho"><a href="../../personalizados/trofeos-personalizados/">Trofeos</a><a href="../../personalizados/regalos-para-equipos-y-clubes/">Equipos y clubes</a><a href="../../personalizados/detalles-de-comunion-personalizados/">Comunión</a><a href="../../personalizados/detalles-de-boda-personalizados/">Boda</a><a href="../../personalizados/detalles-de-bautizo-y-nacimiento/">Bautizo y nacimiento</a><a href="../../personalizados/regalos-de-empresa-personalizados/">Empresas</a><a href="../../personalizados/regalos-para-profesores-y-fin-de-curso/">Colegios</a><a href="../../personalizados/soportes-para-mandos-y-auriculares/">Soportes</a><a href="../../personalizados/expositores-para-colecciones/">Expositores</a><a href="../../personalizados/regalos-personalizados-con-nombre/">Regalos con nombre</a></div></div></header>
+  <nav aria-label="Principal"><a href="../../personalizados/#categorias">Qué hacemos</a><a href="../../personalizados/#como">Cómo pedir</a><a href="../../index.html#cesta">Cesta</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
+</div></header>
 <main id="contenido">
-<section class="hero"><div class="ancho">
-  <nav class="migas" aria-label="Estás en"><a href="../">Personalizados</a> › <span>Detalles de boda personalizados</span></nav>
-  <h1>Detalles de boda personalizados</h1>
-  <p class="intro">Recuerdos para invitados con vuestros nombres y la fecha, marcasitios con el nombre de cada persona y piezas a juego con los colores de la boda. Todo diseñado para vuestra celebración.</p>
-  <p><a class="btn" href="#presupuesto">Pedir presupuesto</a></p>
+<section class="hero"><div class="manchas" aria-hidden="true"><i></i><i></i><i></i></div><div class="ancho hero-rej">
+  <div class="hero-txt"><nav class="migas" aria-label="Estás en"><a href="../">Personalizados</a> › <span>Detalles de boda personalizados</span></nav>
+    <span class="etq">Celebraciones</span>
+    <h1>Detalles de boda personalizados</h1>
+    <p class="intro">Recuerdos para invitados con vuestros nombres y la fecha, marcasitios con el nombre de cada persona y piezas a juego con los colores de la boda. Todo diseñado para vuestra celebración.</p>
+    <p class="botones"><a class="btn" href="#presupuesto">Pedir presupuesto <b>→</b></a></p>
+  </div>
+  <div class="probador" id="probador" data-ejemplos='[&quot;Marta &amp; Dani&quot;, &quot;Sí, quiero&quot;, &quot;Mesa 4&quot;, &quot;12·06·27&quot;]'>
+    <span class="etq">Pruébalo</span>
+    <div class="lienzo"><div class="palabra" role="img"></div></div>
+    <div class="mandos"><input aria-label="Escribe un nombre" placeholder="Escribe un nombre…" maxlength="14" autocomplete="off">
+      <div class="tonos" role="group" aria-label="Color"><button type="button" data-c="#B16A50" data-s="#F2EFE8" style="--c:#B16A50" aria-label="Arcilla" aria-pressed="true"></button><button type="button" data-c="#2848AA" data-s="#F2EFE8" style="--c:#2848AA" aria-label="Cobalto" aria-pressed="false"></button><button type="button" data-c="#682C3D" data-s="#F2EFE8" style="--c:#682C3D" aria-label="Vino" aria-pressed="false"></button><button type="button" data-c="#777D60" data-s="#F2EFE8" style="--c:#777D60" aria-label="Oliva" aria-pressed="false"></button><button type="button" data-c="#E9DB99" data-s="#333333" style="--c:#E9DB99" aria-label="Mantequilla" aria-pressed="false"></button><button type="button" data-c="#B6A8C5" data-s="#333333" style="--c:#B6A8C5" aria-label="Lila" aria-pressed="false"></button><button type="button" data-c="#333333" data-s="#F2EFE8" style="--c:#333333" aria-label="Grafito" aria-pressed="false"></button></div></div>
+    <a class="usar" href="#presupuesto">Lo quiero así →</a>
+  </div>
 </div></section>
-<ul class="ventajas"><li>Vista previa antes de fabricar</li><li>Desde una unidad</li><li>Precio de grupo desde 12</li><li>Envío a toda España</li></ul>
+<div class="cinta" aria-label="Categorías"><div class="tira"><a href="../trofeos-personalizados/">Trofeos</a><i>✦</i><a href="../regalos-para-equipos-y-clubes/">Equipos y clubes</a><i>✦</i><a href="../detalles-de-comunion-personalizados/">Comunión</a><i>✦</i><a href="../detalles-de-bautizo-y-nacimiento/">Bautizo y nacimiento</a><i>✦</i><a href="../regalos-de-empresa-personalizados/">Empresas</a><i>✦</i><a href="../regalos-para-profesores-y-fin-de-curso/">Colegios</a><i>✦</i><a href="../soportes-para-mandos-y-auriculares/">Soportes</a><i>✦</i><a href="../expositores-para-colecciones/">Expositores</a><i>✦</i><a href="../regalos-personalizados-con-nombre/">Regalos con nombre</a><i>✦</i></div><div class="tira" aria-hidden="true"><a href="../trofeos-personalizados/">Trofeos</a><i>✦</i><a href="../regalos-para-equipos-y-clubes/">Equipos y clubes</a><i>✦</i><a href="../detalles-de-comunion-personalizados/">Comunión</a><i>✦</i><a href="../detalles-de-bautizo-y-nacimiento/">Bautizo y nacimiento</a><i>✦</i><a href="../regalos-de-empresa-personalizados/">Empresas</a><i>✦</i><a href="../regalos-para-profesores-y-fin-de-curso/">Colegios</a><i>✦</i><a href="../soportes-para-mandos-y-auriculares/">Soportes</a><i>✦</i><a href="../expositores-para-colecciones/">Expositores</a><i>✦</i><a href="../regalos-personalizados-con-nombre/">Regalos con nombre</a><i>✦</i></div></div>
 
 <section class="sec"><div class="ancho dos">
-  <div><span class="etq">Qué hacemos</span><h2>Detalles de boda personalizados a tu medida</h2><p>Partimos de vuestra paleta de colores y de la tipografía de la invitación para que todo hable el mismo idioma. Os enviamos la propuesta con vista previa y, una vez aprobada, fabricamos la serie completa.</p><p>Trabajamos por encargo y con fecha cerrada: el pedido llega al menos dos semanas antes de la boda.</p></div>
-  <ul class="lista"><li>Detalles para invitados con nombres y fecha</li><li>Marcasitios y números de mesa</li><li>Figura o adorno para la tarta</li><li>Cartel de bienvenida y señalética a juego</li><li>Regalo para padrinos, testigos y damas de honor</li></ul>
+  <div class="rv"><span class="etq">Qué hacemos</span><h2>Detalles de boda personalizados <em>a tu medida</em></h2><p>Partimos de vuestra paleta de colores y de la tipografía de la invitación para que todo hable el mismo idioma. Os enviamos la propuesta con vista previa y, una vez aprobada, fabricamos la serie completa.</p><p>Trabajamos por encargo y con fecha cerrada: el pedido llega al menos dos semanas antes de la boda.</p></div>
+  <ul class="lista"><li class="rv" style="--i:0"><b>01</b>Detalles para invitados con nombres y fecha</li><li class="rv" style="--i:1"><b>02</b>Marcasitios y números de mesa</li><li class="rv" style="--i:2"><b>03</b>Figura o adorno para la tarta</li><li class="rv" style="--i:3"><b>04</b>Cartel de bienvenida y señalética a juego</li><li class="rv" style="--i:4"><b>05</b>Regalo para padrinos, testigos y damas de honor</li></ul>
 </div></section>
-<section class="sec fondo"><div class="ancho"><span class="etq">Cómo pedir</span><h2>Tres pasos, sin sorpresas</h2>
-  <ol class="pasos"><li><strong>Cuéntanos qué necesitas</strong><span>Para quién es, cuántas unidades y qué texto lleva. Si es para un grupo, basta con la lista de nombres.</span></li><li><strong>Te enviamos la vista previa</strong><span>Ves cómo queda con tu texto y tus colores antes de fabricar nada. Presupuesto cerrado en el día.</span></li><li><strong>Lo fabricamos y te lo enviamos</strong><span>Pedidos sueltos en 48 horas. Tiradas para grupos, en el plazo que acordemos por escrito.</span></li></ol></div></section>
-<section class="sec"><div class="ancho estrecho"><h2>Preguntas frecuentes</h2><details><summary>¿Con cuánta antelación hay que pedir los detalles de boda?</summary><p>Lo recomendable son tres meses. Con menos margen, consúltanos: depende del número de invitados.</p></details><details><summary>¿Hacéis un diseño exclusivo para nuestra boda?</summary><p>Sí. Adaptamos el diseño a vuestros nombres, fecha, colores y estilo de la invitación.</p></details><details><summary>¿Cuál es el pedido mínimo para una boda?</summary><p>No hay mínimo. El precio por unidad baja a partir de 12 unidades y de nuevo a partir de 50.</p></details><details><summary>¿Se puede devolver un artículo personalizado?</summary><p>Los artículos hechos a medida no admiten devolución por cambio de opinión. Si la pieza llega con un defecto o con un error nuestro, la repetimos sin coste.</p></details><details><summary>¿Hacéis escudos, personajes o marcas?</summary><p>Solo si el diseño es tuyo o tienes permiso para usarlo, como el logotipo de tu empresa o el escudo de tu club. No reproducimos marcas ni personajes de terceros.</p></details></div></section>
+<section class="sec oscuro"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
+  <ol class="pasos"><li class="rv" style="--i:0"><strong>Cuéntanos qué necesitas</strong><span>Para quién es, cuántas unidades y qué texto lleva. Si es para un grupo, basta con la lista de nombres.</span></li><li class="rv" style="--i:1"><strong>Te enviamos la vista previa</strong><span>Ves cómo queda con tu texto y tus colores antes de fabricar nada. Presupuesto cerrado en el día.</span></li><li class="rv" style="--i:2"><strong>Lo fabricamos y te lo enviamos</strong><span>Pedidos sueltos en 48 horas. Tiradas para grupos, en el plazo que acordemos por escrito.</span></li></ol></div></section>
+<section class="sec"><div class="ancho estrecho rv"><span class="etq">Dudas</span><h2>Preguntas frecuentes</h2><details><summary>¿Con cuánta antelación hay que pedir los detalles de boda?</summary><p>Lo recomendable son tres meses. Con menos margen, consúltanos: depende del número de invitados.</p></details><details><summary>¿Hacéis un diseño exclusivo para nuestra boda?</summary><p>Sí. Adaptamos el diseño a vuestros nombres, fecha, colores y estilo de la invitación.</p></details><details><summary>¿Cuál es el pedido mínimo para una boda?</summary><p>No hay mínimo. El precio por unidad baja a partir de 12 unidades y de nuevo a partir de 50.</p></details><details><summary>¿Se puede devolver un artículo personalizado?</summary><p>Los artículos hechos a medida no admiten devolución por cambio de opinión. Si la pieza llega con un defecto o con un error nuestro, la repetimos sin coste.</p></details><details><summary>¿Hacéis escudos, personajes o marcas?</summary><p>Solo si el diseño es tuyo o tienes permiso para usarlo, como el logotipo de tu empresa o el escudo de tu club. No reproducimos marcas ni personajes de terceros.</p></details></div></section>
 <section class="sec presu-sec" id="presupuesto"><div class="ancho dos">
-  <div><span class="etq">Presupuesto en el día</span><h2>Cuéntanos qué necesitas</h2>
+  <div class="rv"><span class="etq">Presupuesto en el día</span><h2>Cuéntanos qué necesitas</h2>
   <p>Te respondemos con precio cerrado y una vista previa. Sin compromiso.</p>
   <p class="nota">También por correo: <a href="mailto:hola@senvastudios.es">hola@senvastudios.es</a></p></div>
-  <form class="presu" data-tema="detalles de boda personalizados">
+  <form class="presu rv" data-tema="detalles de boda personalizados">
     <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
     <div class="par"><label>Unidades<input name="uds" inputmode="numeric" placeholder="Por ejemplo, 15"></label>
     <label>Lo necesitas para<input name="fecha" placeholder="Fecha o «sin prisa»"></label></div>
@@ -60,9 +68,10 @@
     <p class="nota">Se abre WhatsApp con tu mensaje ya escrito.</p>
   </form>
 </div></section>
-<section class="sec"><div class="ancho"><span class="etq">También hacemos</span><div class="rej-cat peq"><a class="cat" href="../detalles-de-comunion-personalizados/"><strong>Detalles de comunión personalizados</strong><em>Ver más</em></a><a class="cat" href="../detalles-de-bautizo-y-nacimiento/"><strong>Detalles de bautizo y regalos de nacimiento</strong><em>Ver más</em></a><a class="cat" href="../trofeos-personalizados/"><strong>Trofeos y premios personalizados</strong><em>Ver más</em></a><a class="cat" href="../regalos-para-equipos-y-clubes/"><strong>Regalos para equipos y clubes deportivos</strong><em>Ver más</em></a></div></div></section>
+<section class="sec"><div class="ancho"><div class="cab rv"><span class="etq">También hacemos</span><h2>Sigue <em>mirando</em></h2></div><div class="rej-cat"><a class="cat rv" href="../detalles-de-comunion-personalizados/" style="--c:#682C3D;--s:#F2EFE8;--i:2"><small>03 · Celebraciones</small><strong>Detalles de comunión personalizados</strong><span>Recuerdos de comunión con el nombre del niño o la niña y la fecha, en los colores de la celebración. Un detalle que los invitados guardan porque está hecho para ese día.</span><em>Ver más <b>→</b></em></a><a class="cat rv" href="../detalles-de-bautizo-y-nacimiento/" style="--c:#E9DB99;--s:#333333;--i:0"><small>05 · Celebraciones</small><strong>Detalles de bautizo y regalos de nacimiento</strong><span>El nombre del bebé y su fecha en un recuerdo para los invitados o en un regalo para su habitación. Hecho por encargo, en tonos suaves o en los colores que prefieras.</span><em>Ver más <b>→</b></em></a><a class="cat rv" href="../trofeos-personalizados/" style="--c:#B16A50;--s:#F2EFE8;--i:0"><small>01 · Clubes y competiciones</small><strong>Trofeos y premios personalizados</strong><span>Trofeos con el nombre del torneo, la categoría, la fecha y el puesto, en los colores de tu club o de tu evento. Diseño propio para que tu entrega de premios no se parezca a ninguna otra.</span><em>Ver más <b>→</b></em></a><a class="cat rv" href="../regalos-para-equipos-y-clubes/" style="--c:#2848AA;--s:#F2EFE8;--i:1"><small>02 · Clubes y competiciones</small><strong>Regalos para equipos y clubes deportivos</strong><span>Un detalle con el nombre y el dorsal de cada jugador, en los colores del equipo. Para el final de temporada, un torneo, el regalo del entrenador o la bienvenida a los nuevos.</span><em>Ver más <b>→</b></em></a></div></div></section>
 </main>
 <footer><div class="ancho">
+  <p class="pie-lema">Dinos un nombre.<br><em>Nosotros le damos forma.</em></p>
   <div class="pie-cats"><div><strong>Clubes y competiciones</strong><a href="../../personalizados/trofeos-personalizados/">Trofeos y premios personalizados</a><a href="../../personalizados/regalos-para-equipos-y-clubes/">Regalos para equipos y clubes deportivos</a></div><div><strong>Celebraciones</strong><a href="../../personalizados/detalles-de-comunion-personalizados/">Detalles de comunión personalizados</a><a href="../../personalizados/detalles-de-boda-personalizados/">Detalles de boda personalizados</a><a href="../../personalizados/detalles-de-bautizo-y-nacimiento/">Detalles de bautizo y regalos de nacimiento</a></div><div><strong>Empresas y colegios</strong><a href="../../personalizados/regalos-de-empresa-personalizados/">Regalos de empresa personalizados</a><a href="../../personalizados/regalos-para-profesores-y-fin-de-curso/">Regalos para profesores y fin de curso</a></div><div><strong>Juego y colección</strong><a href="../../personalizados/soportes-para-mandos-y-auriculares/">Soportes para mandos y auriculares</a><a href="../../personalizados/expositores-para-colecciones/">Expositores para colecciones</a></div><div><strong>Regalos</strong><a href="../../personalizados/regalos-personalizados-con-nombre/">Regalos personalizados con nombre</a></div></div>
   <div class="pie-fin">
     <span>© 2026 SENVA Studios · Valladolid, España</span>
@@ -71,6 +80,35 @@
 </div></footer>
 <script>
 const WA = "34600000000";
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Cabecera que se compacta al bajar
+addEventListener("scroll", () => document.getElementById("top").classList.toggle("baja", scrollY > 40), {passive: true});
+// Aparición al entrar en pantalla
+const ojo = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("visto"); ojo.unobserve(x.target); } }), {threshold: .12});
+document.querySelectorAll(".rv").forEach(n => ojo.observe(n));
+// Probador: el nombre que escribas, en grande y con el color elegido
+const pr = document.getElementById("probador");
+if (pr) {
+  const palabra = pr.querySelector(".palabra"), campo = pr.querySelector("input"), ejemplos = JSON.parse(pr.dataset.ejemplos);
+  let i = 0, bucle;
+  const pintar = txt => {
+    palabra.replaceChildren(...[...txt].map((ch, n) => { const s = document.createElement("span"); s.textContent = ch === " " ? "\u00a0" : ch; s.style.setProperty("--n", n); return s; }));
+    palabra.style.setProperty("--largo", Math.max(txt.length, 4));
+    palabra.setAttribute("aria-label", txt);
+  };
+  const girar = () => { i = (i + 1) % ejemplos.length; pintar(ejemplos[i]); };
+  pintar(ejemplos[0]);
+  if (!quieto) bucle = setInterval(girar, 2400);
+  campo.addEventListener("input", () => { clearInterval(bucle); pintar(campo.value.trim() || ejemplos[i]); });
+  pr.querySelectorAll(".tonos button").forEach(b => b.addEventListener("click", () => {
+    pr.querySelectorAll(".tonos button").forEach(o => o.setAttribute("aria-pressed", o === b));
+    document.documentElement.style.setProperty("--tono", b.dataset.c); document.documentElement.style.setProperty("--sobre", b.dataset.s);
+  }));
+  pr.querySelector(".usar").addEventListener("click", () => {
+    const idea = document.querySelector("form.presu textarea");
+    if (idea && campo.value.trim()) idea.value = "Texto: " + campo.value.trim() + "\n";
+  });
+}
 document.querySelectorAll("form.presu").forEach(f => f.addEventListener("submit", ev => {
   ev.preventDefault();
   const d = new FormData(f), l = ["Hola, quiero un presupuesto de " + f.dataset.tema + ".", ""];

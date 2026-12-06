@@ -64,10 +64,10 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
 <meta property="og:image" content="{imagen}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{raiz}img/icono.png">
-<link rel="preload" href="{raiz}fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{raiz}fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{raiz}fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{{font-family:"DejaVu Serif";src:url({raiz}fonts/dejavu-serif.woff2) format("woff2");font-display:swap}}
+@font-face{{font-family:"Bricolage";src:url({raiz}fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}}
 @font-face{{font-family:"DejaVu Serif";src:url({raiz}fonts/dejavu-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}}
 @font-face{{font-family:"Lato";src:url({raiz}fonts/lato-regular.woff2) format("woff2");font-weight:400;font-display:swap}}
 @font-face{{font-family:"Lato";src:url({raiz}fonts/lato-bold.woff2) format("woff2");font-weight:700;font-display:swap}}
@@ -77,15 +77,15 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
 </head>
 <body>
 <a class="salto" href="#contenido">Saltar al contenido</a>
-<header class="top"><div class="ancho">
+<header class="top" id="top"><div class="barra">
   <a class="logo" href="{p}" aria-label="{e(S["nombre"])}, inicio"><img src="{raiz}img/logo.png" alt="SENVA" width="900" height="277"><span>Personalizados</span></a>
-  <nav aria-label="Principal"><a href="{p}#categorias">Qué hacemos</a><a href="{p}#como">Cómo pedir</a><a href="#presupuesto">Presupuesto</a><a href="{raiz}index.html#cesta">Cesta</a></nav>
-</div>
-<div class="sub"><div class="ancho">{menu}</div></div></header>
+  <nav aria-label="Principal"><a href="{p}#categorias">Qué hacemos</a><a href="{p}#como">Cómo pedir</a><a href="{raiz}index.html#cesta">Cesta</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
+</div></header>
 <main id="contenido">
 {cuerpo}
 </main>
 <footer><div class="ancho">
+  <p class="pie-lema">Dinos un nombre.<br><em>Nosotros le damos forma.</em></p>
   <div class="pie-cats">{pie_cats}</div>
   <div class="pie-fin">
     <span>© {datetime.date.today().year} {e(T["marca"])} · {e(T["lugar"])}</span>
@@ -94,6 +94,35 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
 </div></footer>
 <script>
 const WA = "{T["whatsapp"]}";
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Cabecera que se compacta al bajar
+addEventListener("scroll", () => document.getElementById("top").classList.toggle("baja", scrollY > 40), {{passive: true}});
+// Aparición al entrar en pantalla
+const ojo = new IntersectionObserver(es => es.forEach(x => {{ if (x.isIntersecting) {{ x.target.classList.add("visto"); ojo.unobserve(x.target); }} }}), {{threshold: .12}});
+document.querySelectorAll(".rv").forEach(n => ojo.observe(n));
+// Probador: el nombre que escribas, en grande y con el color elegido
+const pr = document.getElementById("probador");
+if (pr) {{
+  const palabra = pr.querySelector(".palabra"), campo = pr.querySelector("input"), ejemplos = JSON.parse(pr.dataset.ejemplos);
+  let i = 0, bucle;
+  const pintar = txt => {{
+    palabra.replaceChildren(...[...txt].map((ch, n) => {{ const s = document.createElement("span"); s.textContent = ch === " " ? "\\u00a0" : ch; s.style.setProperty("--n", n); return s; }}));
+    palabra.style.setProperty("--largo", Math.max(txt.length, 4));
+    palabra.setAttribute("aria-label", txt);
+  }};
+  const girar = () => {{ i = (i + 1) % ejemplos.length; pintar(ejemplos[i]); }};
+  pintar(ejemplos[0]);
+  if (!quieto) bucle = setInterval(girar, 2400);
+  campo.addEventListener("input", () => {{ clearInterval(bucle); pintar(campo.value.trim() || ejemplos[i]); }});
+  pr.querySelectorAll(".tonos button").forEach(b => b.addEventListener("click", () => {{
+    pr.querySelectorAll(".tonos button").forEach(o => o.setAttribute("aria-pressed", o === b));
+    document.documentElement.style.setProperty("--tono", b.dataset.c); document.documentElement.style.setProperty("--sobre", b.dataset.s);
+  }}));
+  pr.querySelector(".usar").addEventListener("click", () => {{
+    const idea = document.querySelector("form.presu textarea");
+    if (idea && campo.value.trim()) idea.value = "Texto: " + campo.value.trim() + "\\n";
+  }});
+}}
 document.querySelectorAll("form.presu").forEach(f => f.addEventListener("submit", ev => {{
   ev.preventDefault();
   const d = new FormData(f), l = ["Hola, quiero un presupuesto de " + f.dataset.tema + ".", ""];
@@ -116,12 +145,41 @@ document.querySelectorAll("form.comprar").forEach(f => f.addEventListener("submi
 """
 
 
+TONOS = [("Arcilla", "#B16A50", "#F2EFE8"), ("Cobalto", "#2848AA", "#F2EFE8"), ("Vino", "#682C3D", "#F2EFE8"), ("Oliva", "#777D60", "#F2EFE8"),
+         ("Mantequilla", "#E9DB99", "#333333"), ("Lila", "#B6A8C5", "#333333"), ("Grafito", "#333333", "#F2EFE8")]
+
+
+def heroe(*, etiqueta, h1, entrada, ejemplos, migas_html="", extra=""):
+    tonos = "".join(f'<button type="button" data-c="{c}" data-s="{s2}" style="--c:{c}" aria-label="{n}" aria-pressed="{str(i == 0).lower()}"></button>'
+                    for i, (n, c, s2) in enumerate(TONOS))
+    return f"""<section class="hero"><div class="manchas" aria-hidden="true"><i></i><i></i><i></i></div><div class="ancho hero-rej">
+  <div class="hero-txt">{migas_html}
+    <span class="etq">{e(etiqueta)}</span>
+    <h1>{e(h1)}</h1>
+    <p class="intro">{e(entrada)}</p>
+    <p class="botones"><a class="btn" href="#presupuesto">Pedir presupuesto <b>→</b></a>{extra}</p>
+  </div>
+  <div class="probador" id="probador" data-ejemplos='{e(json.dumps(ejemplos, ensure_ascii=False))}'>
+    <span class="etq">Pruébalo</span>
+    <div class="lienzo"><div class="palabra" role="img"></div></div>
+    <div class="mandos"><input aria-label="Escribe un nombre" placeholder="Escribe un nombre…" maxlength="14" autocomplete="off">
+      <div class="tonos" role="group" aria-label="Color">{tonos}</div></div>
+    <a class="usar" href="#presupuesto">Lo quiero así →</a>
+  </div>
+</div></section>"""
+
+
+def cinta(cats, prefijo, actual=None):
+    una = "".join(f'<a href="{prefijo}{c["slug"]}/">{e(c["corto"])}</a><i>✦</i>' for c in cats if c is not actual)
+    return f'<div class="cinta" aria-label="Categorías"><div class="tira">{una}</div><div class="tira" aria-hidden="true">{una}</div></div>'
+
+
 def bloque_presupuesto(tema, T):
     return f"""<section class="sec presu-sec" id="presupuesto"><div class="ancho dos">
-  <div><span class="etq">Presupuesto en el día</span><h2>Cuéntanos qué necesitas</h2>
+  <div class="rv"><span class="etq">Presupuesto en el día</span><h2>Cuéntanos qué necesitas</h2>
   <p>Te respondemos con precio cerrado y una vista previa. Sin compromiso.</p>
   <p class="nota">También por correo: <a href="mailto:{e(T["email"])}">{e(T["email"])}</a></p></div>
-  <form class="presu" data-tema="{e(tema)}">
+  <form class="presu rv" data-tema="{e(tema)}">
     <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
     <div class="par"><label>Unidades<input name="uds" inputmode="numeric" placeholder="Por ejemplo, 15"></label>
     <label>Lo necesitas para<input name="fecha" placeholder="Fecha o «sin prisa»"></label></div>
@@ -133,7 +191,7 @@ def bloque_presupuesto(tema, T):
 
 
 def bloque_faq(faq):
-    return ('<section class="sec"><div class="ancho estrecho"><h2>Preguntas frecuentes</h2>'
+    return ('<section class="sec"><div class="ancho estrecho rv"><span class="etq">Dudas</span><h2>Preguntas frecuentes</h2>'
             + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
             + "</div></section>")
 
@@ -153,7 +211,7 @@ def tarjeta(p, raiz, T):
         campos += '<label>Color<select name="color">' + "".join(f"<option>{e(c)}</option>" for c in p["colores"]) + "</select></label>"
     boton = '<button class="btn">Añadir a la cesta</button>' if hay else '<a class="btn linea" href="#presupuesto">Próximamente · Avísame</a>'
     grupo = f'<span class="grupo">Desde {p["udsGrupo"]} uds: {eur(p["precioGrupo"])}/ud</span>' if p.get("precioGrupo") else ""
-    return f"""<article class="prod" id="{e(p["ref"])}">
+    return f"""<article class="prod rv" id="{e(p["ref"])}">
   <div class="foto"><img src="{raiz}{e(p["imagen"])}" alt="{e(p["nombre"] + ", " + p.get("sub", "").lower())}" loading="lazy" width="800" height="800"></div>
   <h3>{e(p["nombre"])}</h3><p class="it">{e(p.get("sub", ""))}</p><p>{e(p.get("descripcion", ""))}</p>
   <p class="precio">{eur(p["precio"])} {grupo}</p>
@@ -190,24 +248,26 @@ def main():
     rutas = []
 
     # ---------- Portada ----------
-    por_grupo = ""
-    for g in con["grupos"]:
-        cs = [c for c in cats if c["grupo"] == g]
-        if cs:
-            por_grupo += f'<h3 class="grupo-t">{e(g)}</h3><div class="rej-cat">' + "".join(
-                f'<a class="cat" href="{c["slug"]}/"><strong>{e(c["nombre"])}</strong><span>{e(c["entrada"])}</span><em>Ver más</em></a>' for c in cs) + "</div>"
-    cuerpo = f"""<section class="hero"><div class="ancho">
-  <span class="etq">Taller propio · {e(T["lugar"])}</span>
-  <h1>{e(S["h1"])}</h1>
-  <p class="intro">{e(S["entrada"])}</p>
-  <p><a class="btn" href="#presupuesto">Pedir presupuesto</a> <a class="btn linea" href="#categorias">Ver qué hacemos</a></p>
-</div></section>
-<ul class="ventajas"><li>Vista previa antes de fabricar</li><li>Desde una unidad</li><li>Pedidos sueltos en 48 horas</li><li>Envío a toda España</li></ul>
-<section class="sec" id="categorias"><div class="ancho"><span class="etq">Qué hacemos</span><h2>Personalizados para cada ocasión</h2>{por_grupo}</div></section>
-<section class="sec fondo" id="como"><div class="ancho"><span class="etq">Cómo pedir</span><h2>Tres pasos, sin sorpresas</h2>
-  <ol class="pasos">{"".join(f"<li><strong>{e(a)}</strong><span>{e(b)}</span></li>" for a, b in S["pasos"])}</ol></div></section>
-<section class="sec"><div class="ancho"><span class="etq">Por qué SENVA</span><h2>Lo que nos diferencia</h2>
-  <div class="rej-raz">{"".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in S["razones"])}</div></div></section>
+    colores = ["#B16A50", "#2848AA", "#682C3D", "#777D60", "#E9DB99", "#B6A8C5", "#333333", "#C9B59C"]
+    claros = {"#E9DB99", "#B6A8C5", "#C9B59C"}
+
+    def carta(c, n, prefijo):
+        col = colores[n % len(colores)]
+        return (f'<a class="cat rv" href="{prefijo}{c["slug"]}/" style="--c:{col};--s:{"#333333" if col in claros else "#F2EFE8"};--i:{n % 4}">'
+                f'<small>{n + 1:02d} · {e(c["grupo"])}</small><strong>{e(c["nombre"])}</strong><span>{e(c["entrada"])}</span><em>Ver más <b>→</b></em></a>')
+
+    pasos = "".join(f'<li class="rv" style="--i:{n}"><strong>{e(a)}</strong><span>{e(b)}</span></li>' for n, (a, b) in enumerate(S["pasos"]))
+    cuerpo = f"""{heroe(etiqueta="Taller propio · " + T["lugar"], h1=S["h1"], entrada=S["entrada"],
+                  ejemplos=["Álex", "Coraima", "Equipo 7", "Lucía", "4.º B", "Marta & Dani"],
+                  extra=' <a class="btn linea" href="#categorias">Ver qué hacemos</a>')}
+{cinta(cats, "")}
+<section class="sec" id="categorias"><div class="ancho"><div class="cab rv"><span class="etq">Qué hacemos</span><h2>Un personalizado<br><em>para cada ocasión</em></h2></div>
+  <div class="rej-cat">{"".join(carta(c, n, "") for n, c in enumerate(cats))}</div></div></section>
+<section class="sec oscuro" id="como"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
+  <ol class="pasos">{pasos}</ol></div></section>
+<section class="sec"><div class="ancho"><div class="cab rv"><span class="etq">Por qué SENVA</span><h2>Lo que nos <em>diferencia</em></h2></div>
+  <div class="rej-raz">{"".join(f'<div class="rv" style="--i:{n}"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for n, (a, b) in enumerate(S["razones"]))}</div></div></section>
+<div class="cinta grande" aria-hidden="true"><div class="tira">{"".join(f"<span>{x}</span><i>✦</i>" for x in ["Tu nombre", "Tu dorsal", "Tu fecha", "Tus colores", "Tu equipo", "Tu logotipo"]) * 2}</div></div>
 {bloque_faq(S["faq"])}
 {bloque_presupuesto("un pedido personalizado", T)}"""
     org = {"@context": "https://schema.org", "@type": "OnlineStore", "name": S["nombre"], "description": S["descripcion"],
@@ -225,28 +285,25 @@ def main():
         ruta = f'personalizados/{c["slug"]}/'
         mios = [p for p in prods if p.get("seccion") == c["slug"]]
         if mios:
-            tienda = ('<section class="sec" id="tienda"><div class="ancho"><span class="etq">Tienda</span><h2>Disponibles ahora</h2><div class="rejilla">'
+            tienda = ('<section class="sec" id="tienda"><div class="ancho"><div class="cab rv"><span class="etq">Tienda</span><h2>Disponibles <em>ahora</em></h2></div><div class="rejilla">'
                       + "".join(tarjeta(p, "../../", T) for p in mios) + "</div></div></section>")
         else:
             tienda = ""
         otras = [o for o in cats if o["grupo"] == c["grupo"] and o is not c] + [o for o in cats if o["grupo"] != c["grupo"]]
-        cuerpo = f"""<section class="hero"><div class="ancho">
-  <nav class="migas" aria-label="Estás en"><a href="../">Personalizados</a> › <span>{e(c["nombre"])}</span></nav>
-  <h1>{e(c["h1"])}</h1>
-  <p class="intro">{e(c["entrada"])}</p>
-  <p><a class="btn" href="#presupuesto">Pedir presupuesto</a>{' <a class="btn linea" href="#tienda">Comprar ahora</a>' if mios else ""}</p>
-</div></section>
-<ul class="ventajas"><li>Vista previa antes de fabricar</li><li>Desde una unidad</li><li>Precio de grupo desde 12</li><li>Envío a toda España</li></ul>
+        cuerpo = f"""{heroe(etiqueta=c["grupo"], h1=c["h1"], entrada=c["entrada"], ejemplos=c.get("ejemplos") or ["Álex", "Lucía", "Equipo 7", "Marta & Dani"],
+                  migas_html=f'<nav class="migas" aria-label="Estás en"><a href="../">Personalizados</a> › <span>{e(c["nombre"])}</span></nav>',
+                  extra=' <a class="btn linea" href="#tienda">Comprar ahora</a>' if mios else "")}
+{cinta(cats, "../", c)}
 {tienda}
 <section class="sec"><div class="ancho dos">
-  <div><span class="etq">Qué hacemos</span><h2>{e(c["nombre"])} a tu medida</h2>{"".join(f"<p>{e(t)}</p>" for t in c["texto"])}</div>
-  <ul class="lista">{"".join(f"<li>{e(q)}</li>" for q in c["que"])}</ul>
+  <div class="rv"><span class="etq">Qué hacemos</span><h2>{e(c["nombre"])} <em>a tu medida</em></h2>{"".join(f"<p>{e(t)}</p>" for t in c["texto"])}</div>
+  <ul class="lista">{"".join(f'<li class="rv" style="--i:{n}"><b>{n + 1:02d}</b>{e(q)}</li>' for n, q in enumerate(c["que"]))}</ul>
 </div></section>
-<section class="sec fondo"><div class="ancho"><span class="etq">Cómo pedir</span><h2>Tres pasos, sin sorpresas</h2>
-  <ol class="pasos">{"".join(f"<li><strong>{e(a)}</strong><span>{e(b)}</span></li>" for a, b in S["pasos"])}</ol></div></section>
+<section class="sec oscuro"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
+  <ol class="pasos">{pasos}</ol></div></section>
 {bloque_faq(c["faq"] + S["faq"][3:5])}
 {bloque_presupuesto(c["nombre"].lower(), T)}
-<section class="sec"><div class="ancho"><span class="etq">También hacemos</span><div class="rej-cat peq">{"".join(f'<a class="cat" href="../{o["slug"]}/"><strong>{e(o["nombre"])}</strong><em>Ver más</em></a>' for o in otras[:4])}</div></div></section>"""
+<section class="sec"><div class="ancho"><div class="cab rv"><span class="etq">También hacemos</span><h2>Sigue <em>mirando</em></h2></div><div class="rej-cat">{"".join(carta(o, cats.index(o), "../") for o in otras[:4])}</div></div></section>"""
         datos = [migas([("Personalizados", "personalizados/"), (c["nombre"], ruta)], base), ld_faq(c["faq"] + S["faq"][3:5])]
         datos += [ld_producto(p, T, base + "/" + ruta) for p in mios]
         escribir(os.path.join(c["slug"], "index.html"),
