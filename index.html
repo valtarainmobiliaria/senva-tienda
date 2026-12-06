@@ -183,7 +183,7 @@ footer .it{font-size:16px}
 <body>
 <header class="top"><div class="ancho">
   <a class="logo" href="#inicio"><img src="img/logo.png" alt="SENVA Studios" width="900" height="277"></a>
-  <nav><a href="#coleccion">Colección</a><a href="#lineas">Artistic + Everyday</a><a href="#estudio">El estudio</a><a href="#encargos">Encargos</a></nav>
+  <nav><a href="#coleccion">Colección</a><a href="#lineas">Artistic + Everyday</a><a href="#estudio">El estudio</a><a href="#encargos">Encargos</a><a href="personalizados/">Personalizados</a></nav>
   <button class="cesta-btn" id="abrir">Cesta (<span id="contador">0</span>)</button>
 </div></header>
 
@@ -311,7 +311,7 @@ footer .it{font-size:16px}
 </div></div></footer>
 
 <script>
-let T, P;
+let T, P, C;  // C: colección que se enseña en esta página (los personalizados tienen su sección)
 const eur = n => n.toLocaleString("es-ES", {style: "currency", currency: "EUR"});
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, hijos = []) => { const e = Object.assign(document.createElement(tag), props); hijos.forEach(h => e.append(h)); return e; };
@@ -342,7 +342,7 @@ function cabecera() {
 let filtro = "Todo", filtroColor = "";
 function elegir(c) { filtro = c; pintarFiltros(); pintarProductos(); $("coleccion").scrollIntoView(); }
 function pintarFamilias() {
-  const cats = [...new Set(P.map(p => p.categoria))];
+  const cats = [...new Set(C.map(p => p.categoria))];
   $("familias").replaceChildren(...cats.map(c => {
     const deCat = P.filter(p => p.categoria === c), img = el("div", {className: "img"});
     const foto = (deCat.find(p => p.imagen) || {}).imagen; if (foto) img.style.backgroundImage = `url("${foto}")`;
@@ -352,7 +352,7 @@ function pintarFamilias() {
   }));
 }
 function pintarFiltros() {
-  const cats = ["Todo", ...new Set(P.map(p => p.categoria))];
+  const cats = ["Todo", ...new Set(C.map(p => p.categoria))];
   $("filtros").replaceChildren(...cats.map(c => {
     const b = el("button", {className: "chip", textContent: c});
     b.setAttribute("aria-pressed", c === filtro);
@@ -367,7 +367,7 @@ function pintarFiltros() {
   }));
 }
 function pintarProductos() {
-  const lista = P.filter(p => (filtro === "Todo" || p.categoria === filtro) && (!filtroColor || (p.colores || []).includes(filtroColor)));
+  const lista = C.filter(p => (filtro === "Todo" || p.categoria === filtro) && (!filtroColor || (p.colores || []).includes(filtroColor)));
   $("rejilla").replaceChildren(...(lista.length ? lista.map(p => {
     const foto = el("div", {className: "foto"}, [el("img", {src: p.imagen, alt: p.nombre + ", " + p.sub.toLowerCase(), loading: "lazy"})]);
     if (p.concepto) foto.append(el("span", {className: "sello", textContent: "Concepto"}));
@@ -485,7 +485,7 @@ function pintarCesta() {
     menos.onclick = () => { l.uds--; if (l.uds < 1) cesta.splice(i, 1); guardar(); pintarCesta(); };
     mas.onclick = () => { l.uds++; guardar(); pintarCesta(); };
     return el("div", {className: "linea"}, [
-      el("div", {}, [el("strong", {textContent: l.nombre}), el("small", {textContent: l.color})]),
+      el("div", {}, [el("strong", {textContent: l.nombre}), el("small", {textContent: [l.color, l.texto && "«" + l.texto + "»"].filter(Boolean).join(" · ")})]),
       el("div", {textContent: eur(l.precio * l.uds)}),
       el("div", {className: "cant"}, [menos, el("span", {textContent: l.uds}), mas])
     ]);
@@ -500,7 +500,7 @@ $("abrir").onclick = () => abrir(true); $("cerrar").onclick = $("velo").onclick 
 function pedirPorWhatsApp() {
   const c = cuentas();
   wa(["Hola, quiero hacer este pedido:", ""]
-    .concat(cesta.map(l => `• ${l.uds} x ${l.nombre} (${l.ref})` + (l.color ? `, color ${l.color}` : "") + ` = ${eur(l.precio * l.uds)}`))
+    .concat(cesta.map(l => `• ${l.uds} x ${l.nombre} (${l.ref})` + (l.color ? `, color ${l.color}` : "") + (l.texto ? `, texto «${l.texto}»` : "") + ` = ${eur(l.precio * l.uds)}`))
     .concat(["", `Envío: ${c.env ? eur(c.env) : "gratis"}`, `Total: ${eur(c.total)}`, "", "Mi nombre y dirección de envío:"]).join("\n"));
 }
 function pagar() { $("total-compra").textContent = eur(cuentas().total); $("error-compra").textContent = ""; abrir(false); $("compra").showModal(); }
@@ -533,11 +533,12 @@ $("form-encargo").onsubmit = ev => {
 if (new URLSearchParams(location.search).get("pago") === "ko") $("aviso-ko").hidden = false;
 
 fetch("catalogo.json").then(r => r.json()).then(c => {
-  T = c.tienda; P = c.productos;
+  T = c.tienda; P = c.productos; C = P.filter(p => p.linea !== "Personalizados");
   $("pedir").textContent = T.pagoUrl ? "Finalizar compra" : "Hacer pedido por WhatsApp";
   $("nota-pago").textContent = T.pagoUrl ? "Pago con tarjeta o Bizum en la pasarela segura de tu banco."
     : "Se abre WhatsApp con tu pedido ya escrito. Te confirmamos plazo y forma de pago antes de fabricar.";
   cabecera(); pintarFamilias(); pintarFiltros(); pintarProductos(); pintarCesta();
+  if (location.hash === "#cesta") abrir(true);
 }).catch(() => { $("rejilla").textContent = "No se ha podido cargar el catálogo. Recarga la página."; });
 </script>
 </body>

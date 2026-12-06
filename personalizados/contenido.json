@@ -1,0 +1,161 @@
+{
+  "sitio": {
+    "nombre": "SENVA Personalizados",
+    "titulo": "Regalos y detalles personalizados por encargo | SENVA",
+    "descripcion": "Trofeos, detalles de comunión y boda, regalos para equipos y empresas, hechos por encargo con tu nombre y tus colores. Taller en Valladolid, envío a toda España.",
+    "h1": "Regalos y detalles personalizados, hechos por encargo",
+    "entrada": "Nombre, fecha, dorsal o logotipo propio: cada pieza se fabrica para una persona o un grupo concreto en nuestro taller de Valladolid. Desde una unidad hasta tiradas para un equipo, una clase o una celebración.",
+    "pasos": [
+      ["Cuéntanos qué necesitas", "Para quién es, cuántas unidades y qué texto lleva. Si es para un grupo, basta con la lista de nombres."],
+      ["Te enviamos la vista previa", "Ves cómo queda con tu texto y tus colores antes de fabricar nada. Presupuesto cerrado en el día."],
+      ["Lo fabricamos y te lo enviamos", "Pedidos sueltos en 48 horas. Tiradas para grupos, en el plazo que acordemos por escrito."]
+    ],
+    "razones": [
+      ["Hecho para ti, no de catálogo", "Cada pieza lleva el texto que elijas, con sus tildes, y los colores de tu equipo, tu clase o tu celebración."],
+      ["Desde una unidad", "No hay pedido mínimo. A partir de 12 unidades aplicamos precio de grupo."],
+      ["Ves el resultado antes", "No fabricamos hasta que das el visto bueno a la vista previa."],
+      ["Taller propio en Valladolid", "Diseñamos y fabricamos nosotros. Hablas siempre con quien hace tu pedido."]
+    ],
+    "faq": [
+      ["¿Cuánto tarda un pedido personalizado?", "Un pedido suelto se fabrica en 48 horas laborables y después sale por mensajería. Para grupos y celebraciones acordamos la fecha de entrega al aceptar el presupuesto."],
+      ["¿Hay pedido mínimo?", "No. Puedes pedir una sola unidad. A partir de 12 unidades iguales aplicamos precio de grupo."],
+      ["¿Puedo ver cómo queda antes de pagar?", "Sí. Siempre enviamos una vista previa con tu texto y tus colores y no fabricamos hasta que la apruebas."],
+      ["¿Se puede devolver un artículo personalizado?", "Los artículos hechos a medida no admiten devolución por cambio de opinión. Si la pieza llega con un defecto o con un error nuestro, la repetimos sin coste."],
+      ["¿Hacéis escudos, personajes o marcas?", "Solo si el diseño es tuyo o tienes permiso para usarlo, como el logotipo de tu empresa o el escudo de tu club. No reproducimos marcas ni personajes de terceros."],
+      ["¿Cómo se paga?", "Con tarjeta o Bizum en pasarela bancaria segura. Para pedidos de grupo también por transferencia, con factura."]
+    ]
+  },
+  "grupos": ["Clubes y competiciones", "Celebraciones", "Empresas y colegios", "Juego y colección", "Regalos"],
+  "categorias": [
+    {
+      "slug": "trofeos-personalizados",
+      "grupo": "Clubes y competiciones",
+      "nombre": "Trofeos y premios personalizados",
+      "corto": "Trofeos",
+      "titulo": "Trofeos personalizados por encargo | SENVA",
+      "descripcion": "Trofeos y premios personalizados con nombre, fecha y categoría para torneos, clubes, colegios y empresas. Diseño propio, vista previa y entrega en fecha.",
+      "h1": "Trofeos y premios personalizados",
+      "entrada": "Trofeos con el nombre del torneo, la categoría, la fecha y el puesto, en los colores de tu club o de tu evento. Diseño propio para que tu entrega de premios no se parezca a ninguna otra.",
+      "que": ["Trofeos para torneos y ligas, de una a cien unidades", "Premios para concursos, galas y carreras populares", "Medallas y placas con nombre y fecha", "Reconocimientos para voluntarios, patrocinadores y jubilaciones", "Series completas: campeón, subcampeón, tercer puesto y participación"],
+      "texto": ["Un trofeo estándar dice quién lo vendió. Uno personalizado dice qué se ganó, cuándo y dónde. Trabajamos cada serie a partir del nombre de la competición y de vuestros colores, y adaptamos el tamaño al presupuesto.", "Si organizas el mismo torneo cada temporada, guardamos tu diseño: al año siguiente solo cambia la fecha y repites el pedido con un mensaje."],
+      "faq": [["¿Con cuánta antelación hay que pedir los trofeos?", "Lo ideal son dos semanas antes del evento. Para menos de diez unidades solemos poder entregar en cinco días laborables: consúltanos la fecha."], ["¿Podéis poner el escudo del club?", "Sí, si el club nos lo facilita y autoriza su uso. Lo integramos en el diseño del trofeo."], ["¿Hacéis factura a nombre del club o del ayuntamiento?", "Sí. Emitimos factura con los datos fiscales que nos indiques."]]
+    },
+    {
+      "slug": "regalos-para-equipos-y-clubes",
+      "grupo": "Clubes y competiciones",
+      "nombre": "Regalos para equipos y clubes deportivos",
+      "corto": "Equipos y clubes",
+      "titulo": "Regalos para equipos de fútbol y clubes | SENVA",
+      "descripcion": "Regalos personalizados para equipos: detalles con nombre y dorsal de cada jugador en los colores del club. Fin de temporada, torneos y entrenadores.",
+      "h1": "Regalos personalizados para equipos y clubes",
+      "entrada": "Un detalle con el nombre y el dorsal de cada jugador, en los colores del equipo. Para el final de temporada, un torneo, el regalo del entrenador o la bienvenida a los nuevos.",
+      "que": ["Detalles con nombre y dorsal para toda la plantilla", "Regalo de fin de temporada para jugadores y cuerpo técnico", "Recuerdo de torneo o campus para cada participante", "Regalo para el entrenador o el delegado, firmado por el equipo", "Artículos para la tienda del club o para recaudar fondos"],
+      "texto": ["Nos envías la lista con nombres y dorsales y los dos colores del equipo. Preparamos una muestra, la apruebas y fabricamos la serie completa. Cada pieza llega identificada para que el reparto sea rápido.", "Trabajamos con equipos de fútbol base, fútbol sala, baloncesto, balonmano, atletismo y peñas. Precio de grupo a partir de 12 unidades."],
+      "faq": [["¿Qué necesitáis para preparar el pedido de un equipo?", "La lista de nombres y dorsales, los colores y la fecha en que lo necesitáis. Con eso enviamos muestra y presupuesto."], ["¿Y si se apunta un jugador más a última hora?", "Añadimos unidades sueltas al mismo precio de grupo mientras el pedido esté en fabricación."], ["¿Podemos recoger el pedido en Valladolid?", "Sí, los pedidos de clubes de Valladolid y alrededores se pueden entregar en mano."]]
+    },
+    {
+      "slug": "detalles-de-comunion-personalizados",
+      "grupo": "Celebraciones",
+      "nombre": "Detalles de comunión personalizados",
+      "corto": "Comunión",
+      "titulo": "Detalles de comunión personalizados | SENVA",
+      "descripcion": "Detalles de comunión personalizados con nombre y fecha para los invitados. Originales, en los colores que elijas y hechos por encargo. Vista previa gratis.",
+      "h1": "Detalles de comunión personalizados",
+      "entrada": "Recuerdos de comunión con el nombre del niño o la niña y la fecha, en los colores de la celebración. Un detalle que los invitados guardan porque está hecho para ese día.",
+      "que": ["Detalles para invitados con nombre y fecha", "Recuerdos distintos para niños y para adultos", "Marcasitios con el nombre de cada invitado", "Adorno para la tarta y cartel de bienvenida a juego", "Regalo para catequistas y profesores"],
+      "texto": ["Las comuniones se concentran en mayo y junio y los talleres nos llenamos pronto. Lo más cómodo es reservar entre enero y marzo: eliges diseño y colores con calma y recibes el pedido semanas antes de la fecha.", "Hacemos desde veinte detalles para una celebración familiar hasta series para varias familias de la misma clase, que suelen pedir juntas para ajustar el precio."],
+      "faq": [["¿Cuándo hay que encargar los detalles de comunión?", "Recomendamos pedirlos con dos meses de margen. Aceptamos encargos hasta tres semanas antes de la fecha si queda hueco de fabricación."], ["¿Se puede poner un nombre distinto en cada detalle?", "Sí. Puede ir el nombre del niño en todos o el de cada invitado, a partir de la lista que nos envíes."], ["¿Enviáis una muestra antes de hacer todos?", "Enviamos siempre vista previa digital. Si quieres una muestra física, la fabricamos y se descuenta del pedido final."]]
+    },
+    {
+      "slug": "detalles-de-boda-personalizados",
+      "grupo": "Celebraciones",
+      "nombre": "Detalles de boda personalizados",
+      "corto": "Boda",
+      "titulo": "Detalles de boda personalizados y originales | SENVA",
+      "descripcion": "Detalles de boda personalizados para invitados: nombres, fecha y colores de vuestra boda. Marcasitios, figuras para la tarta y recuerdos hechos por encargo.",
+      "h1": "Detalles de boda personalizados",
+      "entrada": "Recuerdos para invitados con vuestros nombres y la fecha, marcasitios con el nombre de cada persona y piezas a juego con los colores de la boda. Todo diseñado para vuestra celebración.",
+      "que": ["Detalles para invitados con nombres y fecha", "Marcasitios y números de mesa", "Figura o adorno para la tarta", "Cartel de bienvenida y señalética a juego", "Regalo para padrinos, testigos y damas de honor"],
+      "texto": ["Partimos de vuestra paleta de colores y de la tipografía de la invitación para que todo hable el mismo idioma. Os enviamos la propuesta con vista previa y, una vez aprobada, fabricamos la serie completa.", "Trabajamos por encargo y con fecha cerrada: el pedido llega al menos dos semanas antes de la boda."],
+      "faq": [["¿Con cuánta antelación hay que pedir los detalles de boda?", "Lo recomendable son tres meses. Con menos margen, consúltanos: depende del número de invitados."], ["¿Hacéis un diseño exclusivo para nuestra boda?", "Sí. Adaptamos el diseño a vuestros nombres, fecha, colores y estilo de la invitación."], ["¿Cuál es el pedido mínimo para una boda?", "No hay mínimo. El precio por unidad baja a partir de 12 unidades y de nuevo a partir de 50."]]
+    },
+    {
+      "slug": "detalles-de-bautizo-y-nacimiento",
+      "grupo": "Celebraciones",
+      "nombre": "Detalles de bautizo y regalos de nacimiento",
+      "corto": "Bautizo y nacimiento",
+      "titulo": "Detalles de bautizo y nacimiento con nombre | SENVA",
+      "descripcion": "Detalles de bautizo y regalos de nacimiento personalizados con el nombre del bebé, la fecha y los colores que elijas. Hechos por encargo, con vista previa.",
+      "h1": "Detalles de bautizo y regalos de nacimiento",
+      "entrada": "El nombre del bebé y su fecha en un recuerdo para los invitados o en un regalo para su habitación. Hecho por encargo, en tonos suaves o en los colores que prefieras.",
+      "que": ["Detalles de bautizo para invitados", "Regalo de nacimiento con nombre y fecha", "Decoración con nombre para la habitación del bebé", "Recuerdo para padrinos y abuelos", "Adorno para la tarta o la mesa dulce"],
+      "texto": ["Es un regalo que se decide en cuanto se conoce el nombre. Por eso trabajamos rápido: vista previa en el día y fabricación en 48 horas para pedidos sueltos.", "Para bautizos preparamos la serie completa de invitados con el mismo diseño y los nombres o la fecha que nos indiques."],
+      "faq": [["¿Puedo regalarlo si aún no ha nacido el bebé?", "Sí. Puedes dejar el pedido preparado y nos confirmas la fecha de nacimiento cuando la tengas."], ["¿Qué colores hay?", "Trabajamos con una carta de nueve colores, con tonos suaves como cal, arena, mantequilla y lila."], ["¿Lo enviáis como regalo a otra dirección?", "Sí, podemos enviarlo directamente a la familia, sin precio en el paquete."]]
+    },
+    {
+      "slug": "regalos-de-empresa-personalizados",
+      "grupo": "Empresas y colegios",
+      "nombre": "Regalos de empresa personalizados",
+      "corto": "Empresas",
+      "titulo": "Regalos de empresa personalizados, tiradas cortas | SENVA",
+      "descripcion": "Regalos de empresa y merchandising personalizado en tiradas cortas: con vuestro logotipo y el nombre de cada persona. Presupuesto en el día y factura.",
+      "h1": "Regalos de empresa personalizados",
+      "entrada": "Detalles con el logotipo de tu empresa y el nombre de cada persona, en tiradas cortas y sin almacén. Para clientes, equipos, eventos y bienvenidas.",
+      "que": ["Regalo de bienvenida para nuevas incorporaciones, con su nombre", "Detalles para clientes en campañas y aniversarios", "Identificadores de mesa y de puesto", "Premios internos y reconocimientos", "Recuerdos para ferias, jornadas y eventos"],
+      "texto": ["El merchandising habitual obliga a pedir cientos de unidades iguales. Aquí puedes pedir veinte, cada una con un nombre distinto, y repetir cuando haga falta: guardamos tu diseño para que el siguiente pedido sea un mensaje.", "Trabajamos con vuestro logotipo y vuestros colores corporativos, enviamos vista previa y emitimos factura."],
+      "faq": [["¿Cuál es la tirada mínima para una empresa?", "No hay mínimo. El precio de grupo empieza en 12 unidades."], ["¿Podéis usar nuestro logotipo?", "Sí, a partir del archivo que nos enviéis. Lo adaptamos para que se lea bien en la pieza."], ["¿Emitís factura?", "Sí, siempre, con los datos fiscales de la empresa."]]
+    },
+    {
+      "slug": "regalos-para-profesores-y-fin-de-curso",
+      "grupo": "Empresas y colegios",
+      "nombre": "Regalos para profesores y fin de curso",
+      "corto": "Colegios",
+      "titulo": "Regalos para profesores y fin de curso | SENVA",
+      "descripcion": "Regalos personalizados para profesores y detalles de fin de curso con el nombre de cada alumno. Para clases, AMPA, graduaciones y orlas.",
+      "h1": "Regalos para profesores y detalles de fin de curso",
+      "entrada": "Un regalo para la profesora con los nombres de toda la clase, o un recuerdo de fin de curso para cada alumno con su nombre y el del colegio.",
+      "que": ["Regalo para profesores con los nombres de la clase", "Recuerdo de fin de curso para cada alumno", "Detalles de graduación de infantil, primaria y bachillerato", "Premios para concursos y jornadas del colegio", "Pedidos conjuntos a través del AMPA"],
+      "texto": ["Los pedidos de clase suelen organizarlos una o dos familias. Lo ponemos fácil: nos pasáis la lista de nombres, enviamos la vista previa al grupo y fabricamos cuando esté aprobada.", "El fin de curso llega para todos a la vez. Para entregar a tiempo en junio, lo mejor es encargar antes de mediados de mayo."],
+      "faq": [["¿Cuántos nombres caben en un regalo para el profesor?", "Depende del diseño. Lo habitual es una clase completa, de 20 a 28 nombres. Te lo confirmamos con la vista previa."], ["¿Puede pagar cada familia su parte?", "El pedido se abona de una vez. Podemos indicar el importe por alumno para que lo repartáis."], ["¿Hacéis pedidos para todo el colegio?", "Sí. Para pedidos de varios cursos acordamos calendario de entrega por clases."]]
+    },
+    {
+      "slug": "soportes-para-mandos-y-auriculares",
+      "grupo": "Juego y colección",
+      "nombre": "Soportes para mandos y auriculares",
+      "corto": "Soportes",
+      "titulo": "Soportes para mandos y auriculares con nombre | SENVA",
+      "descripcion": "Soportes para mandos y auriculares de mesa y de pared, personalizados con tu nombre o tu alias y en el color de tu escritorio. Hechos por encargo.",
+      "h1": "Soportes para mandos y auriculares",
+      "entrada": "Soportes de mesa y de pared para ordenar tu zona de juego, con tu nombre o tu alias y en el color que combine con tu escritorio.",
+      "que": ["Soportes de mesa para uno o dos mandos", "Soportes de pared para mandos y auriculares", "Colgadores de auriculares para el borde de la mesa", "Versiones con tu nombre o tu alias", "Lotes de dos y tres unidades"],
+      "texto": ["Diseños propios, sin logotipos ni personajes de terceros. Indicamos en cada ficha con qué mandos es compatible cada soporte para que encaje a la primera.", "El nombre o el alias va integrado en la pieza, no en una pegatina, y puedes elegir dos colores."],
+      "faq": [["¿Con qué mandos son compatibles?", "Cada soporte indica los modelos con los que encaja. Si tienes un mando distinto, dinos cuál y lo comprobamos."], ["¿Los de pared necesitan taladro?", "Se pueden fijar con tornillos o con adhesivo de doble cara de alta sujeción, según el peso."], ["¿Puedo pedir un lote?", "Sí. Los lotes de dos y tres unidades tienen precio reducido."]]
+    },
+    {
+      "slug": "expositores-para-colecciones",
+      "grupo": "Juego y colección",
+      "nombre": "Expositores para colecciones",
+      "corto": "Expositores",
+      "titulo": "Expositores para colecciones, a medida | SENVA",
+      "descripcion": "Expositores y peanas a medida para colecciones: figuras, cartas, coches a escala y minerales. Con rótulo personalizado y en el color que elijas.",
+      "h1": "Expositores y peanas para colecciones",
+      "entrada": "Peanas, gradas y soportes para enseñar tu colección ordenada: figuras, cartas en funda, coches a escala, minerales o medallas. A medida y con rótulo personalizado.",
+      "que": ["Gradas y peanas para figuras", "Soportes para cartas en funda rígida", "Expositores para coches y motos a escala", "Soportes para medallas y dorsales de carreras", "Rótulos con el nombre de la colección o de cada pieza"],
+      "texto": ["Una colección crece, y el expositor debería crecer con ella. Hacemos módulos que se amplían: cuando sumas piezas, pides otro módulo igual y encaja con los anteriores.", "Diseños propios y neutros, sin marcas ni personajes. Dinos las medidas de lo que quieres exponer y te proponemos la solución."],
+      "faq": [["¿Hacéis expositores a medida?", "Sí. Nos indicas qué quieres exponer y sus medidas, y te enviamos una propuesta con vista previa."], ["¿Puedo ampliar el expositor más adelante?", "Sí. Guardamos tu diseño para que los módulos nuevos sean iguales a los que ya tienes."], ["¿Lleváis logotipos de marcas?", "No. Los expositores son neutros. Podemos añadir un rótulo con el texto que quieras."]]
+    },
+    {
+      "slug": "regalos-personalizados-con-nombre",
+      "grupo": "Regalos",
+      "nombre": "Regalos personalizados con nombre",
+      "corto": "Regalos con nombre",
+      "titulo": "Regalos personalizados con nombre, originales | SENVA",
+      "descripcion": "Regalos personalizados con nombre para cumpleaños, Reyes, aniversarios y jubilaciones. Hechos por encargo en 48 horas, con vista previa antes de fabricar.",
+      "h1": "Regalos personalizados con nombre",
+      "entrada": "Un regalo que solo puede ser de una persona: con su nombre, una fecha o una frase vuestra. Para cumpleaños, Reyes, aniversarios, jubilaciones y amigos invisibles.",
+      "que": ["Regalos con nombre para niños y adultos", "Detalles con una fecha o una frase", "Regalos para parejas y aniversarios", "Recuerdos de jubilación y despedidas", "Regalos de última hora: fabricación en 48 horas"],
+      "texto": ["Escribes el nombre, eliges los colores y recibes la vista previa. Si te gusta, lo fabricamos en 48 horas laborables y sale hacia tu casa o directamente hacia quien lo recibe.", "En fechas señaladas conviene pedir con margen: para Reyes aceptamos pedidos hasta el 28 de diciembre."],
+      "faq": [["¿Cuántas letras puede llevar el nombre?", "Depende de la pieza. Cada ficha indica el máximo y lo ves en la vista previa."], ["¿Se respetan las tildes y la ñ?", "Sí. Fabricamos el texto exactamente como lo escribes."], ["¿Llega a tiempo para un cumpleaños?", "Fabricamos en 48 horas laborables y el envío tarda de uno a tres días. Dinos la fecha y te confirmamos antes de pagar."]]
+    }
+  ]
+}

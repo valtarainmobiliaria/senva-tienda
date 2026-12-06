@@ -1,0 +1,281 @@
+"""Genera la sección «SENVA Personalizados» como páginas estáticas con SEO.
+
+Uso (desde cualquier sitio):  python3 tienda/personalizados/generar.py
+
+Lee:
+  tienda/catalogo.json                 -> datos de la tienda y productos (linea «Personalizados»)
+  tienda/personalizados/contenido.json -> textos de la portada y de cada categoría
+Escribe:
+  tienda/personalizados/index.html y una carpeta por categoría
+  tienda/sitemap.xml y tienda/robots.txt (solo si catalogo.json tiene tienda.url)
+
+Para añadir un producto: una entrada en catalogo.json con "linea": "Personalizados" y
+"seccion": "<slug de la categoría>". Después se vuelve a ejecutar este archivo.
+"""
+import datetime
+import html
+import json
+import os
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+TIENDA = os.path.dirname(AQUI)
+e = html.escape
+
+
+def cargar(ruta):
+    with open(ruta, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def eur(n):
+    return f"{n:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".") + " €"
+
+
+def ld(dato):
+    return ('<script type="application/ld+json">'
+            + json.dumps(dato, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+
+
+def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
+    """raiz: prefijo relativo hasta tienda/ ("../" o "../../"). ruta: ruta pública de la página."""
+    base = (T.get("url") or "").rstrip("/")
+    canon = f'<link rel="canonical" href="{base}/{ruta}">\n<meta property="og:url" content="{base}/{ruta}">\n' if base else ""
+    imagen = (base + "/" if base else raiz) + "personalizados/compartir.png"
+    p = raiz + "personalizados/"
+    grupos = {}
+    for c in cats:
+        grupos.setdefault(c["grupo"], []).append(c)
+    menu = "".join(f'<a href="{p}{c["slug"]}/">{e(c["corto"])}</a>' for c in cats)
+    pie_cats = "".join(
+        f'<div><strong>{e(g)}</strong>' + "".join(f'<a href="{p}{c["slug"]}/">{e(c["nombre"])}</a>' for c in cs) + "</div>"
+        for g, cs in grupos.items())
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titulo)}</title>
+<meta name="description" content="{e(descripcion)}">
+{canon}<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="{e(S["nombre"])}">
+<meta property="og:title" content="{e(titulo)}">
+<meta property="og:description" content="{e(descripcion)}">
+<meta property="og:image" content="{imagen}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{raiz}img/icono.png">
+<link rel="preload" href="{raiz}fonts/dejavu-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{raiz}fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{{font-family:"DejaVu Serif";src:url({raiz}fonts/dejavu-serif.woff2) format("woff2");font-display:swap}}
+@font-face{{font-family:"DejaVu Serif";src:url({raiz}fonts/dejavu-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}}
+@font-face{{font-family:"Lato";src:url({raiz}fonts/lato-regular.woff2) format("woff2");font-weight:400;font-display:swap}}
+@font-face{{font-family:"Lato";src:url({raiz}fonts/lato-bold.woff2) format("woff2");font-weight:700;font-display:swap}}
+</style>
+<link rel="stylesheet" href="{p}estilo.css">
+{"".join(ld(d) for d in datos)}
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="top"><div class="ancho">
+  <a class="logo" href="{p}" aria-label="{e(S["nombre"])}, inicio"><img src="{raiz}img/logo.png" alt="SENVA" width="900" height="277"><span>Personalizados</span></a>
+  <nav aria-label="Principal"><a href="{p}#categorias">Qué hacemos</a><a href="{p}#como">Cómo pedir</a><a href="#presupuesto">Presupuesto</a><a href="{raiz}index.html#cesta">Cesta</a></nav>
+</div>
+<div class="sub"><div class="ancho">{menu}</div></div></header>
+<main id="contenido">
+{cuerpo}
+</main>
+<footer><div class="ancho">
+  <div class="pie-cats">{pie_cats}</div>
+  <div class="pie-fin">
+    <span>© {datetime.date.today().year} {e(T["marca"])} · {e(T["lugar"])}</span>
+    <nav aria-label="Legal"><a href="{raiz}index.html">Colección SENVA Studios</a><a href="{raiz}legal.html#aviso">Aviso legal</a><a href="{raiz}legal.html#condiciones">Condiciones de venta</a><a href="{raiz}legal.html#privacidad">Privacidad</a></nav>
+  </div>
+</div></footer>
+<script>
+const WA = "{T["whatsapp"]}";
+document.querySelectorAll("form.presu").forEach(f => f.addEventListener("submit", ev => {{
+  ev.preventDefault();
+  const d = new FormData(f), l = ["Hola, quiero un presupuesto de " + f.dataset.tema + ".", ""];
+  [["nombre", "Nombre"], ["uds", "Unidades"], ["fecha", "Lo necesito para"], ["idea", "Qué necesito"]].forEach(([k, t]) => {{ if (d.get(k)) l.push(t + ": " + d.get(k)); }});
+  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(l.join("\\n")), "_blank", "noopener");
+}}));
+document.querySelectorAll("form.comprar").forEach(f => f.addEventListener("submit", ev => {{
+  ev.preventDefault();
+  const d = new FormData(f), item = {{ref: f.dataset.ref, nombre: f.dataset.nombre, precio: Number(f.dataset.precio), color: d.get("color") || "", texto: (d.get("texto") || "").trim(), uds: 1}};
+  let cesta = [];
+  try {{ cesta = JSON.parse(localStorage.getItem("cesta") || "[]"); }} catch (err) {{}}
+  const igual = cesta.find(l => l.ref === item.ref && l.color === item.color && (l.texto || "") === item.texto);
+  if (igual) igual.uds++; else cesta.push(item);
+  try {{ localStorage.setItem("cesta", JSON.stringify(cesta)); }} catch (err) {{}}
+  location.href = "{raiz}index.html#cesta";
+}}));
+</script>
+</body>
+</html>
+"""
+
+
+def bloque_presupuesto(tema, T):
+    return f"""<section class="sec presu-sec" id="presupuesto"><div class="ancho dos">
+  <div><span class="etq">Presupuesto en el día</span><h2>Cuéntanos qué necesitas</h2>
+  <p>Te respondemos con precio cerrado y una vista previa. Sin compromiso.</p>
+  <p class="nota">También por correo: <a href="mailto:{e(T["email"])}">{e(T["email"])}</a></p></div>
+  <form class="presu" data-tema="{e(tema)}">
+    <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+    <div class="par"><label>Unidades<input name="uds" inputmode="numeric" placeholder="Por ejemplo, 15"></label>
+    <label>Lo necesitas para<input name="fecha" placeholder="Fecha o «sin prisa»"></label></div>
+    <label>Qué necesitas<textarea name="idea" rows="4" required placeholder="Para quién es, qué texto lleva, colores…"></textarea></label>
+    <button class="btn">Pedir presupuesto por WhatsApp</button>
+    <p class="nota">Se abre WhatsApp con tu mensaje ya escrito.</p>
+  </form>
+</div></section>"""
+
+
+def bloque_faq(faq):
+    return ('<section class="sec"><div class="ancho estrecho"><h2>Preguntas frecuentes</h2>'
+            + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in faq)
+            + "</div></section>")
+
+
+def ld_faq(faq):
+    return {"@context": "https://schema.org", "@type": "FAQPage",
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+
+
+def tarjeta(p, raiz, T):
+    hay = p.get("disponible") is not False
+    campos = ""
+    if p.get("personalizable"):
+        m = p.get("maxLetras", 15)
+        campos += f'<label>Texto (máx. {m})<input name="texto" required maxlength="{m}"></label>'
+    if p.get("colores"):
+        campos += '<label>Color<select name="color">' + "".join(f"<option>{e(c)}</option>" for c in p["colores"]) + "</select></label>"
+    boton = '<button class="btn">Añadir a la cesta</button>' if hay else '<a class="btn linea" href="#presupuesto">Próximamente · Avísame</a>'
+    grupo = f'<span class="grupo">Desde {p["udsGrupo"]} uds: {eur(p["precioGrupo"])}/ud</span>' if p.get("precioGrupo") else ""
+    return f"""<article class="prod" id="{e(p["ref"])}">
+  <div class="foto"><img src="{raiz}{e(p["imagen"])}" alt="{e(p["nombre"] + ", " + p.get("sub", "").lower())}" loading="lazy" width="800" height="800"></div>
+  <h3>{e(p["nombre"])}</h3><p class="it">{e(p.get("sub", ""))}</p><p>{e(p.get("descripcion", ""))}</p>
+  <p class="precio">{eur(p["precio"])} {grupo}</p>
+  <form class="comprar" data-ref="{e(p["ref"])}" data-nombre="{e(p["nombre"])}" data-precio="{p["precio"]}">{campos if hay else ""}{boton}</form>
+</article>"""
+
+
+def ld_producto(p, T, url):
+    base = (T.get("url") or "").rstrip("/")
+    d = {"@context": "https://schema.org", "@type": "Product", "name": p["nombre"], "sku": p["ref"],
+         "description": p.get("descripcion", ""), "brand": {"@type": "Brand", "name": "SENVA"},
+         "offers": {"@type": "Offer", "price": f'{p["precio"]:.2f}', "priceCurrency": "EUR",
+                    "availability": "https://schema.org/" + ("PreOrder" if p.get("disponible") is False else "InStock"),
+                    "itemCondition": "https://schema.org/NewCondition"}}
+    if base:
+        d["image"] = base + "/" + p["imagen"]
+        d["offers"]["url"] = url + "#" + p["ref"]
+    return d
+
+
+def migas(pasos, base):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": [dict({"@type": "ListItem", "position": i + 1, "name": n}, **({"item": base + "/" + r} if base else {}))
+                                for i, (n, r) in enumerate(pasos)]}
+
+
+def main():
+    cat = cargar(os.path.join(TIENDA, "catalogo.json"))
+    con = cargar(os.path.join(AQUI, "contenido.json"))
+    T, S, cats = cat["tienda"], con["sitio"], con["categorias"]
+    base = (T.get("url") or "").rstrip("/")
+    prods = [p for p in cat["productos"] if p.get("linea") == "Personalizados"]
+    comunes = dict(T=T, S=S, cats=cats)
+    rutas = []
+
+    # ---------- Portada ----------
+    por_grupo = ""
+    for g in con["grupos"]:
+        cs = [c for c in cats if c["grupo"] == g]
+        if cs:
+            por_grupo += f'<h3 class="grupo-t">{e(g)}</h3><div class="rej-cat">' + "".join(
+                f'<a class="cat" href="{c["slug"]}/"><strong>{e(c["nombre"])}</strong><span>{e(c["entrada"])}</span><em>Ver más</em></a>' for c in cs) + "</div>"
+    cuerpo = f"""<section class="hero"><div class="ancho">
+  <span class="etq">Taller propio · {e(T["lugar"])}</span>
+  <h1>{e(S["h1"])}</h1>
+  <p class="intro">{e(S["entrada"])}</p>
+  <p><a class="btn" href="#presupuesto">Pedir presupuesto</a> <a class="btn linea" href="#categorias">Ver qué hacemos</a></p>
+</div></section>
+<ul class="ventajas"><li>Vista previa antes de fabricar</li><li>Desde una unidad</li><li>Pedidos sueltos en 48 horas</li><li>Envío a toda España</li></ul>
+<section class="sec" id="categorias"><div class="ancho"><span class="etq">Qué hacemos</span><h2>Personalizados para cada ocasión</h2>{por_grupo}</div></section>
+<section class="sec fondo" id="como"><div class="ancho"><span class="etq">Cómo pedir</span><h2>Tres pasos, sin sorpresas</h2>
+  <ol class="pasos">{"".join(f"<li><strong>{e(a)}</strong><span>{e(b)}</span></li>" for a, b in S["pasos"])}</ol></div></section>
+<section class="sec"><div class="ancho"><span class="etq">Por qué SENVA</span><h2>Lo que nos diferencia</h2>
+  <div class="rej-raz">{"".join(f"<div><h3>{e(a)}</h3><p>{e(b)}</p></div>" for a, b in S["razones"])}</div></div></section>
+{bloque_faq(S["faq"])}
+{bloque_presupuesto("un pedido personalizado", T)}"""
+    org = {"@context": "https://schema.org", "@type": "OnlineStore", "name": S["nombre"], "description": S["descripcion"],
+           "email": T["email"], "areaServed": "ES", "parentOrganization": {"@type": "Organization", "name": T["marca"]},
+           "address": {"@type": "PostalAddress", "addressLocality": "Valladolid", "addressCountry": "ES"}}
+    if base:
+        org["url"] = base + "/personalizados/"
+        org["logo"] = base + "/img/logo.png"
+    escribir("index.html", pagina(raiz="../", ruta="personalizados/", titulo=S["titulo"], descripcion=S["descripcion"],
+                                  cuerpo=cuerpo, datos=[org, ld_faq(S["faq"])], **comunes))
+    rutas.append("personalizados/")
+
+    # ---------- Categorías ----------
+    for c in cats:
+        ruta = f'personalizados/{c["slug"]}/'
+        mios = [p for p in prods if p.get("seccion") == c["slug"]]
+        if mios:
+            tienda = ('<section class="sec" id="tienda"><div class="ancho"><span class="etq">Tienda</span><h2>Disponibles ahora</h2><div class="rejilla">'
+                      + "".join(tarjeta(p, "../../", T) for p in mios) + "</div></div></section>")
+        else:
+            tienda = ""
+        otras = [o for o in cats if o["grupo"] == c["grupo"] and o is not c] + [o for o in cats if o["grupo"] != c["grupo"]]
+        cuerpo = f"""<section class="hero"><div class="ancho">
+  <nav class="migas" aria-label="Estás en"><a href="../">Personalizados</a> › <span>{e(c["nombre"])}</span></nav>
+  <h1>{e(c["h1"])}</h1>
+  <p class="intro">{e(c["entrada"])}</p>
+  <p><a class="btn" href="#presupuesto">Pedir presupuesto</a>{' <a class="btn linea" href="#tienda">Comprar ahora</a>' if mios else ""}</p>
+</div></section>
+<ul class="ventajas"><li>Vista previa antes de fabricar</li><li>Desde una unidad</li><li>Precio de grupo desde 12</li><li>Envío a toda España</li></ul>
+{tienda}
+<section class="sec"><div class="ancho dos">
+  <div><span class="etq">Qué hacemos</span><h2>{e(c["nombre"])} a tu medida</h2>{"".join(f"<p>{e(t)}</p>" for t in c["texto"])}</div>
+  <ul class="lista">{"".join(f"<li>{e(q)}</li>" for q in c["que"])}</ul>
+</div></section>
+<section class="sec fondo"><div class="ancho"><span class="etq">Cómo pedir</span><h2>Tres pasos, sin sorpresas</h2>
+  <ol class="pasos">{"".join(f"<li><strong>{e(a)}</strong><span>{e(b)}</span></li>" for a, b in S["pasos"])}</ol></div></section>
+{bloque_faq(c["faq"] + S["faq"][3:5])}
+{bloque_presupuesto(c["nombre"].lower(), T)}
+<section class="sec"><div class="ancho"><span class="etq">También hacemos</span><div class="rej-cat peq">{"".join(f'<a class="cat" href="../{o["slug"]}/"><strong>{e(o["nombre"])}</strong><em>Ver más</em></a>' for o in otras[:4])}</div></div></section>"""
+        datos = [migas([("Personalizados", "personalizados/"), (c["nombre"], ruta)], base), ld_faq(c["faq"] + S["faq"][3:5])]
+        datos += [ld_producto(p, T, base + "/" + ruta) for p in mios]
+        escribir(os.path.join(c["slug"], "index.html"),
+                 pagina(raiz="../../", ruta=ruta, titulo=c["titulo"], descripcion=c["descripcion"], cuerpo=cuerpo, datos=datos, **comunes))
+        rutas.append(ruta)
+
+    # ---------- Mapa del sitio ----------
+    if base:
+        hoy = datetime.date.today().isoformat()
+        urls = [""] + rutas
+        mapa = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join(f"  <url><loc>{base}/{u}</loc><lastmod>{hoy}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+        with open(os.path.join(TIENDA, "sitemap.xml"), "w", encoding="utf-8") as f:
+            f.write(mapa)
+        with open(os.path.join(TIENDA, "robots.txt"), "w", encoding="utf-8") as f:
+            f.write(f"User-agent: *\nAllow: /\nDisallow: /pagos/\n\nSitemap: {base}/sitemap.xml\n")
+    print(f"{len(rutas)} páginas, {len(prods)} productos." + ("" if base else " Sin tienda.url: no se generan canónicas ni mapa del sitio."))
+    for c in cats:
+        for campo, tope in (("titulo", 60), ("descripcion", 160)):
+            if len(c[campo]) > tope:
+                print(f'  aviso: {c["slug"]} · {campo} tiene {len(c[campo])} caracteres (máx. {tope})')
+
+
+def escribir(rel, texto):
+    destino = os.path.join(AQUI, rel)
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    with open(destino, "w", encoding="utf-8") as f:
+        f.write(texto)
+
+
+if __name__ == "__main__":
+    main()

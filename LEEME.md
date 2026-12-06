@@ -51,3 +51,19 @@ Mientras `pagoUrl` esté vacío en `catalogo.json`, el botón hace el pedido por
 La firma está comprobada contra la criptografía estándar (3DES + HMAC-SHA256) y sigue la
 especificación HMAC_SHA256_V1 de Redsys, pero todavía no se ha probado contra el banco:
 esa es la primera prueba del paso 6.
+
+## SENVA Personalizados (línea de entrada, con SEO)
+Sección aparte en `personalizados/`: una portada y una página por categoría (trofeos, equipos, comunión, boda,
+bautizo, empresas, colegios, soportes, expositores y regalos con nombre). Son páginas estáticas generadas:
+no se editan a mano.
+
+- Textos: `personalizados/contenido.json` (título, descripción, H1, preguntas frecuentes de cada categoría).
+- Productos: en `catalogo.json`, con `"linea": "Personalizados"` y `"seccion": "<slug de la categoría>"`.
+  Campos propios: `personalizable: true`, `maxLetras`, y opcionales `precioGrupo` y `udsGrupo`.
+  No salen en la portada de la colección; comparten cesta y pago con el resto de la tienda.
+- Generar: `python3 personalizados/generar.py`. Hay que repetirlo cada vez que cambie un texto, un producto,
+  el WhatsApp o el correo.
+- Dominio: al poner `"url": "https://…"` en `tienda` dentro de `catalogo.json`, el generador añade las
+  direcciones canónicas y crea `sitemap.xml` y `robots.txt`. Sin eso no se generan.
+- Cada página lleva datos estructurados (preguntas frecuentes, migas, tienda y producto con precio).
+- Una categoría sin productos enseña solo el formulario de presupuesto por WhatsApp.
