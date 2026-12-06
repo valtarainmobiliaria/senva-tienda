@@ -75,10 +75,11 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
 <link rel="stylesheet" href="{p}estilo.css">
 {"".join(ld(d) for d in datos)}
 </head>
-<body>
+<body data-raiz="{raiz}" data-wa="{T["whatsapp"]}">
+<div class="progreso" aria-hidden="true"></div><div class="foco" aria-hidden="true"></div><div class="grano" aria-hidden="true"></div>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="top" id="top"><div class="barra">
-  <a class="logo" href="{p}" aria-label="{e(S["nombre"])}, inicio"><img src="{raiz}img/logo.png" alt="SENVA" width="900" height="277"><span>Personalizados</span></a>
+  <a class="logo" href="{p}" aria-label="{e(S["nombre"])}, inicio"><img src="{raiz}img/logo-claro.png" alt="SENVA" width="900" height="277"><span>Personalizados</span></a>
   <nav aria-label="Principal"><a href="{p}#categorias">Qué hacemos</a><a href="{p}#como">Cómo pedir</a><a href="{raiz}index.html#cesta">Cesta</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
 </div></header>
 <main id="contenido">
@@ -92,81 +93,35 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
     <nav aria-label="Legal"><a href="{raiz}index.html">Colección SENVA Studios</a><a href="{raiz}legal.html#aviso">Aviso legal</a><a href="{raiz}legal.html#condiciones">Condiciones de venta</a><a href="{raiz}legal.html#privacidad">Privacidad</a></nav>
   </div>
 </div></footer>
-<script>
-const WA = "{T["whatsapp"]}";
-const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
-// Cabecera que se compacta al bajar
-addEventListener("scroll", () => document.getElementById("top").classList.toggle("baja", scrollY > 40), {{passive: true}});
-// Aparición al entrar en pantalla
-const ojo = new IntersectionObserver(es => es.forEach(x => {{ if (x.isIntersecting) {{ x.target.classList.add("visto"); ojo.unobserve(x.target); }} }}), {{threshold: .12}});
-document.querySelectorAll(".rv").forEach(n => ojo.observe(n));
-// Probador: el nombre que escribas, en grande y con el color elegido
-const pr = document.getElementById("probador");
-if (pr) {{
-  const palabra = pr.querySelector(".palabra"), campo = pr.querySelector("input"), ejemplos = JSON.parse(pr.dataset.ejemplos);
-  let i = 0, bucle;
-  const pintar = txt => {{
-    palabra.replaceChildren(...[...txt].map((ch, n) => {{ const s = document.createElement("span"); s.textContent = ch === " " ? "\\u00a0" : ch; s.style.setProperty("--n", n); return s; }}));
-    palabra.style.setProperty("--largo", Math.max(txt.length, 4));
-    palabra.setAttribute("aria-label", txt);
-  }};
-  const girar = () => {{ i = (i + 1) % ejemplos.length; pintar(ejemplos[i]); }};
-  pintar(ejemplos[0]);
-  if (!quieto) bucle = setInterval(girar, 2400);
-  campo.addEventListener("input", () => {{ clearInterval(bucle); pintar(campo.value.trim() || ejemplos[i]); }});
-  pr.querySelectorAll(".tonos button").forEach(b => b.addEventListener("click", () => {{
-    pr.querySelectorAll(".tonos button").forEach(o => o.setAttribute("aria-pressed", o === b));
-    document.documentElement.style.setProperty("--tono", b.dataset.c); document.documentElement.style.setProperty("--sobre", b.dataset.s);
-  }}));
-  pr.querySelector(".usar").addEventListener("click", () => {{
-    const idea = document.querySelector("form.presu textarea");
-    if (idea && campo.value.trim()) idea.value = "Texto: " + campo.value.trim() + "\\n";
-  }});
-}}
-document.querySelectorAll("form.presu").forEach(f => f.addEventListener("submit", ev => {{
-  ev.preventDefault();
-  const d = new FormData(f), l = ["Hola, quiero un presupuesto de " + f.dataset.tema + ".", ""];
-  [["nombre", "Nombre"], ["uds", "Unidades"], ["fecha", "Lo necesito para"], ["idea", "Qué necesito"]].forEach(([k, t]) => {{ if (d.get(k)) l.push(t + ": " + d.get(k)); }});
-  window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(l.join("\\n")), "_blank", "noopener");
-}}));
-document.querySelectorAll("form.comprar").forEach(f => f.addEventListener("submit", ev => {{
-  ev.preventDefault();
-  const d = new FormData(f), item = {{ref: f.dataset.ref, nombre: f.dataset.nombre, precio: Number(f.dataset.precio), color: d.get("color") || "", texto: (d.get("texto") || "").trim(), uds: 1}};
-  let cesta = [];
-  try {{ cesta = JSON.parse(localStorage.getItem("cesta") || "[]"); }} catch (err) {{}}
-  const igual = cesta.find(l => l.ref === item.ref && l.color === item.color && (l.texto || "") === item.texto);
-  if (igual) igual.uds++; else cesta.push(item);
-  try {{ localStorage.setItem("cesta", JSON.stringify(cesta)); }} catch (err) {{}}
-  location.href = "{raiz}index.html#cesta";
-}}));
-</script>
+<script src="{p}app.js" defer></script>
 </body>
 </html>
 """
 
 
-TONOS = [("Arcilla", "#B16A50", "#F2EFE8"), ("Cobalto", "#2848AA", "#F2EFE8"), ("Vino", "#682C3D", "#F2EFE8"), ("Oliva", "#777D60", "#F2EFE8"),
-         ("Mantequilla", "#E9DB99", "#333333"), ("Lila", "#B6A8C5", "#333333"), ("Grafito", "#333333", "#F2EFE8")]
+TONOS = [("Arcilla", "#B16A50", ""), ("Cobalto", "#3D63E0", ""), ("Mantequilla", "#E9DB99", ""), ("Lila", "#B6A8C5", ""),
+         ("Oliva", "#8E9670", ""), ("Vino", "#9A3D58", ""), ("Cal", "#F2EFE8", "")]
 
 
 def heroe(*, etiqueta, h1, entrada, ejemplos, migas_html="", extra=""):
-    tonos = "".join(f'<button type="button" data-c="{c}" data-s="{s2}" style="--c:{c}" aria-label="{n}" aria-pressed="{str(i == 0).lower()}"></button>'
+    tonos = "".join(f'<button type="button" data-c="{c}" style="--c:{c}" aria-label="{n}" aria-pressed="{str(i == 0).lower()}"></button>'
                     for i, (n, c, s2) in enumerate(TONOS))
-    return f"""<section class="hero"><div class="manchas" aria-hidden="true"><i></i><i></i><i></i></div><div class="ancho hero-rej">
-  <div class="hero-txt">{migas_html}
+    return f"""<section class="hero"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="probador" id="probador" data-ejemplos='{e(json.dumps(ejemplos, ensure_ascii=False))}'>
+    <canvas aria-hidden="true"></canvas>
+    <div class="palabra" aria-live="polite"></div>
+    <div class="mandos"><span class="vivo"><i></i>Imprimiendo en directo</span>
+      <input aria-label="Escribe un nombre" placeholder="Escribe tu nombre…" maxlength="14" autocomplete="off">
+      <div class="tonos" role="group" aria-label="Color">{tonos}</div>
+      <a class="usar" href="#presupuesto">Lo quiero así →</a></div>
+  </div>
+  <div class="ancho hero-txt">{migas_html}
     <span class="etq">{e(etiqueta)}</span>
     <h1>{e(h1)}</h1>
-    <p class="intro">{e(entrada)}</p>
-    <p class="botones"><a class="btn" href="#presupuesto">Pedir presupuesto <b>→</b></a>{extra}</p>
+    <div class="hero-pie"><p class="intro">{e(entrada)}</p>
+    <p class="botones"><a class="btn" href="#presupuesto">Pedir presupuesto <b>→</b></a>{extra}</p></div>
   </div>
-  <div class="probador" id="probador" data-ejemplos='{e(json.dumps(ejemplos, ensure_ascii=False))}'>
-    <span class="etq">Pruébalo</span>
-    <div class="lienzo"><div class="palabra" role="img"></div></div>
-    <div class="mandos"><input aria-label="Escribe un nombre" placeholder="Escribe un nombre…" maxlength="14" autocomplete="off">
-      <div class="tonos" role="group" aria-label="Color">{tonos}</div></div>
-    <a class="usar" href="#presupuesto">Lo quiero así →</a>
-  </div>
-</div></section>"""
+</section>"""
 
 
 def cinta(cats, prefijo, actual=None):
@@ -248,12 +203,12 @@ def main():
     rutas = []
 
     # ---------- Portada ----------
-    colores = ["#B16A50", "#2848AA", "#682C3D", "#777D60", "#E9DB99", "#B6A8C5", "#333333", "#C9B59C"]
+    colores = ["#B16A50", "#3D63E0", "#E9DB99", "#B6A8C5", "#8E9670", "#9A3D58", "#C9B59C"]
     claros = {"#E9DB99", "#B6A8C5", "#C9B59C"}
 
     def carta(c, n, prefijo):
         col = colores[n % len(colores)]
-        return (f'<a class="cat rv" href="{prefijo}{c["slug"]}/" style="--c:{col};--s:{"#333333" if col in claros else "#F2EFE8"};--i:{n % 4}">'
+        return (f'<a class="cat rv{" ancha" if n in (0, 5) else ""}" href="{prefijo}{c["slug"]}/" style="--c:{col};--s:{"#333333" if col in claros else "#F2EFE8"};--i:{n % 4}">'
                 f'<small>{n + 1:02d} · {e(c["grupo"])}</small><strong>{e(c["nombre"])}</strong><span>{e(c["entrada"])}</span><em>Ver más <b>→</b></em></a>')
 
     pasos = "".join(f'<li class="rv" style="--i:{n}"><strong>{e(a)}</strong><span>{e(b)}</span></li>' for n, (a, b) in enumerate(S["pasos"]))
@@ -263,7 +218,7 @@ def main():
 {cinta(cats, "")}
 <section class="sec" id="categorias"><div class="ancho"><div class="cab rv"><span class="etq">Qué hacemos</span><h2>Un personalizado<br><em>para cada ocasión</em></h2></div>
   <div class="rej-cat">{"".join(carta(c, n, "") for n, c in enumerate(cats))}</div></div></section>
-<section class="sec oscuro" id="como"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
+<section class="sec panel" id="como"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
   <ol class="pasos">{pasos}</ol></div></section>
 <section class="sec"><div class="ancho"><div class="cab rv"><span class="etq">Por qué SENVA</span><h2>Lo que nos <em>diferencia</em></h2></div>
   <div class="rej-raz">{"".join(f'<div class="rv" style="--i:{n}"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for n, (a, b) in enumerate(S["razones"]))}</div></div></section>
@@ -299,7 +254,7 @@ def main():
   <div class="rv"><span class="etq">Qué hacemos</span><h2>{e(c["nombre"])} <em>a tu medida</em></h2>{"".join(f"<p>{e(t)}</p>" for t in c["texto"])}</div>
   <ul class="lista">{"".join(f'<li class="rv" style="--i:{n}"><b>{n + 1:02d}</b>{e(q)}</li>' for n, q in enumerate(c["que"]))}</ul>
 </div></section>
-<section class="sec oscuro"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
+<section class="sec panel"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
   <ol class="pasos">{pasos}</ol></div></section>
 {bloque_faq(c["faq"] + S["faq"][3:5])}
 {bloque_presupuesto(c["nombre"].lower(), T)}
