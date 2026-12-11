@@ -1,6 +1,8 @@
 // Correos de cada pedido de la web: confirmación al cliente y aviso a SENVA.
 // Si la hoja tiene una pestaña "Pedidos", además apunta el pedido en ella.
 //
+// Cada vez que cambie este código: Implementar > Gestionar implementaciones > lápiz > Versión: Nueva versión > Implementar.
+//
 // Instalación (una vez, con la cuenta de Google de SENVA, para que los correos salgan de ella):
 //   1. script.google.com > Nuevo proyecto > pegar este archivo entero.
 //   2. Configuración del proyecto (rueda) > Propiedades del script > Añadir:
@@ -130,6 +132,7 @@ function avisarASenva(p, correo, factura) {
     c.notas ? "\nNotas: " + c.notas : "",
     factura ? "\nFactura " + factura.numero + " adjunta (copia guardada en Drive, carpeta «" + CARPETA + "»)." : "",
     p.estado === "pagado" && !factura ? "\nOJO: no se ha emitido factura. Faltan NOMBRE_FISCAL, NIF o DIRECCION_FISCAL en las propiedades del script." : "",
+    p.estado === "bizum-pendiente" ? "\n\nCUANDO TE PAGUE EL BIZUM, pulsa aquí y confirma (le llega al cliente su confirmación con la factura):\n" + enlaceCobro(p.numero) : "",
   ].join("\n");
   const aviso = { to: correo, subject: "Pedido " + p.numero + " · " + eur(p.total) + " · " + estado.split(":")[0], body: texto, name: "Tienda " + MARCA, replyTo: c.email };
   if (factura) aviso.attachments = [factura.pdf];
@@ -152,19 +155,59 @@ function apuntarEnHoja(p) {
 }
 
 // ---------- Bizum cobrado a mano ----------
-// Cuando el cliente acepte la solicitud de Bizum: en el editor, escribe el número de pedido abajo,
-// elige la función «bizumCobrado» arriba y pulsa Ejecutar. Le llega al cliente la confirmación con la factura.
-const PEDIDO_BIZUM_COBRADO = "";
-function bizumCobrado() {
+// En el aviso de BIZUM PENDIENTE llega un enlace. Al pulsarlo se abre una página para confirmar el cobro;
+// al confirmar, el cliente recibe la confirmación con la factura y tú una copia.
+// El enlace lleva una firma hecha con TOKEN: nadie puede fabricar uno sin conocer la contraseña.
+function firmaCobro(numero) {
+  const firma = Utilities.computeHmacSha256Signature("cobrar:" + numero, PropertiesService.getScriptProperties().getProperty("TOKEN"));
+  return Utilities.base64EncodeWebSafe(firma).replace(/=+$/, "").slice(0, 24);
+}
+function enlaceCobro(numero) {
+  return ScriptApp.getService().getUrl() + "?cobrar=" + encodeURIComponent(numero) + "&firma=" + firmaCobro(numero);
+}
+
+function doGet(e) {
+  const q = (e && e.parameter) || {}, numero = String(q.cobrar || "");
+  if (!numero || q.firma !== firmaCobro(numero)) return pagina("Enlace no válido", "Este enlace no es correcto o está incompleto.");
+  const guardado = PropertiesService.getScriptProperties().getProperty("BIZUM_" + numero);
+  if (!guardado) return pagina("Pedido " + numero, "Este pedido ya estaba confirmado o no existe. No se ha hecho nada.");
+  const p = JSON.parse(guardado);
+  if (q.ok !== "1") {
+    return pagina("¿Has cobrado el Bizum?", "Pedido " + numero + " · <b>" + eur(p.total) + "</b> · " + esc(p.cliente.nombre) + " (" + esc(p.cliente.telefono) + ")" +
+      "<br><br>Confirma solo si el dinero ya está en tu cuenta. Al confirmar, el cliente recibe la confirmación del pedido con su factura." +
+      "<br><br><a href='" + enlaceCobro(numero) + "&ok=1' target='_top' style='display:inline-block;background:#682C3D;color:#fff;padding:14px 22px;border-radius:999px;text-decoration:none;font-weight:bold'>Sí, ya he cobrado " + eur(p.total) + "</a>");
+  }
+  try {
+    const r = cobrarBizum(numero);
+    return pagina("Pedido " + numero + " confirmado", r.factura ? "Factura <b>" + r.factura + "</b> enviada al cliente y a tu correo. Ya puedes fabricarlo."
+      : "Confirmación enviada al cliente, <b>pero sin factura</b>: faltan NOMBRE_FISCAL, NIF o DIRECCION_FISCAL en las propiedades del script.");
+  } catch (err) {
+    return pagina("No se ha podido confirmar", "Error: " + esc(err.message) + "<br><br>Mándale esta pantalla a Claude.");
+  }
+}
+
+function cobrarBizum(numero) {
   const props = PropertiesService.getScriptProperties();
-  const guardado = props.getProperty("BIZUM_" + PEDIDO_BIZUM_COBRADO.trim());
-  if (!guardado) throw new Error("No encuentro el pedido Bizum «" + PEDIDO_BIZUM_COBRADO + "». Revisa el número.");
+  const guardado = props.getProperty("BIZUM_" + numero);
+  if (!guardado) throw new Error("No encuentro el pedido Bizum «" + numero + "».");
   const p = JSON.parse(guardado); p.estado = "pagado";
   const factura = emitirFactura(p, props);
   confirmarAlCliente(p, props.getProperty("CORREO"), factura);
   avisarASenva(p, props.getProperty("CORREO"), factura);
-  props.deleteProperty("BIZUM_" + p.numero);
-  Logger.log("Pedido " + p.numero + " confirmado" + (factura ? " con factura " + factura.numero : " SIN factura (faltan datos fiscales)"));
+  props.deleteProperty("BIZUM_" + numero);
+  return { factura: factura ? factura.numero : "" };
+}
+
+function pagina(titulo, cuerpo) {
+  return HtmlService.createHtmlOutput("<div style='font-family:Arial,sans-serif;max-width:520px;margin:40px auto;padding:0 16px;color:#333;line-height:1.5'>" +
+    "<h2 style='color:#682C3D'>" + titulo + "</h2><p>" + cuerpo + "</p></div>").setTitle("SENVA · " + titulo);
+}
+
+// Alternativa desde el editor: escribe el número entre las comillas, guarda, elige «bizumCobrado» y pulsa Ejecutar.
+const PEDIDO_BIZUM_COBRADO = "";
+function bizumCobrado() {
+  const r = cobrarBizum(PEDIDO_BIZUM_COBRADO.trim());
+  Logger.log("Pedido " + PEDIDO_BIZUM_COBRADO + " confirmado" + (r.factura ? " con factura " + r.factura : " SIN factura (faltan datos fiscales)"));
 }
 
 // ---------- Factura simplificada (PDF) ----------
