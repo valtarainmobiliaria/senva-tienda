@@ -6,7 +6,11 @@
 //   2. Configuración del proyecto (rueda) > Propiedades del script > Añadir:
 //        TOKEN = una contraseña larga inventada (la misma que el secreto AVISO_TOKEN de Cloudflare)
 //        CORREO = el correo donde quieres recibir los avisos de pedido
-//      (así la contraseña no queda escrita en el código)
+//        NOMBRE_FISCAL = tu nombre y apellidos (o los del titular)       } datos que salen en la factura;
+//        NIF = tu NIF                                                    } van aquí y no en el código,
+//        DIRECCION_FISCAL = tu domicilio fiscal completo                 } que es público
+//        SERIE = la serie de facturas de la web que diga el gestor (por defecto "W")
+//      (así la contraseña y tus datos no quedan escritos en el código)
 //   3. Implementar > Nueva implementación > Tipo: Aplicación web.
 //      Ejecutar como: yo. Quién tiene acceso: cualquier usuario. Autorizar los permisos.
 //   4. Copiar la URL que termina en /exec: es el AVISO_URL del servidor de pagos.
@@ -19,9 +23,17 @@ function doPost(e) {
   const d = JSON.parse(e.postData.contents);
   if (!props.getProperty("TOKEN") || d.token !== props.getProperty("TOKEN")) return ContentService.createTextOutput("no");
   const p = d.pedido;
+  // Stripe puede repetir el aviso de un mismo pago: solo se procesa una vez por estado.
+  const visto = "VISTO_" + p.numero + "_" + p.estado;
+  if (props.getProperty(visto)) return ContentService.createTextOutput("ok");
+  props.setProperty(visto, "1");
   apuntarEnHoja(p);
-  avisarASenva(p, props.getProperty("CORREO"));
-  if (p.estado === "pagado" || p.estado === "bizum-pendiente") confirmarAlCliente(p, props.getProperty("CORREO"));
+  if (p.estado === "bizum-pendiente") props.setProperty("BIZUM_" + p.numero, JSON.stringify(p)); // para facturarlo al cobrarlo
+  if (p.estado === "pagado" || p.estado === "bizum-pendiente") {
+    const factura = p.estado === "pagado" ? emitirFactura(p, props) : null;
+    confirmarAlCliente(p, props.getProperty("CORREO"), factura);
+    avisarASenva(p, props.getProperty("CORREO"), factura);
+  } else avisarASenva(p, props.getProperty("CORREO"), null);
   return ContentService.createTextOutput("ok");
 }
 
@@ -29,7 +41,7 @@ const eur = (c) => (c / 100).toFixed(2).replace(".", ",") + " €";
 const lineaDe = (i) => i.uds + " × " + i.nombre + (i.texto ? " (" + i.texto + ")" : i.color ? " (" + i.color + ")" : "") + " · " + eur(i.centimos * i.uds);
 const direccion = (c) => c.nombre + "\n" + c.direccion + "\n" + c.cp + " " + c.ciudad + " (" + c.provincia + ")";
 
-function confirmarAlCliente(p, responderA) {
+function confirmarAlCliente(p, responderA, factura) {
   const c = p.cliente, web = WEB[p.origen] || WEB.tienda;
   const bizum = p.estado === "bizum-pendiente";
   const pago = bizum
@@ -54,16 +66,20 @@ function confirmarAlCliente(p, responderA) {
     "",
     "Cada pieza se fabrica por encargo en nuestro taller de Valladolid. Cuando la enviemos te escribiremos con el número de seguimiento.",
     "",
+    factura ? "Te adjuntamos la factura " + factura.numero + "." : "",
+    "",
     "Si ves algún error en los datos o en la personalización, responde a este correo lo antes posible, antes de que empecemos a fabricar.",
     "",
     "Un saludo,",
     "El equipo de " + MARCA,
     web,
   ].join("\n");
-  MailApp.sendEmail({ to: c.email, subject: "Tu pedido " + p.numero + " en " + MARCA, body: texto, name: MARCA, replyTo: responderA || "" });
+  const correo = { to: c.email, subject: (bizum ? "Tu pedido " : "Pedido confirmado ") + p.numero + " · " + MARCA, body: texto, name: MARCA, replyTo: responderA || "" };
+  if (factura) correo.attachments = [factura.pdf];
+  MailApp.sendEmail(correo);
 }
 
-function avisarASenva(p, correo) {
+function avisarASenva(p, correo, factura) {
   if (!correo) return;
   const c = p.cliente;
   const estado = { "pagado": "PAGADO", "bizum-pendiente": "BIZUM PENDIENTE: enviar solicitud de " + eur(p.total) + " al " + c.telefono + " en menos de 24 h laborables",
@@ -75,8 +91,12 @@ function avisarASenva(p, correo) {
     "Total: " + eur(p.total) + " (" + (p.metodo || "tarjeta") + ", web " + (p.origen || "tienda") + ")",
     "", "ENVIAR A", direccion(c), "Tel. " + c.telefono + " · " + c.email,
     c.notas ? "\nNotas: " + c.notas : "",
+    factura ? "\nFactura " + factura.numero + " adjunta (copia guardada en Drive, carpeta «" + CARPETA + "»)." : "",
+    p.estado === "pagado" && !factura ? "\nOJO: no se ha emitido factura. Faltan NOMBRE_FISCAL, NIF o DIRECCION_FISCAL en las propiedades del script." : "",
   ].join("\n");
-  MailApp.sendEmail({ to: correo, subject: "Pedido " + p.numero + " · " + eur(p.total) + " · " + estado.split(":")[0], body: texto, name: "Tienda " + MARCA, replyTo: c.email });
+  const aviso = { to: correo, subject: "Pedido " + p.numero + " · " + eur(p.total) + " · " + estado.split(":")[0], body: texto, name: "Tienda " + MARCA, replyTo: c.email };
+  if (factura) aviso.attachments = [factura.pdf];
+  MailApp.sendEmail(aviso);
 }
 
 function apuntarEnHoja(p) {
@@ -92,4 +112,69 @@ function apuntarEnHoja(p) {
             "Pedido " + p.numero + (p.estado !== "pagado" ? " [" + p.estado.toUpperCase() + "]" : "") + ". " + (i.texto || i.color || "") + ". " + envio + (c.notas ? ". Notas: " + c.notas : "")];
   });
   hoja.getRange(fila, 1, filas.length, 9).setValues(filas);
+}
+
+// ---------- Bizum cobrado a mano ----------
+// Cuando el cliente acepte la solicitud de Bizum: en el editor, escribe el número de pedido abajo,
+// elige la función «bizumCobrado» arriba y pulsa Ejecutar. Le llega al cliente la confirmación con la factura.
+const PEDIDO_BIZUM_COBRADO = "";
+function bizumCobrado() {
+  const props = PropertiesService.getScriptProperties();
+  const guardado = props.getProperty("BIZUM_" + PEDIDO_BIZUM_COBRADO.trim());
+  if (!guardado) throw new Error("No encuentro el pedido Bizum «" + PEDIDO_BIZUM_COBRADO + "». Revisa el número.");
+  const p = JSON.parse(guardado); p.estado = "pagado";
+  const factura = emitirFactura(p, props);
+  confirmarAlCliente(p, props.getProperty("CORREO"), factura);
+  avisarASenva(p, props.getProperty("CORREO"), factura);
+  props.deleteProperty("BIZUM_" + p.numero);
+  Logger.log("Pedido " + p.numero + " confirmado" + (factura ? " con factura " + factura.numero : " SIN factura (faltan datos fiscales)"));
+}
+
+// ---------- Factura simplificada (PDF) ----------
+// Numeración correlativa por serie y año, sin huecos: SERIE-AAAA-0001. Una sola factura por pedido.
+const CARPETA = "SENVA · Facturas";
+const esc = (t) => String(t == null ? "" : t).replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+
+function emitirFactura(p, props) {
+  const emisor = { nombre: props.getProperty("NOMBRE_FISCAL"), nif: props.getProperty("NIF"), dir: props.getProperty("DIRECCION_FISCAL") };
+  if (!emisor.nombre || !emisor.nif || !emisor.dir) return null;
+  const cerrojo = LockService.getScriptLock(); cerrojo.waitLock(30000);
+  try {
+    let numero = props.getProperty("FACTURA_" + p.numero);
+    if (!numero) {
+      const ano = Utilities.formatDate(new Date(), "Europe/Madrid", "yyyy");
+      const serie = props.getProperty("SERIE") || "W";
+      const n = Number(props.getProperty("CONTADOR_" + serie + "_" + ano) || 0) + 1;
+      props.setProperty("CONTADOR_" + serie + "_" + ano, String(n));
+      numero = serie + "-" + ano + "-" + ("000" + n).slice(-4);
+      props.setProperty("FACTURA_" + p.numero, numero);
+    }
+    const pdf = Utilities.newBlob(htmlFactura(p, emisor, numero), "text/html", "factura.html").getAs("application/pdf").setName("Factura " + numero + ".pdf");
+    guardarEnDrive(pdf);
+    return { numero, pdf };
+  } finally { cerrojo.releaseLock(); }
+}
+
+function htmlFactura(p, emisor, numero) {
+  const fecha = Utilities.formatDate(new Date(), "Europe/Madrid", "dd/MM/yyyy");
+  const base = Math.round(p.total / 1.21), cuota = p.total - base;
+  const filas = p.items.map((i) => "<tr><td>" + esc(i.nombre) + (i.texto ? "<br><small>" + esc(i.texto) + "</small>" : "") + "</td><td class=n>" + i.uds +
+    "</td><td class=n>" + eur(i.centimos) + "</td><td class=n>" + eur(i.centimos * i.uds) + "</td></tr>").join("") +
+    (p.envio ? "<tr><td>Envío</td><td class=n>1</td><td class=n>" + eur(p.envio) + "</td><td class=n>" + eur(p.envio) + "</td></tr>" : "");
+  return "<html><head><meta charset='utf-8'><style>body{font-family:Arial,sans-serif;font-size:11pt;color:#222;margin:30px}h1{font-size:18pt;color:#682C3D;margin:0 0 4px}" +
+    "table{width:100%;border-collapse:collapse;margin-top:18px}th,td{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}.n{text-align:right;white-space:nowrap}" +
+    ".tot td{border:none;padding:3px 6px}.peq{font-size:9pt;color:#666}</style></head><body>" +
+    "<h1>Factura simplificada</h1><p><b>Nº " + esc(numero) + "</b> · Fecha de expedición y de la operación: " + fecha + "</p>" +
+    "<p><b>" + esc(emisor.nombre) + "</b> (" + esc(MARCA) + ")<br>NIF: " + esc(emisor.nif) + "<br>" + esc(emisor.dir) + "</p>" +
+    "<p class=peq>Pedido " + esc(p.numero) + " · Cliente: " + esc(p.cliente.nombre) + "</p>" +
+    "<table><tr><th>Concepto</th><th class=n>Uds.</th><th class=n>Precio</th><th class=n>Importe</th></tr>" + filas + "</table>" +
+    "<table class=tot><tr><td class=n>Base imponible</td><td class=n style='width:110px'>" + eur(base) + "</td></tr>" +
+    "<tr><td class=n>IVA 21 %</td><td class=n>" + eur(cuota) + "</td></tr>" +
+    "<tr><td class=n><b>Total (IVA incluido)</b></td><td class=n><b>" + eur(p.total) + "</b></td></tr></table>" +
+    "<p class=peq>Pagado con " + esc(p.metodo === "bizum" ? "Bizum" : "tarjeta") + ".</p></body></html>";
+}
+
+function guardarEnDrive(pdf) {
+  const it = DriveApp.getFoldersByName(CARPETA);
+  (it.hasNext() ? it.next() : DriveApp.createFolder(CARPETA)).createFile(pdf);
 }
