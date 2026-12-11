@@ -1,0 +1,7 @@
+// SENVA Kids (senvakids.com): la carpeta kids/ servida en la raíz del dominio.
+// En Cloudflare, este proyecto tiene como directorio raíz «kids».
+{
+  "name": "senvakids",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": ".", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}

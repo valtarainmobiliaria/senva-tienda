@@ -1,0 +1,4 @@
+.assetsignore
+wrangler.jsonc
+*.py
+*.md

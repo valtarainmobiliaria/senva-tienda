@@ -128,7 +128,7 @@ def u(raiz, ruta=""):
 
 
 def legal(raiz):
-    return "#" if PREVIA else raiz + "../legal.html"
+    return "#" if PREVIA else "https://senvastudios.com/legal.html"
 
 
 def precio_txt(p):

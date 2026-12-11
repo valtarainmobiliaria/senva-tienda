@@ -1,0 +1,7 @@
+// Web principal (senvastudios.com): archivos estáticos servidos por Cloudflare Workers.
+// Se publica sola con cada cambio en la rama main (Workers Builds conectado a GitHub).
+{
+  "name": "senvastudios",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": ".", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}
