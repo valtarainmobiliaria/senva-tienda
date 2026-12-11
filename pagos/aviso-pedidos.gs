@@ -48,35 +48,70 @@ function confirmarAlCliente(p, responderA, factura) {
     ? "Has elegido pagar con Bizum. En un plazo máximo de 24 horas laborables te enviaremos una solicitud de pago de " + eur(p.total) +
       " al teléfono " + c.telefono + ". Empezaremos a fabricar tu pedido en cuanto la aceptes."
     : "Hemos recibido tu pago de " + eur(p.total) + ". Ya estamos preparando tu pedido.";
-  const texto = [
-    "Hola, " + c.nombre.split(" ")[0] + ":",
-    "",
-    "Gracias por tu compra en " + MARCA + ". Este es el resumen de tu pedido nº " + p.numero + ".",
-    "",
-    pago,
-    "",
-    "PRODUCTOS",
-    p.items.map(lineaDe).join("\n"),
-    "Envío: " + (p.envio ? eur(p.envio) : "gratis"),
-    "Total (IVA incluido): " + eur(p.total),
-    "",
-    "DIRECCIÓN DE ENVÍO",
-    direccion(c),
-    c.notas ? "\nTus notas: " + c.notas : "",
-    "",
+  const cierre = [
     "Cada pieza se fabrica por encargo en nuestro taller de Valladolid. Cuando la enviemos te escribiremos con el número de seguimiento.",
-    "",
-    factura ? "Te adjuntamos la factura " + factura.numero + "." : "",
-    "",
+    factura ? "Te adjuntamos la factura " + factura.numero + " en PDF." : "",
     "Si ves algún error en los datos o en la personalización, responde a este correo lo antes posible, antes de que empecemos a fabricar.",
-    "",
-    "Un saludo,",
-    "El equipo de " + MARCA,
-    web,
+  ].filter(String);
+  const texto = [
+    "Hola, " + c.nombre.split(" ")[0] + ":", "",
+    "Gracias por tu compra en " + MARCA + ". Este es el resumen de tu pedido nº " + p.numero + ".", "",
+    pago, "",
+    "PRODUCTOS", p.items.map(lineaDe).join("\n"),
+    "Envío: " + (p.envio ? eur(p.envio) : "gratis"),
+    "Total (IVA incluido): " + eur(p.total), "",
+    "DIRECCIÓN DE ENVÍO", direccion(c), c.notas ? "\nTus notas: " + c.notas : "", "",
+    cierre.join("\n\n"), "",
+    "Un saludo,", "El equipo de " + MARCA, web,
   ].join("\n");
-  const correo = { to: c.email, subject: (bizum ? "Tu pedido " : "Pedido confirmado ") + p.numero + " · " + MARCA, body: texto, name: MARCA, replyTo: responderA || "" };
+  const correo = { to: c.email, subject: (bizum ? "Hemos recibido tu pedido " : "Pedido confirmado ") + p.numero + " · " + MARCA,
+                   body: texto, htmlBody: correoHtml(p, bizum, pago, cierre, web), name: MARCA, replyTo: responderA || "" };
   if (factura) correo.attachments = [factura.pdf];
   MailApp.sendEmail(correo);
+}
+
+// ---------- Diseño del correo al cliente (colores de cada marca) ----------
+const TEMAS = {
+  tienda: { fondo: "#F6F2EA", tarjeta: "#FFFFFF", tinta: "#333333", suave: "#7A7068", acento: "#682C3D", linea: "#E6DFD3",
+            letra: "Georgia,'Times New Roman',serif",
+            logo: '<img src="https://senvastudios.com/img/logo.png" width="180" alt="SENVA Studios" style="display:block;margin:0 auto;border:0">' },
+  kids:   { fondo: "#FBF5EA", tarjeta: "#FFFDF8", tinta: "#4A4038", suave: "#7A6D62", acento: "#6F8A67", linea: "#EFE3CF",
+            letra: "'Trebuchet MS',Arial,sans-serif",
+            logo: '<div style="text-align:center;font:700 15px/1 Arial,sans-serif;letter-spacing:.25em;color:#4A4038">SENVA</div>' +
+                  '<div style="text-align:center;font:700 32px/1.1 \'Trebuchet MS\',Arial,sans-serif"><span style="color:#e58e84">k</span>' +
+                  '<span style="color:#e6ad36">i</span><span style="color:#7fa174">d</span><span style="color:#7ba6c9">s</span></div>' },
+};
+
+function correoHtml(p, bizum, pago, cierre, web) {
+  const t = TEMAS[p.origen] || TEMAS.tienda, c = p.cliente;
+  const celda = "padding:10px 0;border-bottom:1px solid " + t.linea + ";vertical-align:top;";
+  const filas = p.items.map((i) =>
+    "<tr><td style='" + celda + "'><b>" + esc(i.uds > 1 ? i.uds + " × " + i.nombre : i.nombre) + "</b>" +
+    (i.texto ? "<br><span style='font-size:13px;color:" + t.suave + "'>" + esc(i.texto) + "</span>" : "") +
+    "</td><td style='" + celda + "text-align:right;white-space:nowrap'>" + eur(i.centimos * i.uds) + "</td></tr>").join("") +
+    "<tr><td style='" + celda + "color:" + t.suave + "'>Envío</td><td style='" + celda + "text-align:right;color:" + t.suave + "'>" + (p.envio ? eur(p.envio) : "Gratis") + "</td></tr>" +
+    "<tr><td style='padding:14px 0 0;font-weight:bold'>Total <span style='font-weight:normal;font-size:13px;color:" + t.suave + "'>(IVA incluido)</span></td>" +
+    "<td style='padding:14px 0 0;text-align:right;font-weight:bold;font-size:18px;color:" + t.acento + "'>" + eur(p.total) + "</td></tr>";
+  const titulo = bizum ? "Hemos recibido tu pedido" : "¡Pedido confirmado!";
+  return "<!doctype html><html><body style='margin:0;padding:0;background:" + t.fondo + "'>" +
+    "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:" + t.fondo + "'><tr><td align='center' style='padding:28px 12px'>" +
+    "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='max-width:560px;font-family:" + t.letra + ";color:" + t.tinta + ";font-size:15px;line-height:1.55'>" +
+    "<tr><td style='padding:0 0 22px'>" + t.logo + "</td></tr>" +
+    "<tr><td style='background:" + t.tarjeta + ";border-radius:18px;padding:30px 28px;border:1px solid " + t.linea + "'>" +
+      "<div style='font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:" + t.acento + "'>Pedido nº " + esc(p.numero) + "</div>" +
+      "<h1 style='margin:6px 0 14px;font-size:26px;line-height:1.15;color:" + t.tinta + "'>" + titulo + "</h1>" +
+      "<p style='margin:0 0 6px'>Hola, " + esc(c.nombre.split(" ")[0]) + ":</p>" +
+      "<p style='margin:0 0 20px'>Gracias por tu compra. " + esc(pago) + "</p>" +
+      "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='font-size:15px'>" + filas + "</table>" +
+      "<div style='margin:24px 0 0;padding:16px 18px;background:" + t.fondo + ";border-radius:12px'>" +
+        "<div style='font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:" + t.suave + ";margin-bottom:4px'>Dirección de envío</div>" +
+        esc(direccion(c)).replace(/\n/g, "<br>") + (c.notas ? "<br><i style='color:" + t.suave + "'>Notas: " + esc(c.notas) + "</i>" : "") +
+      "</div>" +
+      cierre.map((x) => "<p style='margin:18px 0 0;font-size:14px;color:" + t.suave + "'>" + esc(x) + "</p>").join("") +
+    "</td></tr>" +
+    "<tr><td style='padding:22px 8px 0;text-align:center;font-size:13px;color:" + t.suave + "'>" +
+      "Un saludo,<br>El equipo de " + MARCA + "<br><a href='" + web + "' style='color:" + t.acento + "'>" + web.replace("https://", "") + "</a></td></tr>" +
+    "</table></td></tr></table></body></html>";
 }
 
 function avisarASenva(p, correo, factura) {
@@ -164,7 +199,7 @@ function htmlFactura(p, emisor, numero) {
   return "<html><head><meta charset='utf-8'><style>body{font-family:Arial,sans-serif;font-size:11pt;color:#222;margin:30px}h1{font-size:18pt;color:#682C3D;margin:0 0 4px}" +
     "table{width:100%;border-collapse:collapse;margin-top:18px}th,td{border-bottom:1px solid #ddd;padding:6px;text-align:left;vertical-align:top}.n{text-align:right;white-space:nowrap}" +
     ".tot td{border:none;padding:3px 6px}.peq{font-size:9pt;color:#666}</style></head><body>" +
-    "<h1>Factura simplificada</h1><p><b>Nº " + esc(numero) + "</b> · Fecha de expedición y de la operación: " + fecha + "</p>" +
+    cabeceraFactura() + "<h1>Factura simplificada</h1><p><b>Nº " + esc(numero) + "</b> · Fecha de expedición y de la operación: " + fecha + "</p>" +
     "<p><b>" + esc(emisor.nombre) + "</b> (" + esc(MARCA) + ")<br>NIF: " + esc(emisor.nif) + "<br>" + esc(emisor.dir) + "</p>" +
     "<p class=peq>Pedido " + esc(p.numero) + " · Cliente: " + esc(p.cliente.nombre) + "</p>" +
     "<table><tr><th>Concepto</th><th class=n>Uds.</th><th class=n>Precio</th><th class=n>Importe</th></tr>" + filas + "</table>" +
@@ -172,6 +207,16 @@ function htmlFactura(p, emisor, numero) {
     "<tr><td class=n>IVA 21 %</td><td class=n>" + eur(cuota) + "</td></tr>" +
     "<tr><td class=n><b>Total (IVA incluido)</b></td><td class=n><b>" + eur(p.total) + "</b></td></tr></table>" +
     "<p class=peq>Pagado con " + esc(p.metodo === "bizum" ? "Bizum" : "tarjeta") + ".</p></body></html>";
+}
+
+// Logo de SENVA en la factura (si no se puede descargar, va el nombre en texto)
+function cabeceraFactura() {
+  try {
+    const png = UrlFetchApp.fetch("https://senvastudios.com/img/logo.png").getBlob().getBytes();
+    return "<div style='margin-bottom:22px'><img src='data:image/png;base64," + Utilities.base64Encode(png) + "' style='width:170px'></div>";
+  } catch (e) {
+    return "<div style='margin-bottom:22px;font:300 22px Arial,sans-serif;letter-spacing:.3em;color:#333'>SENVA <span style='font-size:9pt;letter-spacing:.2em'>STUDIOS</span></div>";
+  }
 }
 
 function guardarEnDrive(pdf) {
