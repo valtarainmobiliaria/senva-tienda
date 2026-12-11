@@ -826,15 +826,17 @@
    "medidas": "25 × 20 cm",
    "campos": [
     {
-     "id": "dibujo",
-     "nombre": "Dibujo",
+     "id": "modelo",
+     "nombre": "Modelo",
      "tipo": "opcion",
      "valores": [
+      "Inicial y osito",
       "Arcoíris",
+      "Arcoíris en cursiva",
       "Luna",
-      "Osito"
+      "Redondo"
      ],
-     "defecto": "Arcoíris"
+     "defecto": "Inicial y osito"
     },
     {
      "id": "nombre",
@@ -928,6 +930,17 @@
    "vista": "guirnalda",
    "campos": [
     {
+     "id": "modelo",
+     "nombre": "Modelo",
+     "tipo": "opcion",
+     "valores": [
+      "Discos de color",
+      "Osito y corazón",
+      "Letras de color"
+     ],
+     "defecto": "Discos de color"
+    },
+    {
      "id": "nombre",
      "nombre": "Nombre",
      "tipo": "texto",
@@ -946,17 +959,6 @@
       "Arcoíris"
      ],
      "defecto": "Bosque"
-    },
-    {
-     "id": "remate",
-     "nombre": "Remate",
-     "tipo": "opcion",
-     "valores": [
-      "Bolas",
-      "Corazón",
-      "Osito"
-     ],
-     "defecto": "Bolas"
     }
    ],
    "categoria": "Infantil",
@@ -969,14 +971,24 @@
    "vista": "animal",
    "campos": [
     {
-     "id": "animal",
-     "nombre": "Animal",
+     "id": "modelo",
+     "nombre": "Modelo",
      "tipo": "opcion",
      "valores": [
       "Zorro",
-      "Oso",
+      "Oso con bufanda",
       "Mapache",
-      "Panda"
+      "Panda",
+      "Ciervo",
+      "Conejo",
+      "Zorro (carita)",
+      "Oso (carita)",
+      "Mapache (carita)",
+      "Jirafa",
+      "León",
+      "Elefante",
+      "Cebra",
+      "Zorrito (carita)"
      ],
      "defecto": "Zorro"
     }
@@ -990,6 +1002,17 @@
    "precio": 29,
    "vista": "globo",
    "campos": [
+    {
+     "id": "modelo",
+     "nombre": "Modelo",
+     "tipo": "opcion",
+     "valores": [
+      "Nube",
+      "Conejito",
+      "Osito"
+     ],
+     "defecto": "Nube"
+    },
     {
      "id": "nombre",
      "nombre": "Nombre",
@@ -1021,6 +1044,17 @@
    "vista": "estrella-luz",
    "disponible": false,
    "campos": [
+    {
+     "id": "modelo",
+     "nombre": "Modelo",
+     "tipo": "opcion",
+     "valores": [
+      "Arcoíris",
+      "Nubes",
+      "Nube"
+     ],
+     "defecto": "Arcoíris"
+    },
     {
      "id": "nombre",
      "nombre": "Nombre",

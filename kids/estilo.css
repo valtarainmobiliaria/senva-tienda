@@ -400,3 +400,17 @@ main{overflow-x:clip}
   .tono span{width:36px;height:36px}
   .datos li{grid-template-columns:80px minmax(0,1fr)}
 }
+
+/* Modelos de cada pieza: tarjetas con foto */
+.modelos .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.modelos .mods.muchos{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
+.mod{position:relative;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 6px 9px;border-radius:18px;border:2px solid rgba(74,64,56,.14);background:var(--crema);transition:transform .25s var(--salto),border-color .2s,background .2s}
+.mod input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.mod img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block}
+.mod b{font:500 13px/1.15 Fredoka,sans-serif;text-align:center}
+.mod:hover{transform:translateY(-2px)}
+.mod:has(input:checked){border-color:var(--tinta);background:var(--papel);box-shadow:0 3px 0 rgba(74,64,56,.2)}
+.mod:has(input:focus-visible){outline:3px solid var(--salvia-o);outline-offset:3px}
+.anadido-bot{display:flex;flex-wrap:wrap;gap:10px}
+.boton.contorno{background:var(--papel);color:var(--tinta);border-color:var(--tinta);box-shadow:none}
+.boton.contorno:hover{box-shadow:0 5px 0 rgba(74,64,56,.16)}

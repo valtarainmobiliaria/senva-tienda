@@ -56,7 +56,7 @@
     var pn = $('#nombre', prob), pv = $('#guirnalda', prob), pl = $('#pedir-nombre', prob), comb = Object.keys(K.combinaciones)[0];
     var pp = function () {
       var n = pn.value.trim();
-      V.pinta(pv, 'guirnalda', { nombre: n || 'Nombre', combinacion: comb, remate: 'Bolas' });
+      V.pinta(pv, 'guirnalda', { nombre: n || 'Nombre', combinacion: comb, modelo: 'Discos de color' });
       pl.href = pl.dataset.base + '?nombre=' + encodeURIComponent(n) + '&combinacion=' + encodeURIComponent(comb);
     };
     pn.addEventListener('input', pp);
@@ -74,6 +74,17 @@
       if (c.tipo === 'texto') form.elements[c.id].value = v.slice(0, c.max);
       else { var r = $$('input[name="' + c.id + '"]', form).filter(function (i) { return i.value === v; })[0]; if (r) r.checked = true; }
     });
+    /* Cada modelo trae sus colores de foto; al elegirlo se ponen (lo que venga en el enlace manda al cargar) */
+    var preset = function (dejar) {
+      var m = $('input[name="modelo"]:checked', form); if (!m) return;
+      var p = JSON.parse(m.dataset.preset || '{}');
+      Object.keys(p).forEach(function (k) {
+        if (dejar && q.get(k)) return;
+        var r = $$('input[name="' + k + '"]', form).filter(function (i) { return i.value === p[k]; })[0]; if (r) r.checked = true;
+      });
+    };
+    preset(true);
+    $$('input[name="modelo"]', form).forEach(function (r) { r.addEventListener('change', function () { preset(false); pintar(); }); });
     var leer = function () {
       var d = {};
       P.campos.forEach(function (c) {
@@ -93,7 +104,10 @@
       var d = leer();
       V.pinta(vista, P.vista, conEjemplos(d));
       $$('[data-precio]').forEach(function (e) { e.textContent = eur(precio(ref, d)); });
-      $$('.elegido', form).forEach(function (e) { e.textContent = d[e.dataset.de] || ''; });
+      $$('.elegido', form).forEach(function (e) {
+        var m = e.dataset.de === 'modelo' && $('input[name="modelo"]:checked', form);
+        e.textContent = m ? m.dataset.etq : (d[e.dataset.de] || '');
+      });
     };
     var verTuya = function () { escenario.classList.remove('con-foto'); $$('.mini').forEach(function (m) { m.classList.toggle('activa', m.classList.contains('tuya')); }); };
     form.addEventListener('input', function () { var er = $('.error', form); if (er) er.textContent = ''; pintar(); verTuya(); });

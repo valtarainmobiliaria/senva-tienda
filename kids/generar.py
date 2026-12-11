@@ -55,7 +55,7 @@ FICHAS = {
     "SK-ANI": {
         "slug": "animalitos-de-pared", "color": "terracota",
         "frase": "Una pandilla que vigila sus sueños.",
-        "texto": "Zorro, oso, mapache y panda en capas de color. Uno solo o varios para llenar una pared: añade a la cesta los que quieras.",
+        "texto": "Catorce animalitos en capas de color: zorro, oso, mapache, panda, ciervo, conejo, jirafa, león, elefante, cebra y sus caritas. Uno solo o varios para llenar una pared: añade a la cesta los que quieras.",
         "fotos": [("animalitos-pared", "Placas de animales en una habitación infantil de estilo nórdico"),
                   ("animalitos-pastel", "Placas de animales en tonos pastel")],
     },
@@ -83,6 +83,29 @@ FICHAS = {
                   ("bubble-noa", "Cuadro luminoso con el nombre Noa"),
                   ("bubble-lucia", "Cuadro luminoso con el nombre Lucía")],
     },
+}
+
+# Modelos de cada pieza: (valor del campo «modelo», etiqueta de la tarjeta, foto, colores que pone al elegirlo)
+MODELOS = {
+    "SK-NAC": [("Inicial y osito", "Inicial y osito", "nacimiento-leo-habitacion", {"color": "Salvia", "detalle": "Mostaza"}),
+               ("Arcoíris", "Arcoíris", "nacimiento-lucas-habitacion", {"color": "Salvia", "detalle": "Mostaza"}),
+               ("Arcoíris", "Arcoíris rosa", "nacimiento-lucas-arcoiris", {"color": "Terracota", "detalle": "Rosa"}),
+               ("Arcoíris en cursiva", "Arcoíris en cursiva", "nacimiento-leo", {"color": "Salvia", "detalle": "Mostaza"}),
+               ("Luna", "Luna", "nacimiento-lucas-luna", {"color": "Azul niebla", "detalle": "Mostaza"}),
+               ("Redondo", "Redondo «Hola, soy»", "nacimiento-leo-redondo", {"color": "Salvia", "detalle": "Arena"})],
+    "SK-GUI": [("Discos de color", "Discos de color", "guirnalda-hugo", {"combinacion": "Bosque"}),
+               ("Osito y corazón", "Osito y corazón", "guirnalda-noa", {"combinacion": "Algodón"}),
+               ("Letras de color", "Letras de color", "guirnalda-varias", {"combinacion": "Bosque"})],
+    "SK-ANI": [(v, v, "animal-" + a, {}) for v, a in [
+        ("Zorro", "zorro"), ("Oso con bufanda", "oso"), ("Mapache", "mapache"), ("Panda", "panda"), ("Ciervo", "ciervo"),
+        ("Conejo", "conejo"), ("Zorro (carita)", "zorro-carita"), ("Oso (carita)", "oso-carita"), ("Mapache (carita)", "mapache-carita"),
+        ("Jirafa", "jirafa"), ("León", "leon"), ("Elefante", "elefante"), ("Cebra", "cebra"), ("Zorrito (carita)", "zorrito-carita")]],
+    "SK-GLO": [("Nube", "Nombre en la nube", "globo-leo-habitacion", {"color": "Azul niebla", "segundo": "Arena"}),
+               ("Conejito", "Conejito", "globo-martina", {"color": "Rosa", "segundo": "Terracota"}),
+               ("Osito", "Osito", "globo", {"color": "Salvia", "segundo": "Arena"})],
+    "SK-LES": [("Arcoíris", "Arcoíris", "lampara-lucas", {"color": "Salvia"}),
+               ("Nubes", "Nubes", "lampara-martin", {"color": "Azul niebla"}),
+               ("Nube", "Una nube", "lampara-mateo", {"color": "Arena"})],
 }
 
 e = html.escape
@@ -278,6 +301,16 @@ def pasos_html(raiz, enlace=True):
 
 
 # ---------- ficha de producto ----------
+def campo_modelo(ref, c):
+    tarjetas = ""
+    for i, (v, etq, foto, preset) in enumerate(MODELOS[ref]):
+        tarjetas += (f'<label class="mod"><input type="radio" name="modelo" value="{e(v)}"{" checked" if i == 0 else ""} '
+                     f'data-etq="{e(etq)}" data-foto="{foto}" data-preset="{e(json.dumps(preset, ensure_ascii=False))}">'
+                     f'<img src="../img/{foto}-m.webp" alt="" loading="lazy" width="120" height="120"><b>{e(etq)}</b></label>')
+    return (f'<fieldset class="grupo modelos"><legend>{e(c["nombre"])}: <span class="elegido" data-de="modelo"></span></legend>'
+            f'<div class="mods{" muchos" if len(MODELOS[ref]) > 6 else ""}">{tarjetas}</div></fieldset>')
+
+
 def campo_html(c):
     cid, nom = c["id"], e(c["nombre"])
     if c["tipo"] == "texto":
@@ -302,7 +335,8 @@ def ficha(p):
     pronto = p.get("disponible") is False
     obligatorios = "".join(campo_html(c) for c in p["campos"] if c["tipo"] == "texto" and c.get("obligatorio"))
     cortos = "".join(campo_html(c) for c in p["campos"] if c["tipo"] == "texto" and not c.get("obligatorio"))
-    resto = "".join(campo_html(c) for c in p["campos"] if c["tipo"] != "texto")
+    resto = "".join(campo_html(c) for c in p["campos"] if c["tipo"] != "texto" and c["id"] != "modelo")
+    modelo = campo_modelo(p["ref"], next(c for c in p["campos"] if c["id"] == "modelo")) if p["ref"] in MODELOS else ""
     if cortos:
         cortos = f'<div class="cortos">{cortos}</div><p class="ayuda">Los datos son opcionales: deja en blanco los que no quieras poner.</p>'
     minis = ('<button type="button" class="mini tuya activa" aria-label="Ver tu diseño"><span>Tu<br>diseño</span></button>' + "".join(
@@ -318,7 +352,8 @@ def ficha(p):
                   f'<button class="boton" type="submit">Añadir a la cesta · <span data-precio>{eur(p["precio"])}</span></button></div>'
                   f'<p class="error" role="alert"></p>'
                   f'<div class="anadido" id="anadido" hidden><strong>Añadido a tu cesta.</strong> '
-                  f'<a class="boton peque" href="{u(raiz, "cesta/")}">Ver la cesta</a> <a href="{u(raiz)}#coleccion">Seguir mirando</a></div>')
+                  f'<span class="anadido-bot"><a class="boton peque" href="{u(raiz, "cesta/")}">Ver la cesta y pagar</a> '
+                  f'<a class="boton peque contorno" href="{u(raiz)}#coleccion">Seguir comprando</a></span></div>')
     medida = f'<li><strong>Medida</strong>{e(p["medidas"])} (orientativa)</li>' if p.get("medidas") else ""
     otros = "".join(tarjeta(raiz, o) for o in [x for x in PRODUCTOS if x["ref"] != p["ref"]][:3])
     precio = ('<p class="precio">Muy pronto</p>' if pronto else
@@ -344,7 +379,7 @@ def ficha(p):
     <p>{e(f["texto"])}</p>
     <form class="personaliza" data-ref="{p["ref"]}" novalidate>
       <h2>{"Elige el tuyo" if p["ref"] == "SK-ANI" else "Hazlo suyo"}</h2>
-      {obligatorios}{cortos}{resto}
+      {modelo}{obligatorios}{cortos}{resto}
       {compra}
     </form>
     <ul class="datos">
@@ -470,7 +505,8 @@ def ayuda():
 def datos_js():
     prods = {p["ref"]: {"nombre": p["nombre"], "precio": p["precio"], "precioLetra": p.get("precioLetra", 0),
                         "letrasDe": p.get("letrasDe", "nombre"), "vista": p["vista"], "campos": p["campos"],
-                        "disponible": p.get("disponible", True), "url": FICHAS[p["ref"]]["slug"] + ("/index.html" if PREVIA else "/")}
+                        "disponible": p.get("disponible", True),
+                        "fotos": {m[0]: m[2] for m in MODELOS.get(p["ref"], [])[::-1]}, "url": FICHAS[p["ref"]]["slug"] + ("/index.html" if PREVIA else "/")}
              for p in PRODUCTOS}
     d = {"colores": T["coloresKids"], "combinaciones": T["combinacionesKids"], "productos": prods, "envio": T["envio"],
          "gratisDesde": T["envioGratisDesde"], "pagoUrl": T.get("pagoUrl", ""), "email": CORREO}
@@ -493,7 +529,8 @@ if __name__ == "__main__":
     escribe("gracias/index.html", gracias())
     escribe("ayuda/index.html", ayuda())
     escribe("datos.js", datos_js())
-    faltan = [x for f in FICHAS.values() for x, _ in f["fotos"]
+    faltan = [x for f in FICHAS.values() for x, _ in f["fotos"]] + [m[2] for ms in MODELOS.values() for m in ms]
+    faltan = [x for x in faltan
               if not (AQUI / "img" / f"{x}.webp").exists() or not (AQUI / "img" / f"{x}-m.webp").exists()]
     print(f"{len(PRODUCTOS) + 4} páginas, {len(PRODUCTOS)} piezas ({sum(p.get('disponible') is not False for p in PRODUCTOS)} a la venta)."
           + ("" if T.get("pagoUrl") else " Sin pagoUrl: el pedido sale por correo.")
