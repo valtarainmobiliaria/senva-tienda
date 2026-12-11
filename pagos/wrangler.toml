@@ -3,7 +3,8 @@ main = "worker.js"
 compatibility_date = "2026-11-01"
 
 [vars]
-TIENDA_URL = "https://CAMBIAR-POR-LA-DIRECCION-DE-LA-TIENDA"
+TIENDA_URL = "https://senvastudios.com"
+KIDS_URL = "https://senvakids.com"
 # "stripe": tarjeta, Apple Pay y Google Pay; Bizum a mano.  "redsys": TPV del banco (tarjeta y Bizum automático).
 PASARELA = "stripe"
 # Entorno de PRUEBAS de Redsys. Para cobrar de verdad: https://sis.redsys.es/sis/realizarPago

@@ -1,0 +1,3 @@
+# SENVA Kids vive en su propio dominio
+/kids https://senvakids.com/ 301
+/kids/* https://senvakids.com/:splat 301

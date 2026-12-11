@@ -11,7 +11,7 @@
 //                       el pedido como pagado y avisar al dueño.
 //   POST /notificacion  aviso de Redsys, con las mismas comprobaciones.
 //
-// Configuración (wrangler.toml): TIENDA_URL, PASARELA, AVISO_URL y, si se usa Redsys, REDSYS_URL, REDSYS_COMERCIO, REDSYS_TERMINAL
+// Configuración (wrangler.toml): TIENDA_URL, KIDS_URL, PASARELA, AVISO_URL y, si se usa Redsys, REDSYS_URL, REDSYS_COMERCIO, REDSYS_TERMINAL
 // Secretos (wrangler secret put): STRIPE_CLAVE, STRIPE_WEBHOOK_SECRET, AVISO_TOKEN y, con Redsys, REDSYS_CLAVE
 // Almacén: espacio KV enlazado como PEDIDOS
 import des from "des.js";
@@ -139,6 +139,19 @@ export function firmasIguales(a, b) {
   return d === 0;
 }
 
+// SENVA Kids vive en su propio dominio (KIDS_URL); sin él, en TIENDA_URL/kids
+export const baseKids = (env) => env.KIDS_URL || env.TIENDA_URL + "/kids";
+// Orígenes que pueden crear pedidos: las dos tiendas, con y sin www
+export function origenesPermitidos(env) {
+  const o = new Set();
+  for (const u of [env.TIENDA_URL, env.KIDS_URL]) {
+    if (!u) continue;
+    const url = new URL(u); o.add(url.origin);
+    o.add(url.protocol + "//" + (url.hostname.startsWith("www.") ? url.hostname.slice(4) : "www." + url.hostname));
+  }
+  return o;
+}
+
 export async function formularioRedsys(env, numero, pedido, metodo, urlWorker, origen) {
   const p = {
     DS_MERCHANT_AMOUNT: String(pedido.total),
@@ -148,8 +161,8 @@ export async function formularioRedsys(env, numero, pedido, metodo, urlWorker, o
     DS_MERCHANT_TRANSACTIONTYPE: "0",
     DS_MERCHANT_TERMINAL: env.REDSYS_TERMINAL,
     DS_MERCHANT_MERCHANTURL: urlWorker + "/notificacion",
-    DS_MERCHANT_URLOK: env.TIENDA_URL + (origen === "kids" ? "/kids/gracias/" : "/gracias.html"),
-    DS_MERCHANT_URLKO: env.TIENDA_URL + (origen === "kids" ? "/kids/cesta/?pago=ko" : "/index.html?pago=ko"),
+    DS_MERCHANT_URLOK: origen === "kids" ? baseKids(env) + "/gracias/" : env.TIENDA_URL + "/gracias.html",
+    DS_MERCHANT_URLKO: origen === "kids" ? baseKids(env) + "/cesta/?pago=ko" : env.TIENDA_URL + "/index.html?pago=ko",
     DS_MERCHANT_PRODUCTDESCRIPTION: ("Pedido " + numero).slice(0, 125),
     DS_MERCHANT_CONSUMERLANGUAGE: "001",
   };
@@ -167,7 +180,7 @@ export const STRIPE_VERSION = "2026-11-18.endive"; // versión de la API fijada:
 // Etiqueta de cada flujo de pago para compararlos en el panel de Stripe (sufijo de 8 letras al azar, fijo)
 const FLUJO = { kids: "senva-kids-qkzrmwbt", tienda: "senva-tienda-hdlpxnye" };
 const urlsVuelta = (env, origen, numero, extra = "") => origen === "kids"
-  ? { ok: env.TIENDA_URL + "/kids/gracias/?pedido=" + numero + extra, ko: env.TIENDA_URL + "/kids/cesta/?pago=ko" }
+  ? { ok: baseKids(env) + "/gracias/?pedido=" + numero + extra, ko: baseKids(env) + "/cesta/?pago=ko" }
   : { ok: env.TIENDA_URL + "/gracias.html?pedido=" + numero + extra, ko: env.TIENDA_URL + "/index.html?pago=ko" };
 
 // Campos de la sesión de pago (Checkout). Los importes salen del pedido ya calculado en el servidor.
@@ -325,7 +338,9 @@ export default {
     const ruta = new URL(req.url).pathname;
     if (ruta === "/notificacion" && req.method === "POST") return notificacion(req, env);
     if (ruta === "/stripe" && req.method === "POST") return avisoStripe(req, env);
-    const cors = { "Access-Control-Allow-Origin": env.TIENDA_URL, "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" };
+    const origenPeticion = req.headers.get("Origin");
+    const permitido = origenesPermitidos(env).has(origenPeticion) ? origenPeticion : new URL(env.TIENDA_URL).origin;
+    const cors = { "Access-Control-Allow-Origin": permitido, "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" };
     const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", ...cors } });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (ruta !== "/pedido" || req.method !== "POST") return json({ error: "No encontrado" }, 404);

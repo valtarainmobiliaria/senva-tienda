@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import nodeCrypto from "node:crypto";
 import { readFileSync } from "node:fs";
-import worker, { construirPedido, validarCliente, nuevoNumeroPedido, claveDePedido, firmar, firmasIguales, camposStripe, firmaStripeValida } from "./worker.js";
+import worker, { construirPedido, validarCliente, nuevoNumeroPedido, claveDePedido, firmar, firmasIguales, camposStripe, firmaStripeValida, origenesPermitidos } from "./worker.js";
 
 // Catálogo fijo para las pruebas: así no dependen de lo que haya en la tienda en cada momento.
 const cat = { tienda: { envio: 4.5, envioGratisDesde: 40 }, productos: [
@@ -227,5 +227,20 @@ ev = evento({ id: "cs_test_2", client_reference_id: s4.numero, viejo: true }); a
 ev = evento({ id: "cs_test_4", client_reference_id: s4.numero, viejo: true }); assert.equal((await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) })).status, 502);
 assert.equal(JSON.parse(kv.get("pedido:" + s4.numero)).estado, "pendiente");
 ev = evento({}, "payment_intent.created"); assert.equal((await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) })).status, 200);
+
+// Dos dominios: Kids vuelve a su dominio y el CORS acepta las dos tiendas, con y sin www
+{
+  const envD = { ...envS, TIENDA_URL: "https://senvastudios.com", KIDS_URL: "https://senvakids.com" };
+  const pk = construirPedido(cat, [{ ref: "EJ-02", color: "Blanco", uds: 1 }]);
+  const ck = camposStripe(envD, "77", pk, cliente, "kids");
+  assert.equal(ck.get("success_url"), "https://senvakids.com/gracias/?pedido=77");
+  assert.equal(ck.get("cancel_url"), "https://senvakids.com/cesta/?pago=ko");
+  assert.equal(camposStripe(envD, "77", pk, cliente, "").get("success_url"), "https://senvastudios.com/gracias.html?pedido=77");
+  assert.deepEqual([...origenesPermitidos(envD)].sort(), ["https://senvakids.com", "https://senvastudios.com", "https://www.senvakids.com", "https://www.senvastudios.com"]);
+  const pre = (o) => worker.fetch(new Request("https://pagos.example/pedido", { method: "OPTIONS", headers: { Origin: o } }), envD);
+  assert.equal((await pre("https://www.senvakids.com")).headers.get("Access-Control-Allow-Origin"), "https://www.senvakids.com");
+  assert.equal((await pre("https://senvastudios.com")).headers.get("Access-Control-Allow-Origin"), "https://senvastudios.com");
+  assert.equal((await pre("https://malo.example")).headers.get("Access-Control-Allow-Origin"), "https://senvastudios.com");
+}
 
 console.log("Todas las pruebas pasan");
