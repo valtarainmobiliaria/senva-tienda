@@ -24,3 +24,7 @@ id = "6b914f0413ab43d69cf5a73ab274b07f"
 #   npx wrangler secret put STRIPE_WEBHOOK_SECRET  <- whsec_... del webhook que apunta a https://<worker>/stripe
 #   npx wrangler secret put REDSYS_CLAVE    <- clave SHA-256 del comercio, la da el banco
 #   npx wrangler secret put AVISO_TOKEN     <- una contraseña larga inventada, la misma que en Apps Script
+
+# Registros visibles en el panel de Cloudflare (Observabilidad)
+[observability]
+enabled = true
