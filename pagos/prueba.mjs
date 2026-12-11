@@ -148,7 +148,7 @@ globalThis.fetch = async (url, opt) => {
   if (String(url).endsWith("/catalogo.json")) return new Response(JSON.stringify(cat));
   if (String(url) === env.AVISO_URL) { avisos.push(JSON.parse(opt.body)); return new Response("ok"); }
   if (String(url) === "https://api.stripe.com/v1/checkout/sessions") {
-    assert.equal(opt.headers.Authorization, "Bearer sk_test_x");
+    assert.equal(opt.headers.Authorization, "Bearer sk_test_x"); assert.equal(opt.headers["Stripe-Version"], "2026-11-18.endive");
     const c = new URLSearchParams(opt.body.toString()); sesiones.push(c);
     return new Response(JSON.stringify({ id: "cs_test_" + sesiones.length, url: "https://checkout.stripe.com/c/pay/cs_test_" + sesiones.length }));
   }
@@ -167,6 +167,7 @@ assert.equal(c1.get("line_items[1][price_data][product_data][name]"), "Envío");
 assert.equal(c1.get("client_reference_id"), s1.numero); assert.equal(c1.get("customer_email"), cliente.email);
 assert.equal(c1.get("success_url"), "https://tienda.example/kids/gracias/?pedido=" + s1.numero);
 assert.equal(c1.get("cancel_url"), "https://tienda.example/kids/cesta/?pago=ko");
+assert.match(c1.get("integration_identifier"), /^senva-kids-[a-z]{8}$/);
 assert.equal(c1.get("payment_method_types[0]"), null, "los métodos (tarjeta, Apple Pay, Google Pay) se eligen en el panel de Stripe");
 let reg = JSON.parse(kv.get("pedido:" + s1.numero)); assert.equal(reg.estado, "pendiente"); assert.equal(reg.stripe.sesion, "cs_test_1");
 // sin envío cuando se supera el mínimo
@@ -202,6 +203,10 @@ ev = evento({}); r = await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev)
 reg = JSON.parse(kv.get("pedido:" + s1.numero)); assert.equal(reg.estado, "pagado"); assert.equal(reg.stripe.pago, "pi_1"); assert.equal(avisos.length, 1);
 await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) }); assert.equal(avisos.length, 1, "aviso repetido de Stripe no duplica");
 ev = evento({ client_reference_id: "9999ZZZZ" }); assert.equal((await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) })).status, 404);
+// pago diferido que falla: queda rechazado y no se avisa
+r = await pideS("/pedido", { lineas: cesta, cliente, acepta: true }); const s2 = await r.json(); avisos.length = 0;
+ev = evento({ client_reference_id: s2.numero, payment_status: "unpaid" }, "checkout.session.async_payment_failed"); await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) });
+assert.equal(JSON.parse(kv.get("pedido:" + s2.numero)).estado, "rechazado"); assert.equal(avisos.length, 0);
 ev = evento({}, "payment_intent.created"); assert.equal((await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) })).status, 200);
 
 console.log("Todas las pruebas pasan");

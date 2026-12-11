@@ -163,6 +163,9 @@ export async function formularioRedsys(env, numero, pedido, metodo, urlWorker, o
 
 // ---------- aviso al dueño (hoja de Google mediante Apps Script) ----------
 // ---------- Stripe ----------
+export const STRIPE_VERSION = "2026-11-18.endive"; // versión de la API fijada: los cambios de Stripe no nos pillan por sorpresa
+// Etiqueta de cada flujo de pago para compararlos en el panel de Stripe (sufijo de 8 letras al azar, fijo)
+const FLUJO = { kids: "senva-kids-qkzrmwbt", tienda: "senva-tienda-hdlpxnye" };
 const urlsVuelta = (env, origen, numero, extra = "") => origen === "kids"
   ? { ok: env.TIENDA_URL + "/kids/gracias/?pedido=" + numero + extra, ko: env.TIENDA_URL + "/kids/cesta/?pago=ko" }
   : { ok: env.TIENDA_URL + "/gracias.html?pedido=" + numero + extra, ko: env.TIENDA_URL + "/index.html?pago=ko" };
@@ -180,6 +183,7 @@ export function camposStripe(env, numero, pedido, cliente, origen, ahora = Date.
   f.set("payment_intent_data[metadata][pedido]", numero);
   f.set("payment_intent_data[description]", "Pedido " + numero);
   f.set("expires_at", String(Math.floor(ahora / 1000) + 3600));
+  f.set("integration_identifier", origen === "kids" ? FLUJO.kids : FLUJO.tienda);
   const lineas = pedido.items.map(i => ({ nombre: i.nombre, centimos: i.centimos, uds: i.uds, detalle: [i.color, i.texto].filter(Boolean).join(" · ") }));
   if (pedido.envio) lineas.push({ nombre: "Envío", centimos: pedido.envio, uds: 1, detalle: "" });
   lineas.forEach((l, n) => {
@@ -196,7 +200,7 @@ export function camposStripe(env, numero, pedido, cliente, origen, ahora = Date.
 async function sesionStripe(env, numero, pedido, cliente, origen) {
   const r = await fetch((env.STRIPE_API || "https://api.stripe.com") + "/v1/checkout/sessions", {
     method: "POST",
-    headers: { "Authorization": "Bearer " + env.STRIPE_CLAVE, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": "pedido-" + numero },
+    headers: { "Authorization": "Bearer " + env.STRIPE_CLAVE, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": "pedido-" + numero, "Stripe-Version": STRIPE_VERSION },
     body: camposStripe(env, numero, pedido, cliente, origen),
   });
   const d = await r.json().catch(() => ({}));
@@ -254,14 +258,21 @@ async function avisoStripe(req, env) {
   const cuerpo = await req.text();
   if (!await firmaStripeValida(env.STRIPE_WEBHOOK_SECRET, req.headers.get("Stripe-Signature"), cuerpo)) return new Response("Firma incorrecta", { status: 400 });
   const ev = JSON.parse(cuerpo);
-  if (!["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(ev.type)) return new Response("OK");
+  const tipos = ["checkout.session.completed", "checkout.session.async_payment_succeeded", "checkout.session.async_payment_failed"];
+  if (!tipos.includes(ev.type)) return new Response("OK");
   const s = ev.data.object;
-  if (s.payment_status !== "paid") return new Response("OK");
   const numero = String(s.client_reference_id || (s.metadata || {}).pedido || "");
   const guardado = await env.PEDIDOS.get("pedido:" + numero);
   if (!guardado) return new Response("Pedido desconocido", { status: 404 });
   const registro = JSON.parse(guardado);
   if (registro.estado === "pagado") return new Response("OK"); // Stripe puede repetir el aviso
+  if (ev.type === "checkout.session.async_payment_failed") {
+    registro.estado = "rechazado";
+    registro.stripe = { sesion: s.id, fecha: new Date().toISOString() };
+    await env.PEDIDOS.put("pedido:" + numero, JSON.stringify(registro));
+    return new Response("OK");
+  }
+  if (s.payment_status === "unpaid") return new Response("OK"); // pago diferido: llegará async_payment_succeeded o _failed
   const importeOk = s.amount_total === registro.total && s.currency === "eur";
   registro.estado = importeOk ? "pagado" : "revisar-importe";
   registro.stripe = { sesion: s.id, pago: s.payment_intent || "", importe: s.amount_total, fecha: new Date().toISOString() };

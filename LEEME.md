@@ -46,9 +46,11 @@ Mientras `pagoUrl` esté vacío en `catalogo.json`, el botón hace el pedido por
 3. Cuenta gratuita de Cloudflare. En `pagos/`: rellenar `TIENDA_URL` en `wrangler.toml` (con `PASARELA = "stripe"`),
    crear el almacén (`npx wrangler kv namespace create PEDIDOS`) y `npx wrangler deploy`.
 4. En Stripe, Desarrolladores > Webhooks: añadir `https://<dirección del Worker>/stripe` con los eventos
-   `checkout.session.completed` y `checkout.session.async_payment_succeeded`. Copiar su secreto `whsec_...`.
-5. Secretos (nunca en archivos ni en chats): `npx wrangler secret put STRIPE_CLAVE` (primero `sk_test_...`)
-   y `npx wrangler secret put STRIPE_WEBHOOK_SECRET`.
+   `checkout.session.completed`, `checkout.session.async_payment_succeeded` y `checkout.session.async_payment_failed`. Copiar su secreto `whsec_...`.
+5. Secretos (nunca en archivos ni en chats). En Stripe, Desarrolladores > Claves de API > Crear clave restringida,
+   solo con **Checkout Sessions: escritura** (empieza por `rk_`; no usar la clave completa `sk_`). Primero en un
+   *sandbox* (entorno de pruebas de Stripe) y luego otra igual en real.
+   `npx wrangler secret put STRIPE_CLAVE` y `npx wrangler secret put STRIPE_WEBHOOK_SECRET`.
 6. Instalar `aviso-pedidos.gs` en la hoja, poner su dirección en `AVISO_URL` y `npx wrangler secret put AVISO_TOKEN`.
 7. Poner la dirección del Worker en `pagoUrl` de `catalogo.json` y regenerar Kids.
 8. Compra de prueba en modo test (tarjeta 4242 4242 4242 4242, cualquier fecha futura y CVC), una con

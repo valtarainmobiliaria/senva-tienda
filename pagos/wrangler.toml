@@ -17,7 +17,7 @@ binding = "PEDIDOS"
 id = "PEGAR-AQUI-EL-ID-QUE-DEVUELVE: npx wrangler kv namespace create PEDIDOS"
 
 # Secretos (se guardan aparte, nunca aquí ni en un chat):
-#   npx wrangler secret put STRIPE_CLAVE           <- clave secreta de Stripe (sk_test_... para pruebas, sk_live_... real)
+#   npx wrangler secret put STRIPE_CLAVE           <- clave restringida de Stripe (rk_...), solo con permiso de escritura en Checkout Sessions
 #   npx wrangler secret put STRIPE_WEBHOOK_SECRET  <- whsec_... del webhook que apunta a https://<worker>/stripe
 #   npx wrangler secret put REDSYS_CLAVE    <- clave SHA-256 del comercio, la da el banco
 #   npx wrangler secret put AVISO_TOKEN     <- una contraseña larga inventada, la misma que en Apps Script
