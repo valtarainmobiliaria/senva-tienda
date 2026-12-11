@@ -73,13 +73,13 @@ function confirmarAlCliente(p, responderA, factura) {
 // ---------- Diseño del correo al cliente (colores de cada marca) ----------
 const TEMAS = {
   tienda: { fondo: "#F6F2EA", tarjeta: "#FFFFFF", tinta: "#333333", suave: "#7A7068", acento: "#682C3D", linea: "#E6DFD3",
-            letra: "Georgia,'Times New Roman',serif",
+            letra: "Lato,&quot;Helvetica Neue&quot;,Helvetica,Arial,sans-serif", titulo: "&quot;DejaVu Serif&quot;,Georgia,&quot;Times New Roman&quot;,serif", pesoTitulo: "400",
+            fuentes: "Lato:wght@400;700",
             logo: '<img src="https://senvastudios.com/img/logo.png" width="180" alt="SENVA Studios" style="display:block;margin:0 auto;border:0">' },
   kids:   { fondo: "#FBF5EA", tarjeta: "#FFFDF8", tinta: "#4A4038", suave: "#7A6D62", acento: "#6F8A67", linea: "#EFE3CF",
-            letra: "'Trebuchet MS',Arial,sans-serif",
-            logo: '<div style="text-align:center;font:700 15px/1 Arial,sans-serif;letter-spacing:.25em;color:#4A4038">SENVA</div>' +
-                  '<div style="text-align:center;font:700 32px/1.1 \'Trebuchet MS\',Arial,sans-serif"><span style="color:#e58e84">k</span>' +
-                  '<span style="color:#e6ad36">i</span><span style="color:#7fa174">d</span><span style="color:#7ba6c9">s</span></div>' },
+            letra: "Nunito,&quot;Trebuchet MS&quot;,&quot;Helvetica Neue&quot;,Arial,sans-serif", titulo: "Fredoka,Nunito,&quot;Trebuchet MS&quot;,Arial,sans-serif", pesoTitulo: "600",
+            fuentes: "Fredoka:wght@600&family=Nunito:wght@400;700",
+            logo: '<img src="https://senvakids.com/img/logo-correo.png" width="110" alt="SENVA kids" style="display:block;margin:0 auto;border:0">' },
 };
 
 function correoHtml(p, bizum, pago, cierre, web) {
@@ -93,13 +93,15 @@ function correoHtml(p, bizum, pago, cierre, web) {
     "<tr><td style='padding:14px 0 0;font-weight:bold'>Total <span style='font-weight:normal;font-size:13px;color:" + t.suave + "'>(IVA incluido)</span></td>" +
     "<td style='padding:14px 0 0;text-align:right;font-weight:bold;font-size:18px;color:" + t.acento + "'>" + eur(p.total) + "</td></tr>";
   const titulo = bizum ? "Hemos recibido tu pedido" : "¡Pedido confirmado!";
-  return "<!doctype html><html><body style='margin:0;padding:0;background:" + t.fondo + "'>" +
+  return "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width'>" +
+    "<link href='https://fonts.googleapis.com/css2?family=" + t.fuentes + "&display=swap' rel='stylesheet'></head>" +
+    "<body style='margin:0;padding:0;background:" + t.fondo + "'>" +
     "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:" + t.fondo + "'><tr><td align='center' style='padding:28px 12px'>" +
     "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='max-width:560px;font-family:" + t.letra + ";color:" + t.tinta + ";font-size:15px;line-height:1.55'>" +
     "<tr><td style='padding:0 0 22px'>" + t.logo + "</td></tr>" +
     "<tr><td style='background:" + t.tarjeta + ";border-radius:18px;padding:30px 28px;border:1px solid " + t.linea + "'>" +
       "<div style='font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:" + t.acento + "'>Pedido nº " + esc(p.numero) + "</div>" +
-      "<h1 style='margin:6px 0 14px;font-size:26px;line-height:1.15;color:" + t.tinta + "'>" + titulo + "</h1>" +
+      "<h1 style='margin:6px 0 14px;font-family:" + t.titulo + ";font-weight:" + t.pesoTitulo + ";font-size:28px;line-height:1.15;color:" + t.tinta + "'>" + titulo + "</h1>" +
       "<p style='margin:0 0 6px'>Hola, " + esc(c.nombre.split(" ")[0]) + ":</p>" +
       "<p style='margin:0 0 20px'>Gracias por tu compra. " + esc(pago) + "</p>" +
       "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='font-size:15px'>" + filas + "</table>" +
