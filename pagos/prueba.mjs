@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import nodeCrypto from "node:crypto";
 import { readFileSync } from "node:fs";
-import worker, { construirPedido, validarCliente, nuevoNumeroPedido, claveDePedido, firmar, firmasIguales } from "./worker.js";
+import worker, { construirPedido, validarCliente, nuevoNumeroPedido, claveDePedido, firmar, firmasIguales, camposStripe, firmaStripeValida } from "./worker.js";
 
 // Catálogo fijo para las pruebas: así no dependen de lo que haya en la tienda en cada momento.
 const cat = { tienda: { envio: 4.5, envioGratisDesde: 40 }, productos: [
@@ -83,7 +83,7 @@ assert.ok(firmasIguales("ab+/cd==", "ab-_cd")); assert.ok(!firmasIguales("abcd",
 
 // --- recorrido completo con almacén y aviso simulados
 const kv = new Map(); const avisos = [];
-const env = { TIENDA_URL: "https://tienda.example", REDSYS_URL: "https://sis-t.redsys.es:25443/sis/realizarPago", REDSYS_COMERCIO: "999008881", REDSYS_TERMINAL: "1",
+const env = { TIENDA_URL: "https://tienda.example", PASARELA: "redsys", REDSYS_URL: "https://sis-t.redsys.es:25443/sis/realizarPago", REDSYS_COMERCIO: "999008881", REDSYS_TERMINAL: "1",
   REDSYS_CLAVE: CLAVE, AVISO_URL: "https://aviso.example/", AVISO_TOKEN: "secreto",
   PEDIDOS: { get: async k => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } } };
 globalThis.fetch = async (url, opt) => {
@@ -138,5 +138,70 @@ const final = JSON.parse(kv.get("pedido:" + numero));
 assert.equal(final.estado, "pagado"); assert.equal(final.avisado, true); assert.equal(avisos.length, 1);
 assert.equal(avisos[0].token, "secreto"); assert.equal(avisos[0].pedido.cliente.cp, "47001"); assert.equal(avisos[0].pedido.items[0].texto, "Marta");
 await notifica(ok); assert.equal(avisos.length, 1, "un aviso repetido no duplica el pedido");
+
+// --- Stripe: sesión de pago con importes del servidor, Bizum a mano y webhook firmado
+const WH = "whsec_prueba";
+const envS = { ...env, PASARELA: "stripe", STRIPE_CLAVE: "sk_test_x", STRIPE_WEBHOOK_SECRET: WH };
+delete envS.REDSYS_CLAVE;
+const sesiones = [];
+globalThis.fetch = async (url, opt) => {
+  if (String(url).endsWith("/catalogo.json")) return new Response(JSON.stringify(cat));
+  if (String(url) === env.AVISO_URL) { avisos.push(JSON.parse(opt.body)); return new Response("ok"); }
+  if (String(url) === "https://api.stripe.com/v1/checkout/sessions") {
+    assert.equal(opt.headers.Authorization, "Bearer sk_test_x");
+    const c = new URLSearchParams(opt.body.toString()); sesiones.push(c);
+    return new Response(JSON.stringify({ id: "cs_test_" + sesiones.length, url: "https://checkout.stripe.com/c/pay/cs_test_" + sesiones.length }));
+  }
+  throw new Error("llamada inesperada a " + url);
+};
+const pideS = (ruta, body, cab = {}) => worker.fetch(new Request("https://pagos.example" + ruta, { method: "POST", headers: cab, body: typeof body === "string" ? body : JSON.stringify(body) }), envS);
+avisos.length = 0;
+r = await pideS("/pedido", { lineas: cesta, cliente, metodo: "tarjeta", acepta: true, origen: "kids" });
+assert.equal(r.status, 200); const s1 = await r.json();
+assert.equal(s1.ir, "https://checkout.stripe.com/c/pay/cs_test_1");
+const c1 = sesiones[0];
+assert.equal(c1.get("line_items[0][price_data][unit_amount]"), "1490", "precio del catálogo, no el del navegador");
+assert.equal(c1.get("line_items[0][quantity]"), "2"); assert.equal(c1.get("line_items[0][price_data][currency]"), "eur");
+assert.equal(c1.get("line_items[0][price_data][product_data][description]"), "Negro · Marta");
+assert.equal(c1.get("line_items[1][price_data][product_data][name]"), "Envío"); assert.equal(c1.get("line_items[1][price_data][unit_amount]"), "450");
+assert.equal(c1.get("client_reference_id"), s1.numero); assert.equal(c1.get("customer_email"), cliente.email);
+assert.equal(c1.get("success_url"), "https://tienda.example/kids/gracias/?pedido=" + s1.numero);
+assert.equal(c1.get("cancel_url"), "https://tienda.example/kids/cesta/?pago=ko");
+assert.equal(c1.get("payment_method_types[0]"), null, "los métodos (tarjeta, Apple Pay, Google Pay) se eligen en el panel de Stripe");
+let reg = JSON.parse(kv.get("pedido:" + s1.numero)); assert.equal(reg.estado, "pendiente"); assert.equal(reg.stripe.sesion, "cs_test_1");
+// sin envío cuando se supera el mínimo
+assert.equal(camposStripe(envS, "1", construirPedido(cat, [{ ref: "EJ-02", color: "Blanco", uds: 2 }]), cliente, "").get("line_items[1][quantity]"), null);
+assert.equal(camposStripe(envS, "1", construirPedido(cat, [{ ref: "EJ-02", color: "Blanco", uds: 2 }]), cliente, "").get("success_url"), "https://tienda.example/gracias.html?pedido=1");
+// Bizum: no pasa por Stripe; queda pendiente de cobro a mano y se avisa
+r = await pideS("/pedido", { lineas: cesta, cliente, metodo: "bizum", acepta: true, origen: "kids" }); const b1 = await r.json();
+assert.equal(sesiones.length, 1); assert.match(b1.ir, /\/kids\/gracias\/\?pedido=\w+&bizum=1$/);
+assert.equal(JSON.parse(kv.get("pedido:" + b1.numero)).estado, "bizum-pendiente"); assert.equal(avisos.length, 1); assert.equal(avisos[0].pedido.metodo, "bizum");
+avisos.length = 0;
+// Stripe falla: el cliente recibe un error claro
+const fetchBueno = globalThis.fetch;
+globalThis.fetch = async (url, opt) => String(url).includes("stripe") ? new Response(JSON.stringify({ error: { message: "Invalid API Key" } }), { status: 401 }) : fetchBueno(url, opt);
+r = await pideS("/pedido", { lineas: cesta, cliente, acepta: true }); assert.equal(r.status, 400); assert.match((await r.json()).error, /No se ha podido iniciar el pago/);
+globalThis.fetch = fetchBueno;
+// webhook
+const firmaS = (cuerpo, secreto = WH, t = Math.floor(Date.now() / 1000)) => "t=" + t + ",v1=" + nodeCrypto.createHmac("sha256", secreto).update(t + "." + cuerpo).digest("hex");
+const evento = (o, tipo = "checkout.session.completed") => JSON.stringify({ type: tipo, data: { object: { id: "cs_test_1", client_reference_id: s1.numero, payment_status: "paid", amount_total: 3430, currency: "eur", payment_intent: "pi_1", ...o } } });
+assert.ok(await firmaStripeValida(WH, firmaS("abc"), "abc"));
+assert.ok(!await firmaStripeValida(WH, firmaS("abc", "whsec_otro"), "abc"), "otro secreto");
+assert.ok(!await firmaStripeValida(WH, firmaS("abc"), "abcd"), "cuerpo cambiado");
+assert.ok(!await firmaStripeValida(WH, firmaS("abc", WH, Math.floor(Date.now() / 1000) - 600), "abc"), "aviso viejo (repetición)");
+assert.ok(!await firmaStripeValida(WH, "", "abc")); assert.ok(!await firmaStripeValida("", firmaS("abc"), "abc"));
+let ev = evento({});
+assert.equal((await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev, "whsec_otro") })).status, 400);
+assert.equal(JSON.parse(kv.get("pedido:" + s1.numero)).estado, "pendiente", "un aviso falso no marca el pedido");
+ev = evento({ payment_status: "unpaid" }); await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) });
+assert.equal(JSON.parse(kv.get("pedido:" + s1.numero)).estado, "pendiente", "sin cobrar todavía");
+ev = evento({ amount_total: 100 }); await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) });
+assert.equal(JSON.parse(kv.get("pedido:" + s1.numero)).estado, "revisar-importe");
+reg = JSON.parse(kv.get("pedido:" + s1.numero)); reg.estado = "pendiente"; kv.set("pedido:" + s1.numero, JSON.stringify(reg)); avisos.length = 0;
+ev = evento({}); r = await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) }); assert.equal(await r.text(), "OK");
+reg = JSON.parse(kv.get("pedido:" + s1.numero)); assert.equal(reg.estado, "pagado"); assert.equal(reg.stripe.pago, "pi_1"); assert.equal(avisos.length, 1);
+await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) }); assert.equal(avisos.length, 1, "aviso repetido de Stripe no duplica");
+ev = evento({ client_reference_id: "9999ZZZZ" }); assert.equal((await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) })).status, 404);
+ev = evento({}, "payment_intent.created"); assert.equal((await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) })).status, 200);
 
 console.log("Todas las pruebas pasan");

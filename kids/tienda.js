@@ -174,13 +174,14 @@
         location.href = 'mailto:' + K.email + '?subject=' + encodeURIComponent('Pedido SENVA Kids') + '&body=' + encodeURIComponent(t.join('\n'));
         return;
       }
-      boton.disabled = true; var antes = boton.textContent; boton.textContent = 'Conectando con el banco…';
+      boton.disabled = true; var antes = boton.textContent; boton.textContent = 'Conectando con el pago seguro…';
       /* Solo viajan referencia, personalización y unidades: el precio lo pone el servidor. */
       fetch(K.pagoUrl + '/pedido', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
         origen: 'kids', lineas: cesta.map(function (l) { return { ref: l.ref, uds: l.uds, datos: l.datos }; }),
         cliente: cliente, metodo: f.get('metodo'), acepta: f.get('acepta') === 'on' }) })
-        .then(function (r) { return r.json().then(function (d) { if (!r.ok || !d.accion) throw new Error(d.error || 'No se ha podido iniciar el pago'); return d; }); })
+        .then(function (r) { return r.json().then(function (d) { if (!r.ok || !(d.ir || d.accion)) throw new Error(d.error || 'No se ha podido iniciar el pago'); return d; }); })
         .then(function (d) {
+          if (d.ir) { location.href = d.ir; return; }
           var salto = el('form', { method: 'POST', action: d.accion, hidden: true });
           Object.keys(d.campos).forEach(function (k) { salto.append(el('input', { type: 'hidden', name: k, value: d.campos[k] })); });
           document.body.append(salto); salto.submit();
@@ -190,5 +191,10 @@
   }
 
   /* ---------- gracias: el pedido está pagado, la cesta se vacía ---------- */
-  if ($('#gracias')) { cesta = []; guardar(); }
+  if ($('#gracias')) {
+    cesta = []; guardar();
+    var qg = new URLSearchParams(location.search), num = (qg.get('pedido') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12);
+    if (num) { $('#num-pedido').textContent = num; $('#con-numero').hidden = false; }
+    if (qg.get('bizum')) { $('#gracias-pagado').hidden = true; $('#gracias-bizum').hidden = false; }
+  }
 })();

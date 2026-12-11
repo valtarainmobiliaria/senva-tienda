@@ -438,14 +438,14 @@ def cesta():
       <div class="campo"><label for="f-notas">Notas (opcional)</label><textarea id="f-notas" name="notas" rows="2" maxlength="300"></textarea></div>
       <fieldset class="grupo solo-pago"><legend>Forma de pago</legend>
         <div class="pildoras">
-          <label class="pildora"><input type="radio" name="metodo" value="tarjeta" checked><span>Tarjeta</span></label>
+          <label class="pildora"><input type="radio" name="metodo" value="tarjeta" checked><span>Tarjeta, Apple Pay o Google Pay</span></label>
           <label class="pildora"><input type="radio" name="metodo" value="bizum"><span>Bizum</span></label>
         </div>
       </fieldset>
       <label class="acepta"><input type="checkbox" name="acepta" required> <span>He revisado la personalización y acepto las <a href="{legal(raiz)}">condiciones de venta</a>. Las piezas hechas con su nombre no admiten devolución, salvo defecto.</span></label>
       <p class="error" id="error-compra" role="alert"></p>
       <button class="boton" id="btn-pagar" type="submit">Ir al pago seguro</button>
-      <p class="nota solo-pago">Pagas en la pasarela segura del banco. No guardamos los datos de tu tarjeta.</p>
+      <p class="nota solo-pago">Con tarjeta pagas en la página segura de Stripe; no vemos ni guardamos los datos de tu tarjeta. Con Bizum te enviamos la solicitud de pago al teléfono que nos des.</p>
       <p class="nota solo-correo" hidden>Se abre tu correo con el pedido ya escrito. Te respondemos con la confirmación y la forma de pago antes de fabricar nada.</p>
     </form>
   </div>
@@ -459,7 +459,9 @@ def gracias():
 <section class="gracias" id="gracias">
   <span class="est e1" aria-hidden="true">★</span><span class="est e2" aria-hidden="true">★</span>
   <h1>¡Gracias!</h1>
-  <p class="entrada">Hemos recibido tu pedido y ya está en la cola del taller. Te escribiremos al correo que nos has dado cuando salga hacia tu casa.</p>
+  <p class="entrada" id="gracias-pagado">Hemos recibido tu pedido y ya está en la cola del taller. Te escribiremos al correo que nos has dado cuando salga hacia tu casa.</p>
+  <p class="entrada" id="gracias-bizum" hidden>Hemos recibido tu pedido. Has elegido pagar con Bizum: en menos de 24 horas laborables te enviaremos una solicitud de pago por Bizum al teléfono que nos has dado. Empezamos a fabricarlo en cuanto se reciba el pago.</p>
+  <p class="nota" id="con-numero" hidden>Número de pedido: <strong id="num-pedido"></strong></p>
   <p class="nota">¿Has visto un error en el nombre o en los datos? Escríbenos cuanto antes a <a href="mailto:{CORREO}">{CORREO}</a>.</p>
   <a class="boton" href="{u(raiz)}">Volver a la tienda</a>
 </section>'''
@@ -474,7 +476,7 @@ def ayuda():
         ("¿De qué están hechas?", "De PLA, un plástico de origen vegetal, impreso en 3D capa a capa en nuestro taller. Cada color es una pieza del propio material, no pintura."),
         ("¿Los colores son como se ven en pantalla?", "Se parecen mucho, pero cada pantalla enseña los colores a su manera. Si necesitas igualar un tono concreto de su habitación, escríbenos antes de pedir."),
         ("¿Cuánto tarda?", T["plazo"] + ". Cada pieza se fabrica cuando la pides."),
-        ("¿Cómo se paga?", "Con tarjeta o Bizum, en la pasarela segura del banco. No vemos ni guardamos los datos de tu tarjeta."),
+        ("¿Cómo se paga?", "Con tarjeta, Apple Pay o Google Pay en la página segura de Stripe: no vemos ni guardamos los datos de tu tarjeta. Si prefieres Bizum, elígelo al pagar y te enviamos la solicitud de pago al móvil."),
         ("¿Cuánto cuesta el envío?", f"{eur(T['envio'])}, y gratis a partir de {eur(T['envioGratisDesde'])}. Enviamos a la Península y Baleares; para Canarias, Ceuta y Melilla, escríbenos."),
         ("¿Puedo devolverla?", "Al estar hechas con su nombre, las piezas personalizadas no admiten devolución por cambio de opinión. Si llega dañada o con un defecto, escríbenos con una foto y te la reponemos."),
         ("¿Las piezas con luz ya se pueden pedir?", "Todavía no. Las estamos terminando y probando; puedes escribirnos y te avisamos en cuanto estén listas."),

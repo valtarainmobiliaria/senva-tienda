@@ -58,14 +58,14 @@
       <div class="campo"><label for="f-notas">Notas (opcional)</label><textarea id="f-notas" name="notas" rows="2" maxlength="300"></textarea></div>
       <fieldset class="grupo solo-pago"><legend>Forma de pago</legend>
         <div class="pildoras">
-          <label class="pildora"><input type="radio" name="metodo" value="tarjeta" checked><span>Tarjeta</span></label>
+          <label class="pildora"><input type="radio" name="metodo" value="tarjeta" checked><span>Tarjeta, Apple Pay o Google Pay</span></label>
           <label class="pildora"><input type="radio" name="metodo" value="bizum"><span>Bizum</span></label>
         </div>
       </fieldset>
       <label class="acepta"><input type="checkbox" name="acepta" required> <span>He revisado la personalización y acepto las <a href="../../legal.html">condiciones de venta</a>. Las piezas hechas con su nombre no admiten devolución, salvo defecto.</span></label>
       <p class="error" id="error-compra" role="alert"></p>
       <button class="boton" id="btn-pagar" type="submit">Ir al pago seguro</button>
-      <p class="nota solo-pago">Pagas en la pasarela segura del banco. No guardamos los datos de tu tarjeta.</p>
+      <p class="nota solo-pago">Con tarjeta pagas en la página segura de Stripe; no vemos ni guardamos los datos de tu tarjeta. Con Bizum te enviamos la solicitud de pago al teléfono que nos des.</p>
       <p class="nota solo-correo" hidden>Se abre tu correo con el pedido ya escrito. Te respondemos con la confirmación y la forma de pago antes de fabricar nada.</p>
     </form>
   </div>

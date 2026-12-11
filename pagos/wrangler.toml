@@ -4,6 +4,8 @@ compatibility_date = "2026-11-01"
 
 [vars]
 TIENDA_URL = "https://CAMBIAR-POR-LA-DIRECCION-DE-LA-TIENDA"
+# "stripe": tarjeta, Apple Pay y Google Pay; Bizum a mano.  "redsys": TPV del banco (tarjeta y Bizum automático).
+PASARELA = "stripe"
 # Entorno de PRUEBAS de Redsys. Para cobrar de verdad: https://sis.redsys.es/sis/realizarPago
 REDSYS_URL = "https://sis-t.redsys.es:25443/sis/realizarPago"
 REDSYS_COMERCIO = "CODIGO-DE-COMERCIO-QUE-DA-EL-BANCO"
@@ -15,5 +17,7 @@ binding = "PEDIDOS"
 id = "PEGAR-AQUI-EL-ID-QUE-DEVUELVE: npx wrangler kv namespace create PEDIDOS"
 
 # Secretos (se guardan aparte, nunca aquí ni en un chat):
+#   npx wrangler secret put STRIPE_CLAVE           <- clave secreta de Stripe (sk_test_... para pruebas, sk_live_... real)
+#   npx wrangler secret put STRIPE_WEBHOOK_SECRET  <- whsec_... del webhook que apunta a https://<worker>/stripe
 #   npx wrangler secret put REDSYS_CLAVE    <- clave SHA-256 del comercio, la da el banco
 #   npx wrangler secret put AVISO_TOKEN     <- una contraseña larga inventada, la misma que en Apps Script

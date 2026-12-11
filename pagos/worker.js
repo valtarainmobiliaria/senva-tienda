@@ -1,13 +1,18 @@
-// Servidor de pagos de la tienda (Cloudflare Worker, plan gratuito) para TPV virtual Redsys.
+// Servidor de pagos de la tienda (Cloudflare Worker, plan gratuito).
+// Dos pasarelas, según PASARELA en wrangler.toml:
+//   "stripe" (por defecto): tarjeta, Apple Pay y Google Pay en la página de pago de Stripe.
+//            Bizum se cobra a mano: el pedido se guarda como «bizum-pendiente» y se avisa al dueño.
+//   "redsys": TPV virtual del banco, con tarjeta y Bizum automático.
 //
 //   POST /pedido        valida la cesta y los datos del cliente, pone los precios desde el catálogo
-//                       publicado (nunca los del navegador), guarda el pedido y devuelve el formulario
-//                       firmado con el que el navegador salta a la página de pago del banco.
-//   POST /notificacion  aviso de Redsys (servidor a servidor) con el resultado. Se comprueba la firma
-//                       y el importe antes de marcar el pedido como pagado y avisar al dueño.
+//                       publicado (nunca los del navegador), guarda el pedido y devuelve a dónde
+//                       tiene que ir el navegador para pagar ({ir} con Stripe, {accion, campos} con Redsys).
+//   POST /stripe        aviso de Stripe (webhook). Se comprueba la firma y el importe antes de marcar
+//                       el pedido como pagado y avisar al dueño.
+//   POST /notificacion  aviso de Redsys, con las mismas comprobaciones.
 //
-// Configuración (wrangler.toml): TIENDA_URL, REDSYS_URL, REDSYS_COMERCIO, REDSYS_TERMINAL, AVISO_URL
-// Secretos (wrangler secret put): REDSYS_CLAVE, AVISO_TOKEN
+// Configuración (wrangler.toml): TIENDA_URL, PASARELA, AVISO_URL y, si se usa Redsys, REDSYS_URL, REDSYS_COMERCIO, REDSYS_TERMINAL
+// Secretos (wrangler secret put): STRIPE_CLAVE, STRIPE_WEBHOOK_SECRET, AVISO_TOKEN y, con Redsys, REDSYS_CLAVE
 // Almacén: espacio KV enlazado como PEDIDOS
 import des from "des.js";
 
@@ -157,6 +162,60 @@ export async function formularioRedsys(env, numero, pedido, metodo, urlWorker, o
 }
 
 // ---------- aviso al dueño (hoja de Google mediante Apps Script) ----------
+// ---------- Stripe ----------
+const urlsVuelta = (env, origen, numero, extra = "") => origen === "kids"
+  ? { ok: env.TIENDA_URL + "/kids/gracias/?pedido=" + numero + extra, ko: env.TIENDA_URL + "/kids/cesta/?pago=ko" }
+  : { ok: env.TIENDA_URL + "/gracias.html?pedido=" + numero + extra, ko: env.TIENDA_URL + "/index.html?pago=ko" };
+
+// Campos de la sesión de pago (Checkout). Los importes salen del pedido ya calculado en el servidor.
+export function camposStripe(env, numero, pedido, cliente, origen, ahora = Date.now()) {
+  const f = new URLSearchParams(), v = urlsVuelta(env, origen, numero);
+  f.set("mode", "payment");
+  f.set("locale", "es");
+  f.set("success_url", v.ok);
+  f.set("cancel_url", v.ko);
+  f.set("client_reference_id", numero);
+  f.set("customer_email", cliente.email);
+  f.set("metadata[pedido]", numero);
+  f.set("payment_intent_data[metadata][pedido]", numero);
+  f.set("payment_intent_data[description]", "Pedido " + numero);
+  f.set("expires_at", String(Math.floor(ahora / 1000) + 3600));
+  const lineas = pedido.items.map(i => ({ nombre: i.nombre, centimos: i.centimos, uds: i.uds, detalle: [i.color, i.texto].filter(Boolean).join(" · ") }));
+  if (pedido.envio) lineas.push({ nombre: "Envío", centimos: pedido.envio, uds: 1, detalle: "" });
+  lineas.forEach((l, n) => {
+    const k = "line_items[" + n + "]";
+    f.set(k + "[quantity]", String(l.uds));
+    f.set(k + "[price_data][currency]", "eur");
+    f.set(k + "[price_data][unit_amount]", String(l.centimos));
+    f.set(k + "[price_data][product_data][name]", l.nombre);
+    if (l.detalle) f.set(k + "[price_data][product_data][description]", l.detalle.slice(0, 450));
+  });
+  return f;
+}
+
+async function sesionStripe(env, numero, pedido, cliente, origen) {
+  const r = await fetch((env.STRIPE_API || "https://api.stripe.com") + "/v1/checkout/sessions", {
+    method: "POST",
+    headers: { "Authorization": "Bearer " + env.STRIPE_CLAVE, "Content-Type": "application/x-www-form-urlencoded", "Idempotency-Key": "pedido-" + numero },
+    body: camposStripe(env, numero, pedido, cliente, origen),
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.url) { console.log("Stripe:", r.status, d.error && d.error.message); throw new Error("No se ha podido iniciar el pago. Inténtalo de nuevo en unos minutos."); }
+  return d;
+}
+
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+// Firma del webhook: cabecera Stripe-Signature "t=...,v1=..." con HMAC-SHA256 de "t.cuerpo". Máximo 5 minutos de diferencia.
+export async function firmaStripeValida(secreto, cabecera, cuerpo, ahora = Date.now()) {
+  if (!secreto || !cabecera) return false;
+  const partes = String(cabecera).split(",").map(p => p.trim().split("="));
+  const t = (partes.find(p => p[0] === "t") || [])[1], v1 = partes.filter(p => p[0] === "v1").map(p => p[1]);
+  if (!t || !v1.length || Math.abs(ahora / 1000 - Number(t)) > 300) return false;
+  const clave = await crypto.subtle.importKey("raw", new TextEncoder().encode(secreto), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const esperada = hex(await crypto.subtle.sign("HMAC", clave, new TextEncoder().encode(t + "." + cuerpo)));
+  return v1.some(f => firmasIguales(f, esperada));
+}
+
 async function avisar(env, registro) {
   if (!env.AVISO_URL) return false;
   try {
@@ -177,7 +236,38 @@ async function crearPedido(req, env) {
   const numero = nuevoNumeroPedido();
   const registro = { numero, estado: "pendiente", creado: new Date().toISOString(), metodo, origen: cuerpo.origen === "kids" ? "kids" : "tienda", cliente, ...pedido };
   await env.PEDIDOS.put("pedido:" + numero, JSON.stringify(registro));
-  return formularioRedsys(env, numero, pedido, metodo, new URL(req.url).origin, cuerpo.origen === "kids" ? "kids" : "");
+  if (env.PASARELA === "redsys") return formularioRedsys(env, numero, pedido, metodo, new URL(req.url).origin, registro.origen === "kids" ? "kids" : "");
+  if (metodo === "bizum") {
+    // Sin TPV del banco, el Bizum se cobra a mano: avisamos al dueño y no se fabrica hasta cobrarlo.
+    registro.estado = "bizum-pendiente";
+    registro.avisado = await avisar(env, registro);
+    await env.PEDIDOS.put("pedido:" + numero, JSON.stringify(registro));
+    return { ir: urlsVuelta(env, registro.origen, numero, "&bizum=1").ok, numero };
+  }
+  const sesion = await sesionStripe(env, numero, pedido, cliente, registro.origen);
+  registro.stripe = { sesion: sesion.id };
+  await env.PEDIDOS.put("pedido:" + numero, JSON.stringify(registro));
+  return { ir: sesion.url, numero };
+}
+
+async function avisoStripe(req, env) {
+  const cuerpo = await req.text();
+  if (!await firmaStripeValida(env.STRIPE_WEBHOOK_SECRET, req.headers.get("Stripe-Signature"), cuerpo)) return new Response("Firma incorrecta", { status: 400 });
+  const ev = JSON.parse(cuerpo);
+  if (!["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(ev.type)) return new Response("OK");
+  const s = ev.data.object;
+  if (s.payment_status !== "paid") return new Response("OK");
+  const numero = String(s.client_reference_id || (s.metadata || {}).pedido || "");
+  const guardado = await env.PEDIDOS.get("pedido:" + numero);
+  if (!guardado) return new Response("Pedido desconocido", { status: 404 });
+  const registro = JSON.parse(guardado);
+  if (registro.estado === "pagado") return new Response("OK"); // Stripe puede repetir el aviso
+  const importeOk = s.amount_total === registro.total && s.currency === "eur";
+  registro.estado = importeOk ? "pagado" : "revisar-importe";
+  registro.stripe = { sesion: s.id, pago: s.payment_intent || "", importe: s.amount_total, fecha: new Date().toISOString() };
+  registro.avisado = await avisar(env, registro);
+  await env.PEDIDOS.put("pedido:" + numero, JSON.stringify(registro));
+  return new Response("OK");
 }
 
 async function notificacion(req, env) {
@@ -209,6 +299,7 @@ export default {
   async fetch(req, env) {
     const ruta = new URL(req.url).pathname;
     if (ruta === "/notificacion" && req.method === "POST") return notificacion(req, env);
+    if (ruta === "/stripe" && req.method === "POST") return avisoStripe(req, env);
     const cors = { "Access-Control-Allow-Origin": env.TIENDA_URL, "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Allow-Methods": "POST, OPTIONS", "Vary": "Origin" };
     const json = (obj, status = 200) => new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json", ...cors } });
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });

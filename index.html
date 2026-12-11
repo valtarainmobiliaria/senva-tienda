@@ -291,7 +291,7 @@ footer .it{font-size:16px}
     <div><label for="c-prov">Provincia</label><input class="campo" id="c-prov" name="provincia" autocomplete="address-level1" required maxlength="40"></div>
     <div><label for="c-notas">Notas para el pedido (opcional)</label><input class="campo" id="c-notas" name="notas" maxlength="300"></div>
     <div class="metodos">
-      <label><input type="radio" name="metodo" value="tarjeta" checked> Tarjeta</label>
+      <label><input type="radio" name="metodo" value="tarjeta" checked> Tarjeta, Apple Pay o Google Pay</label>
       <label><input type="radio" name="metodo" value="bizum"> Bizum</label>
     </div>
     <label class="acepto"><input type="checkbox" name="acepta" required> <span>He leído y acepto las <a href="legal.html#condiciones" target="_blank" rel="noopener">condiciones de venta</a> y la <a href="legal.html#privacidad" target="_blank" rel="noopener">política de privacidad</a>.</span></label>
@@ -299,7 +299,7 @@ footer .it{font-size:16px}
     <p class="nota" id="error-compra" role="alert" style="color:var(--error)"></p>
     <button class="btn" id="btn-pagar">Ir al pago seguro</button>
     <button class="btn linea" type="button" id="cancelar-compra">Volver a la cesta</button>
-    <p class="nota">Pagas en la pasarela de tu banco (Redsys). No vemos ni guardamos los datos de tu tarjeta.</p>
+    <p class="nota">Con tarjeta pagas en la página segura de Stripe; no vemos ni guardamos los datos de tu tarjeta. Con Bizum te enviamos la solicitud de pago al teléfono que nos des.</p>
   </form>
 </dialog>
 
@@ -508,7 +508,7 @@ $("cancelar-compra").onclick = () => { $("compra").close(); abrir(true); };
 $("form-compra").onsubmit = async ev => {
   ev.preventDefault();
   const f = new FormData(ev.target), b = $("btn-pagar");
-  b.disabled = true; b.textContent = "Conectando con el banco…"; $("error-compra").textContent = "";
+  b.disabled = true; b.textContent = "Conectando con el pago seguro…"; $("error-compra").textContent = "";
   try {
     // Solo se envían referencia, color y unidades: el precio lo pone el servidor.
     const r = await fetch(T.pagoUrl + "/pedido", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({
@@ -516,7 +516,8 @@ $("form-compra").onsubmit = async ev => {
       cliente: Object.fromEntries(["nombre", "email", "telefono", "direccion", "cp", "ciudad", "provincia", "notas"].map(k => [k, f.get(k)])),
       metodo: f.get("metodo"), acepta: f.get("acepta") === "on"})});
     const d = await r.json();
-    if (!r.ok || !d.accion) throw new Error(d.error || "No se ha podido iniciar el pago");
+    if (!r.ok || !(d.ir || d.accion)) throw new Error(d.error || "No se ha podido iniciar el pago");
+    if (d.ir) { location.href = d.ir; return; }
     const salto = el("form", {method: "POST", action: d.accion, hidden: true});
     Object.entries(d.campos).forEach(([k, v]) => salto.append(el("input", {type: "hidden", name: k, value: v})));
     document.body.append(salto); salto.submit();
@@ -535,7 +536,7 @@ if (new URLSearchParams(location.search).get("pago") === "ko") $("aviso-ko").hid
 fetch("catalogo.json").then(r => r.json()).then(c => {
   T = c.tienda; P = c.productos; C = P.filter(p => p.linea !== "Personalizados" && p.linea !== "Kids");
   $("pedir").textContent = T.pagoUrl ? "Finalizar compra" : "Hacer pedido por WhatsApp";
-  $("nota-pago").textContent = T.pagoUrl ? "Pago con tarjeta o Bizum en la pasarela segura de tu banco."
+  $("nota-pago").textContent = T.pagoUrl ? "Pago seguro con tarjeta, Apple Pay, Google Pay o Bizum."
     : "Se abre WhatsApp con tu pedido ya escrito. Te confirmamos plazo y forma de pago antes de fabricar.";
   cabecera(); pintarFamilias(); pintarFiltros(); pintarProductos(); pintarCesta();
   if (location.hash === "#cesta") abrir(true);

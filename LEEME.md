@@ -1,6 +1,7 @@
 # Tienda SENVA Studios
 
-Tienda estática (sin cuotas) con pago por TPV virtual Redsys: tarjeta y Bizum.
+Tienda estática (sin cuotas). Pago con Stripe (tarjeta, Apple Pay, Google Pay) y Bizum cobrado a mano.
+El servidor también sabe trabajar con el TPV virtual Redsys del banco (`PASARELA = "redsys"`), con Bizum automático.
 
 ## Identidad
 Sigue el manual de identidad de SENVA Studios: paleta de nueve tonos, DejaVu Serif para titulares y Lato para
@@ -27,15 +28,34 @@ texto (servidas desde `fonts/`), logo en `img/logo.png` y `img/logo-claro.png`.
 ## Cómo funciona una compra
 1. El cliente llena la cesta, pulsa "Finalizar compra" y rellena sus datos de envío.
 2. La web envía al servidor referencia, color, texto, unidades y datos de envío. Nunca precios.
-3. El servidor valida todo contra `catalogo.json`, calcula el total, guarda el pedido como "pendiente"
-   y devuelve un formulario firmado con la clave del comercio.
-4. El cliente paga en la página del banco (Redsys). La tienda no ve la tarjeta.
-5. El banco avisa al servidor. Se comprueban firma e importe; si cuadran, el pedido pasa a "pagado",
+3. El servidor valida todo contra `catalogo.json`, calcula el total y guarda el pedido como "pendiente".
+4. Tarjeta: el servidor abre una sesión de pago en Stripe con esos importes y el cliente paga allí
+   (tarjeta, Apple Pay o Google Pay). La tienda no ve la tarjeta.
+   Stripe avisa al servidor (`/stripe`). Se comprueban firma e importe; si cuadran, el pedido pasa a "pagado",
    se apunta en la hoja de control y llega un correo.
+5. Bizum: el pedido queda como "bizum-pendiente", llega el correo y hay que mandar al cliente una
+   solicitud de pago por Bizum desde la app del banco al teléfono del pedido, en menos de 24 h laborables.
+   No se fabrica hasta cobrarlo.
 
 Mientras `pagoUrl` esté vacío en `catalogo.json`, el botón hace el pedido por WhatsApp.
 
-## Puesta en marcha
+## Puesta en marcha con Stripe (la que se usa ahora)
+1. Publicar la tienda y anotar su dirección.
+2. Alta en stripe.com como autónomo (DNI, cuenta bancaria, descripción del negocio). En el panel,
+   Configuración > Métodos de pago: dejar activas tarjeta, Apple Pay y Google Pay.
+3. Cuenta gratuita de Cloudflare. En `pagos/`: rellenar `TIENDA_URL` en `wrangler.toml` (con `PASARELA = "stripe"`),
+   crear el almacén (`npx wrangler kv namespace create PEDIDOS`) y `npx wrangler deploy`.
+4. En Stripe, Desarrolladores > Webhooks: añadir `https://<dirección del Worker>/stripe` con los eventos
+   `checkout.session.completed` y `checkout.session.async_payment_succeeded`. Copiar su secreto `whsec_...`.
+5. Secretos (nunca en archivos ni en chats): `npx wrangler secret put STRIPE_CLAVE` (primero `sk_test_...`)
+   y `npx wrangler secret put STRIPE_WEBHOOK_SECRET`.
+6. Instalar `aviso-pedidos.gs` en la hoja, poner su dirección en `AVISO_URL` y `npx wrangler secret put AVISO_TOKEN`.
+7. Poner la dirección del Worker en `pagoUrl` de `catalogo.json` y regenerar Kids.
+8. Compra de prueba en modo test (tarjeta 4242 4242 4242 4242, cualquier fecha futura y CVC), una con
+   tarjeta rechazada (4000 0000 0000 0002) y un pedido con Bizum. Comprobar correo y hoja.
+9. Cambiar a la clave `sk_live_...` y al secreto del webhook en modo real.
+
+## Puesta en marcha con el TPV del banco (Redsys, si llega)
 1. Publicar la tienda y anotar su dirección.
 2. Pedir al banco el TPV virtual Redsys con Bizum. Entregan: código de comercio, terminal y
    clave SHA-256, primero de pruebas y luego reales.
@@ -48,7 +68,9 @@ Mientras `pagoUrl` esté vacío en `catalogo.json`, el botón hace el pedido por
 7. Cambiar `REDSYS_URL` y las claves a las reales.
 
 ## Pendiente de verificar
-La firma está comprobada contra la criptografía estándar (3DES + HMAC-SHA256) y sigue la
+Stripe: probado con un Stripe simulado (importes, Bizum a mano, firma del webhook, avisos repetidos);
+falta la compra de prueba real en modo test (paso 8 de Stripe).
+Redsys: la firma está comprobada contra la criptografía estándar (3DES + HMAC-SHA256) y sigue la
 especificación HMAC_SHA256_V1 de Redsys, pero todavía no se ha probado contra el banco:
 esa es la primera prueba del paso 6.
 
