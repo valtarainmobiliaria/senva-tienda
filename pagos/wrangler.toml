@@ -15,7 +15,7 @@ PASARELA = "stripe"
 REDSYS_URL = "https://sis-t.redsys.es:25443/sis/realizarPago"
 REDSYS_COMERCIO = "CODIGO-DE-COMERCIO-QUE-DA-EL-BANCO"
 REDSYS_TERMINAL = "1"
-AVISO_URL = ""   # dirección de la aplicación web de Apps Script (ver aviso-pedidos.gs)
+AVISO_URL = "https://script.google.com/macros/s/AKfycbwfJ627zcimiPyz5C4zqiPtO7mG_bCQ59deAfzZ7gP7r0v-1oykIF4ZOXeZQZwywiASJQ/exec"   # Apps Script de correos y facturas (aviso-pedidos.gs)
 
 [[kv_namespaces]]
 binding = "PEDIDOS"
