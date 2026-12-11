@@ -36,12 +36,40 @@ export function construirPedido(catalogo, lineas) {
       if (!texto) throw new Error("Falta el texto de personalización en " + p.nombre);
       if (texto.length > (p.maxLetras || 15)) throw new Error("Texto demasiado largo en " + p.nombre);
     }
-    return { ref: p.ref, nombre: p.nombre, centimos: Math.round(p.precio * 100), uds, color, texto };
+    // Piezas con varios campos de personalización (línea Kids): cada campo se valida contra el catálogo.
+    let datos, extra = 0;
+    if (p.campos) {
+      datos = validarCampos(p, l.datos, t);
+      texto = p.campos.map(c => datos[c.id] ? c.nombre + ": " + datos[c.id] : "").filter(String).join(" · ");
+      if (p.precioLetra) extra = Math.round(p.precioLetra * 100) * contarLetras(datos[p.letrasDe || "nombre"]);
+    }
+    const item = { ref: p.ref, nombre: p.nombre, centimos: Math.round(p.precio * 100) + extra, uds, color, texto };
+    if (datos) item.datos = datos;
+    return item;
   });
   const subtotal = items.reduce((s, i) => s + i.centimos * i.uds, 0);
   const gratis = t.envioGratisDesde > 0 && subtotal >= Math.round(t.envioGratisDesde * 100);
   const envio = gratis ? 0 : Math.round(t.envio * 100);
   return { items, subtotal, envio, total: subtotal + envio };
+}
+
+export const contarLetras = s => Array.from(String(s || "")).filter(ch => /\S/.test(ch)).length;
+
+export function validarCampos(p, datos, tienda) {
+  datos = datos && typeof datos === "object" ? datos : {};
+  const limpio = {};
+  for (const c of p.campos) {
+    let v = String(datos[c.id] == null ? "" : datos[c.id]).replace(/[\u0000-\u001f\u007f<>]/g, "").trim().replace(/\s+/g, " ");
+    if (c.tipo === "texto") {
+      if (!v && c.obligatorio) throw new Error("Falta «" + c.nombre + "» en " + p.nombre);
+      if (Array.from(v).length > (c.max || 20)) throw new Error("«" + c.nombre + "» es demasiado largo en " + p.nombre);
+    } else {
+      const validos = c.tipo === "color" ? (c.valores || Object.keys((tienda && tienda.coloresKids) || {})) : (c.valores || []);
+      if (!validos.includes(v)) throw new Error("Elige «" + c.nombre + "» en " + p.nombre);
+    }
+    if (v) limpio[c.id] = v;
+  }
+  return limpio;
 }
 
 export function validarCliente(c) {
@@ -106,7 +134,7 @@ export function firmasIguales(a, b) {
   return d === 0;
 }
 
-export async function formularioRedsys(env, numero, pedido, metodo, urlWorker) {
+export async function formularioRedsys(env, numero, pedido, metodo, urlWorker, origen) {
   const p = {
     DS_MERCHANT_AMOUNT: String(pedido.total),
     DS_MERCHANT_ORDER: numero,
@@ -115,8 +143,8 @@ export async function formularioRedsys(env, numero, pedido, metodo, urlWorker) {
     DS_MERCHANT_TRANSACTIONTYPE: "0",
     DS_MERCHANT_TERMINAL: env.REDSYS_TERMINAL,
     DS_MERCHANT_MERCHANTURL: urlWorker + "/notificacion",
-    DS_MERCHANT_URLOK: env.TIENDA_URL + "/gracias.html",
-    DS_MERCHANT_URLKO: env.TIENDA_URL + "/index.html?pago=ko",
+    DS_MERCHANT_URLOK: env.TIENDA_URL + (origen === "kids" ? "/kids/gracias/" : "/gracias.html"),
+    DS_MERCHANT_URLKO: env.TIENDA_URL + (origen === "kids" ? "/kids/cesta/?pago=ko" : "/index.html?pago=ko"),
     DS_MERCHANT_PRODUCTDESCRIPTION: ("Pedido " + numero).slice(0, 125),
     DS_MERCHANT_CONSUMERLANGUAGE: "001",
   };
@@ -147,9 +175,9 @@ async function crearPedido(req, env) {
   if (!r.ok) throw new Error("Catálogo no disponible");
   const pedido = construirPedido(await r.json(), cuerpo.lineas);
   const numero = nuevoNumeroPedido();
-  const registro = { numero, estado: "pendiente", creado: new Date().toISOString(), metodo, cliente, ...pedido };
+  const registro = { numero, estado: "pendiente", creado: new Date().toISOString(), metodo, origen: cuerpo.origen === "kids" ? "kids" : "tienda", cliente, ...pedido };
   await env.PEDIDOS.put("pedido:" + numero, JSON.stringify(registro));
-  return formularioRedsys(env, numero, pedido, metodo, new URL(req.url).origin);
+  return formularioRedsys(env, numero, pedido, metodo, new URL(req.url).origin, cuerpo.origen === "kids" ? "kids" : "");
 }
 
 async function notificacion(req, env) {

@@ -67,3 +67,19 @@ no se editan a mano.
   direcciones canónicas y crea `sitemap.xml` y `robots.txt`. Sin eso no se generan.
 - Cada página lleva datos estructurados (preguntas frecuentes, migas, tienda y producto con precio).
 - Una categoría sin productos enseña solo el formulario de presupuesto por WhatsApp.
+
+## SENVA Kids (línea infantil, tienda con personalización)
+Tienda aparte en `kids/`: portada, una página por pieza, cesta, gracias y ayuda. Son páginas generadas: no se editan a mano.
+
+- Piezas y precios: en `catalogo.json`, con `"linea": "Kids"`. Cada pieza lleva `campos` (textos, colores y opciones que
+  elige el cliente), `vista` (qué dibujo de vista previa usa) y, si se cobra por letra, `precioLetra`.
+  Colores y combinaciones: `tienda.coloresKids` y `tienda.combinacionesKids`.
+- Textos e imágenes de cada pieza: diccionario `FICHAS` dentro de `kids/generar.py`.
+- Generar: `python3 kids/generar.py` cada vez que cambie el catálogo o un texto.
+- Vista previa: `kids/vista.js` dibuja la pieza con el nombre y los colores elegidos. Es un dibujo orientativo, no una foto.
+- Cesta propia (`cesta-kids` en el navegador), separada de la de la tienda principal.
+- Pago: el mismo servidor (`pagos/worker.js`). Recibe referencia, unidades y personalización; valida cada campo contra
+  el catálogo y pone el precio. Mientras `pagoUrl` esté vacío, el pedido sale por correo.
+- Pendiente antes de publicar: precios definitivos (los actuales son provisionales), fotos reales de las piezas,
+  TPV del banco y dominio (mismos pasos de «Puesta en marcha»).
+

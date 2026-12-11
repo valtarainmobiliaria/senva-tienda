@@ -41,7 +41,45 @@
     "texto": "Objetos útiles y accesibles para el salón, el dormitorio, el baño y el escritorio."
    }
   ],
-  "encargosTexto": "¿Una medida concreta, un color de la carta o una composición para tu pared? Cuéntanos la idea y te preparamos una propuesta."
+  "encargosTexto": "¿Una medida concreta, un color de la carta o una composición para tu pared? Cuéntanos la idea y te preparamos una propuesta.",
+  "coloresKids": {
+   "Salvia": "#9bb092",
+   "Crema": "#f4ead6",
+   "Arena": "#d9c1a0",
+   "Mostaza": "#e8bd5a",
+   "Rosa": "#e8b1a8",
+   "Terracota": "#c98468",
+   "Azul niebla": "#9fb9cf",
+   "Gris nube": "#b9b6b2",
+   "Blanco": "#fbfaf6"
+  },
+  "combinacionesKids": {
+   "Bosque": [
+    "#9bb092",
+    "#9fb9cf",
+    "#f4ead6",
+    "#d9c1a0"
+   ],
+   "Algodón": [
+    "#e8b1a8",
+    "#f3c9a5",
+    "#f0d98a",
+    "#f4ead6"
+   ],
+   "Tierra": [
+    "#c98468",
+    "#d9c1a0",
+    "#e8bd5a",
+    "#f4ead6"
+   ],
+   "Arcoíris": [
+    "#9fb9cf",
+    "#a9cbb0",
+    "#f0d98a",
+    "#f3c9a5",
+    "#e8b1a8"
+   ]
+  }
  },
  "productos": [
   {
@@ -779,6 +817,258 @@
    "imagen": "img/30-arco.jpg",
    "concepto": true,
    "disponible": false
+  },
+  {
+   "ref": "SK-NAC",
+   "nombre": "Cuadro de nacimiento",
+   "precio": 39,
+   "vista": "nacimiento",
+   "medidas": "25 × 20 cm",
+   "campos": [
+    {
+     "id": "dibujo",
+     "nombre": "Dibujo",
+     "tipo": "opcion",
+     "valores": [
+      "Arcoíris",
+      "Luna",
+      "Osito"
+     ],
+     "defecto": "Arcoíris"
+    },
+    {
+     "id": "nombre",
+     "nombre": "Nombre",
+     "tipo": "texto",
+     "max": 10,
+     "obligatorio": true,
+     "ejemplo": "Lucas"
+    },
+    {
+     "id": "fecha",
+     "nombre": "Fecha",
+     "tipo": "texto",
+     "max": 10,
+     "ejemplo": "14.03.2026"
+    },
+    {
+     "id": "hora",
+     "nombre": "Hora",
+     "tipo": "texto",
+     "max": 7,
+     "ejemplo": "09:30 h"
+    },
+    {
+     "id": "peso",
+     "nombre": "Peso",
+     "tipo": "texto",
+     "max": 9,
+     "ejemplo": "3,120 kg"
+    },
+    {
+     "id": "talla",
+     "nombre": "Talla",
+     "tipo": "texto",
+     "max": 6,
+     "ejemplo": "49 cm"
+    },
+    {
+     "id": "color",
+     "nombre": "Color del nombre",
+     "tipo": "color",
+     "defecto": "Salvia"
+    },
+    {
+     "id": "detalle",
+     "nombre": "Color de los detalles",
+     "tipo": "color",
+     "defecto": "Mostaza"
+    }
+   ],
+   "categoria": "Infantil",
+   "linea": "Kids"
+  },
+  {
+   "ref": "SK-EST",
+   "nombre": "Estrella con nombre",
+   "precio": 19,
+   "vista": "estrella",
+   "medidas": "18 cm de ancho",
+   "campos": [
+    {
+     "id": "nombre",
+     "nombre": "Nombre",
+     "tipo": "texto",
+     "max": 9,
+     "obligatorio": true,
+     "ejemplo": "Martín"
+    },
+    {
+     "id": "color",
+     "nombre": "Color de la estrella",
+     "tipo": "color",
+     "defecto": "Salvia"
+    },
+    {
+     "id": "fondo",
+     "nombre": "Color del fondo",
+     "tipo": "color",
+     "defecto": "Crema"
+    }
+   ],
+   "categoria": "Infantil",
+   "linea": "Kids"
+  },
+  {
+   "ref": "SK-GUI",
+   "nombre": "Guirnalda de letras",
+   "precio": 9,
+   "precioLetra": 3,
+   "letrasDe": "nombre",
+   "vista": "guirnalda",
+   "campos": [
+    {
+     "id": "nombre",
+     "nombre": "Nombre",
+     "tipo": "texto",
+     "max": 10,
+     "obligatorio": true,
+     "ejemplo": "Hugo"
+    },
+    {
+     "id": "combinacion",
+     "nombre": "Combinación de colores",
+     "tipo": "opcion",
+     "valores": [
+      "Bosque",
+      "Algodón",
+      "Tierra",
+      "Arcoíris"
+     ],
+     "defecto": "Bosque"
+    },
+    {
+     "id": "remate",
+     "nombre": "Remate",
+     "tipo": "opcion",
+     "valores": [
+      "Bolas",
+      "Corazón",
+      "Osito"
+     ],
+     "defecto": "Bolas"
+    }
+   ],
+   "categoria": "Infantil",
+   "linea": "Kids"
+  },
+  {
+   "ref": "SK-ANI",
+   "nombre": "Animalito de pared",
+   "precio": 15,
+   "vista": "animal",
+   "campos": [
+    {
+     "id": "animal",
+     "nombre": "Animal",
+     "tipo": "opcion",
+     "valores": [
+      "Zorro",
+      "Oso",
+      "Mapache",
+      "Panda"
+     ],
+     "defecto": "Zorro"
+    }
+   ],
+   "categoria": "Infantil",
+   "linea": "Kids"
+  },
+  {
+   "ref": "SK-GLO",
+   "nombre": "Globo con su nombre",
+   "precio": 29,
+   "vista": "globo",
+   "campos": [
+    {
+     "id": "nombre",
+     "nombre": "Nombre",
+     "tipo": "texto",
+     "max": 9,
+     "obligatorio": true,
+     "ejemplo": "Leo"
+    },
+    {
+     "id": "color",
+     "nombre": "Color principal",
+     "tipo": "color",
+     "defecto": "Azul niebla"
+    },
+    {
+     "id": "segundo",
+     "nombre": "Segundo color",
+     "tipo": "color",
+     "defecto": "Arena"
+    }
+   ],
+   "categoria": "Infantil",
+   "linea": "Kids"
+  },
+  {
+   "ref": "SK-LES",
+   "nombre": "Estrella con luz",
+   "precio": 35,
+   "vista": "estrella-luz",
+   "disponible": false,
+   "campos": [
+    {
+     "id": "nombre",
+     "nombre": "Nombre",
+     "tipo": "texto",
+     "max": 9,
+     "obligatorio": true,
+     "ejemplo": "Lucas"
+    },
+    {
+     "id": "color",
+     "nombre": "Color del nombre",
+     "tipo": "color",
+     "defecto": "Salvia"
+    }
+   ],
+   "categoria": "Infantil",
+   "linea": "Kids"
+  },
+  {
+   "ref": "SK-LLE",
+   "nombre": "Cuadro de letras con luz",
+   "precio": 45,
+   "vista": "letras-luz",
+   "disponible": false,
+   "campos": [
+    {
+     "id": "nombre",
+     "nombre": "Nombre",
+     "tipo": "texto",
+     "max": 8,
+     "obligatorio": true,
+     "ejemplo": "Noa"
+    },
+    {
+     "id": "combinacion",
+     "nombre": "Combinación de colores",
+     "tipo": "opcion",
+     "valores": [
+      "Bosque",
+      "Algodón",
+      "Tierra",
+      "Arcoíris"
+     ],
+     "defecto": "Bosque"
+    }
+   ],
+   "categoria": "Infantil",
+   "linea": "Kids"
   }
  ]
 }

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu cesta · SENVA Kids</title>
+<meta name="description" content="Tu cesta de SENVA Kids.">
+<meta property="og:title" content="Tu cesta · SENVA Kids">
+<meta property="og:description" content="Tu cesta de SENVA Kids.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#fbf5ea">
+<link rel="preload" href="../fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body data-raiz="../" class="">
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="cabecera">
+  <a class="logo" href="../" aria-label="SENVA Kids, inicio"><span class="senva">SENVA</span><span class="kids" aria-hidden="true"><i>k</i><i>i</i><i>d</i><i>s</i></span></a>
+  <nav aria-label="Principal">
+    <a href="../#coleccion">Colección</a>
+    <a class="ancho" href="../ayuda/">Cómo se pide</a>
+    <a class="ancho" href="../ayuda/#preguntas">Preguntas</a>
+  </nav>
+  <a class="boton peque cesta-btn" href="../cesta/">Cesta <span class="cuenta" data-cuenta hidden>0</span></a>
+</header>
+<main id="contenido">
+
+<section class="cesta-pag" id="cesta">
+  <h1>Tu cesta</h1>
+  <p class="aviso-ko" id="aviso-ko" hidden>El pago no se ha completado y no se te ha cobrado nada. Tu cesta sigue guardada: puedes intentarlo de nuevo.</p>
+  <div class="vacio">
+    <p>Todavía no has añadido nada.</p>
+    <a class="boton" href="../#coleccion">Ver la colección</a>
+  </div>
+  <div class="llena">
+    <div>
+      <ul class="lineas" id="lineas"></ul>
+      <dl class="totales">
+        <div><dt>Subtotal</dt><dd id="subtotal"></dd></div>
+        <div><dt>Envío</dt><dd id="envio"></dd></div>
+        <div class="total"><dt>Total</dt><dd id="total"></dd></div>
+      </dl>
+      <p class="nota" id="falta"></p>
+      <p class="nota">Revisa bien el nombre y los datos: fabricamos la pieza tal y como aparecen aquí.</p>
+    </div>
+    <form class="compra-form" id="form-compra">
+      <h2>Datos de envío</h2>
+      <div class="campo"><label for="f-nombre">Nombre y apellidos</label><input id="f-nombre" name="nombre" type="text" required autocomplete="name" maxlength="80"></div>
+      <div class="campo"><label for="f-email">Correo</label><input id="f-email" name="email" type="email" required autocomplete="email" maxlength="120"></div>
+      <div class="campo"><label for="f-telefono">Teléfono</label><input id="f-telefono" name="telefono" type="tel" required autocomplete="tel" maxlength="20"></div>
+      <div class="campo"><label for="f-direccion">Dirección</label><input id="f-direccion" name="direccion" type="text" required autocomplete="street-address" maxlength="140"></div>
+      <div class="dos">
+        <div class="campo"><label for="f-cp">Código postal</label><input id="f-cp" name="cp" type="text" required autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5"></div>
+        <div class="campo"><label for="f-ciudad">Localidad</label><input id="f-ciudad" name="ciudad" type="text" required autocomplete="address-level2" maxlength="60"></div>
+      </div>
+      <div class="campo"><label for="f-provincia">Provincia</label><input id="f-provincia" name="provincia" type="text" required autocomplete="address-level1" maxlength="40"></div>
+      <div class="campo"><label for="f-notas">Notas (opcional)</label><textarea id="f-notas" name="notas" rows="2" maxlength="300"></textarea></div>
+      <fieldset class="grupo solo-pago"><legend>Forma de pago</legend>
+        <div class="pildoras">
+          <label class="pildora"><input type="radio" name="metodo" value="tarjeta" checked><span>Tarjeta</span></label>
+          <label class="pildora"><input type="radio" name="metodo" value="bizum"><span>Bizum</span></label>
+        </div>
+      </fieldset>
+      <label class="acepta"><input type="checkbox" name="acepta" required> <span>He revisado la personalización y acepto las <a href="../../legal.html">condiciones de venta</a>. Las piezas hechas con su nombre no admiten devolución, salvo defecto.</span></label>
+      <p class="error" id="error-compra" role="alert"></p>
+      <button class="boton" id="btn-pagar" type="submit">Ir al pago seguro</button>
+      <p class="nota solo-pago">Pagas en la pasarela segura del banco. No guardamos los datos de tu tarjeta.</p>
+      <p class="nota solo-correo" hidden>Se abre tu correo con el pedido ya escrito. Te respondemos con la confirmación y la forma de pago antes de fabricar nada.</p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="pie">
+  <a class="logo" href="../" aria-label="SENVA Kids, inicio"><span class="senva">SENVA</span><span class="kids" aria-hidden="true"><i>k</i><i>i</i><i>d</i><i>s</i></span></a>
+  <p>La línea infantil de SENVA Studios. Piezas impresas en 3D por encargo en Valladolid.</p>
+  <p class="aviso">Artículos de decoración. No son juguetes: mantener fuera del alcance de bebés y niños pequeños.</p>
+  <nav aria-label="Pie">
+    <a href="../#coleccion">Colección</a>
+    <a href="../ayuda/">Cómo se pide</a>
+    <a href="../cesta/">Cesta</a>
+    <a href="../../legal.html">Aviso legal y condiciones</a>
+    <a href="mailto:senvastudios@gmail.com">senvastudios@gmail.com</a>
+  </nav>
+</footer>
+<script src="../datos.js" defer></script>
+<script src="../vista.js" defer></script>
+<script src="../tienda.js" defer></script>
+</body>
+</html>

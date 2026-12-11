@@ -15,7 +15,9 @@ const real = JSON.parse(readFileSync(new URL("../catalogo.json", import.meta.url
 for (const p of real.productos) {
   assert.ok(p.ref && p.nombre && p.precio > 0 && p.categoria, "producto incompleto: " + p.ref);
   assert.ok(Object.keys(real.tienda.colores).length && (p.colores || []).every(c => real.tienda.colores[c]), "color sin definir en " + p.ref);
-  if (p.disponible !== false) construirPedido(real, [{ ref: p.ref, color: (p.colores || [])[0], texto: p.personalizable ? "A" : "", uds: 1 }]);
+  const datosEj = Object.fromEntries((p.campos || []).map(c => [c.id, c.tipo === "texto" ? "A" : c.defecto]));
+  for (const c of p.campos || []) if (c.tipo === "color") assert.ok(real.tienda.coloresKids[c.defecto], "color por defecto sin definir en " + p.ref);
+  if (p.disponible !== false) construirPedido(real, [{ ref: p.ref, color: (p.colores || [])[0], texto: p.personalizable ? "A" : "", datos: datosEj, uds: 1 }]);
 }
 assert.equal(new Set(real.productos.map(p => p.ref)).size, real.productos.length, "referencias repetidas en el catálogo");
 const CLAVE = "sq7HjrUOBfKmC576ILgskD5srU870gJ7"; // clave pública del entorno de pruebas de Redsys
@@ -33,6 +35,24 @@ for (const uds of [0, -3, 1.5, 21, "x"]) falla(() => construirPedido(cat, [{ ref
 falla(() => construirPedido(cat, [{ ref: "EJ-02", color: "Fucsia", uds: 1 }]), "Color");
 falla(() => construirPedido(cat, [{ ref: "EJ-01", color: "Blanco", texto: " ", uds: 1 }]), "Falta el texto");
 falla(() => construirPedido(cat, [{ ref: "EJ-01", color: "Blanco", texto: "x".repeat(13), uds: 1 }]), "demasiado largo");
+
+// --- piezas con varios campos (línea Kids): se validan contra el catálogo y la guirnalda se cobra por letra
+const kids = { tienda: { envio: 4.5, envioGratisDesde: 60, coloresKids: { Salvia: "#9bb092", Crema: "#f4ead6" } }, productos: [
+  { ref: "K-1", nombre: "Estrella", precio: 19, campos: [{ id: "nombre", nombre: "Nombre", tipo: "texto", max: 9, obligatorio: true }, { id: "color", nombre: "Color", tipo: "color" }, { id: "nota", nombre: "Nota", tipo: "texto", max: 5 }] },
+  { ref: "K-2", nombre: "Guirnalda", precio: 9, precioLetra: 3, campos: [{ id: "nombre", nombre: "Nombre", tipo: "texto", max: 10, obligatorio: true }, { id: "remate", nombre: "Remate", tipo: "opcion", valores: ["Bolas", "Osito"] }] } ] };
+p = construirPedido(kids, [{ ref: "K-1", uds: 1, datos: { nombre: "  Lucía ", color: "Salvia", otra: "x" } }]);
+assert.deepEqual(p.items[0].datos, { nombre: "Lucía", color: "Salvia" });
+assert.equal(p.items[0].texto, "Nombre: Lucía · Color: Salvia");
+assert.equal(p.total, 1900 + 450);
+p = construirPedido(kids, [{ ref: "K-2", uds: 2, datos: { nombre: "Ana Mª", remate: "Osito" } }]);
+assert.equal(p.items[0].centimos, 900 + 5 * 300);
+assert.equal(p.total, 2 * 2400 + 450);
+falla(() => construirPedido(kids, [{ ref: "K-1", uds: 1, datos: { color: "Salvia" } }]), "Falta «Nombre»");
+falla(() => construirPedido(kids, [{ ref: "K-1", uds: 1 }]), "Falta «Nombre»");
+falla(() => construirPedido(kids, [{ ref: "K-1", uds: 1, datos: { nombre: "x".repeat(10), color: "Salvia" } }]), "demasiado largo");
+falla(() => construirPedido(kids, [{ ref: "K-1", uds: 1, datos: { nombre: "Leo", color: "Fucsia" } }]), "Elige «Color»");
+falla(() => construirPedido(kids, [{ ref: "K-2", uds: 1, datos: { nombre: "Leo", remate: "Dragón" } }]), "Elige «Remate»");
+assert.equal(construirPedido(kids, [{ ref: "K-1", uds: 1, datos: { nombre: "<b>Leo</b>", color: "Crema" } }]).items[0].datos.nombre, "bLeo/b");
 
 // --- datos del cliente
 assert.equal(validarCliente(cliente).cp, "47001");

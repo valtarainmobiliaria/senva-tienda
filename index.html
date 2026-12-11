@@ -533,7 +533,7 @@ $("form-encargo").onsubmit = ev => {
 if (new URLSearchParams(location.search).get("pago") === "ko") $("aviso-ko").hidden = false;
 
 fetch("catalogo.json").then(r => r.json()).then(c => {
-  T = c.tienda; P = c.productos; C = P.filter(p => p.linea !== "Personalizados");
+  T = c.tienda; P = c.productos; C = P.filter(p => p.linea !== "Personalizados" && p.linea !== "Kids");
   $("pedir").textContent = T.pagoUrl ? "Finalizar compra" : "Hacer pedido por WhatsApp";
   $("nota-pago").textContent = T.pagoUrl ? "Pago con tarjeta o Bizum en la pasarela segura de tu banco."
     : "Se abre WhatsApp con tu pedido ya escrito. Te confirmamos plazo y forma de pago antes de fabricar.";
