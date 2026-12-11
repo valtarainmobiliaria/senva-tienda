@@ -1,6 +1,8 @@
 name = "tienda-pagos"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+# Conserva las variables y secretos puestos en el panel de Cloudflare al desplegar
+keep_vars = true
 # Dirección del servidor de pagos (Cloudflare crea el dominio al desplegar)
 routes = [{ pattern = "pagos.senvastudios.com", custom_domain = true }]
 
