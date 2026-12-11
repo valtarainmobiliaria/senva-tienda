@@ -302,8 +302,9 @@ def pasos_html(raiz, enlace=True):
 
 # ---------- ficha de producto ----------
 def campo_modelo(ref, c):
-    tarjetas = ""
+    tarjetas, sup = "", c.get("suplementos", {})
     for i, (v, etq, foto, preset) in enumerate(MODELOS[ref]):
+        if v in sup: etq = f"{etq} (+{eur(sup[v])})"
         tarjetas += (f'<label class="mod"><input type="radio" name="modelo" value="{e(v)}"{" checked" if i == 0 else ""} '
                      f'data-etq="{e(etq)}" data-foto="{foto}" data-preset="{e(json.dumps(preset, ensure_ascii=False))}">'
                      f'<img src="../img/{foto}-m.webp" alt="" loading="lazy" width="120" height="120"><b>{e(etq)}</b></label>')

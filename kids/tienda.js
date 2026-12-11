@@ -15,7 +15,11 @@
   try { cesta = JSON.parse(localStorage.getItem(CLAVE) || '[]'); } catch (e) {}
   cesta = cesta.filter(function (l) { return l && K.productos[l.ref] && K.productos[l.ref].disponible !== false && l.uds > 0; });
   function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(cesta)); } catch (e) {} contar(); }
-  function precio(ref, datos) { var p = K.productos[ref]; return p.precio + (p.precioLetra ? p.precioLetra * letras((datos || {})[p.letrasDe || 'nombre']) : 0); }
+  function precio(ref, datos) {
+    var p = K.productos[ref], d = datos || {}, sup = 0;
+    (p.campos || []).forEach(function (c) { if (c.suplementos && c.suplementos[d[c.id]]) sup += c.suplementos[d[c.id]]; });
+    return p.precio + sup + (p.precioLetra ? p.precioLetra * letras(d[p.letrasDe || 'nombre']) : 0);
+  }
   function cuentas() {
     var sub = cesta.reduce(function (s, l) { return s + precio(l.ref, l.datos) * l.uds; }, 0);
     var env = !cesta.length ? 0 : (K.gratisDesde > 0 && sub >= K.gratisDesde ? 0 : K.envio);

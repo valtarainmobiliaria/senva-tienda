@@ -925,7 +925,7 @@
    "ref": "SK-GUI",
    "nombre": "Guirnalda de letras",
    "precio": 9,
-   "precioLetra": 3,
+   "precioLetra": 4,
    "letrasDe": "nombre",
    "vista": "guirnalda",
    "campos": [
@@ -938,7 +938,10 @@
       "Osito y corazón",
       "Letras de color"
      ],
-     "defecto": "Discos de color"
+     "defecto": "Discos de color",
+     "suplementos": {
+      "Osito y corazón": 2
+     }
     },
     {
      "id": "nombre",

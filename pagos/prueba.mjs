@@ -243,4 +243,14 @@ ev = evento({}, "payment_intent.created"); assert.equal((await pideS("/stripe", 
   assert.equal((await pre("https://malo.example")).headers.get("Access-Control-Allow-Origin"), "https://senvastudios.com");
 }
 
+// Guirnalda: 9 € + 4 €/letra, y +2 € con el modelo de osito
+{
+  const catG = { tienda: { envio: 4.5, envioGratisDesde: 60 }, productos: [{ ref: "SK-GUI", nombre: "Guirnalda", precio: 9, precioLetra: 4, letrasDe: "nombre",
+    campos: [{ id: "modelo", nombre: "Modelo", tipo: "opcion", valores: ["Discos de color", "Osito y corazón"], defecto: "Discos de color", suplementos: { "Osito y corazón": 2 } },
+             { id: "nombre", nombre: "Nombre", tipo: "texto", max: 10, obligatorio: true }] }] };
+  const g = (modelo) => construirPedido(catG, [{ ref: "SK-GUI", uds: 1, datos: { modelo, nombre: "Hugo" } }]).items[0].centimos;
+  assert.equal(g("Discos de color"), 2500, "9 + 4 x 4 letras");
+  assert.equal(g("Osito y corazón"), 2700, "9 + 2 osito + 16 letras");
+}
+
 console.log("Todas las pruebas pasan");

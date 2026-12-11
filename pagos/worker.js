@@ -47,6 +47,8 @@ export function construirPedido(catalogo, lineas) {
       datos = validarCampos(p, l.datos, t);
       texto = p.campos.map(c => datos[c.id] ? c.nombre + ": " + datos[c.id] : "").filter(String).join(" · ");
       if (p.precioLetra) extra = Math.round(p.precioLetra * 100) * contarLetras(datos[p.letrasDe || "nombre"]);
+      // Suplemento de una opción concreta (p. ej. guirnalda con osito: +2 €)
+      for (const c of p.campos) if (c.suplementos && c.suplementos[datos[c.id]]) extra += Math.round(c.suplementos[datos[c.id]] * 100);
     }
     const item = { ref: p.ref, nombre: p.nombre, centimos: Math.round(p.precio * 100) + extra, uds, color, texto };
     if (datos) item.datos = datos;
