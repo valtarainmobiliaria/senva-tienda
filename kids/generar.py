@@ -437,8 +437,9 @@ def cesta():
       {campo("provincia", "Provincia", extra='autocomplete="address-level1" maxlength="40"')}
       <div class="campo"><label for="f-notas">Notas (opcional)</label><textarea id="f-notas" name="notas" rows="2" maxlength="300"></textarea></div>
       <fieldset class="grupo solo-pago"><legend>Forma de pago</legend>
+        <p class="nota">Elige una y pulsa «Ir al pago seguro».</p>
         <div class="pildoras">
-          <label class="pildora"><input type="radio" name="metodo" value="tarjeta" checked><span>Tarjeta, Apple Pay o Google Pay</span></label>
+          <label class="pildora"><input type="radio" name="metodo" value="tarjeta" checked><span>Tarjeta · Apple Pay · Google Pay</span></label>
           <label class="pildora"><input type="radio" name="metodo" value="bizum"><span>Bizum</span></label>
         </div>
       </fieldset>
