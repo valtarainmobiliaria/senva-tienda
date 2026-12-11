@@ -1,6 +1,8 @@
 name = "tienda-pagos"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+# Dirección del servidor de pagos (Cloudflare crea el dominio al desplegar)
+routes = [{ pattern = "pagos.senvastudios.com", custom_domain = true }]
 
 [vars]
 TIENDA_URL = "https://senvastudios.com"
@@ -15,7 +17,7 @@ AVISO_URL = ""   # dirección de la aplicación web de Apps Script (ver aviso-pe
 
 [[kv_namespaces]]
 binding = "PEDIDOS"
-id = "PEGAR-AQUI-EL-ID-QUE-DEVUELVE: npx wrangler kv namespace create PEDIDOS"
+id = "6b914f0413ab43d69cf5a73ab274b07f"
 
 # Secretos (se guardan aparte, nunca aquí ni en un chat):
 #   npx wrangler secret put STRIPE_CLAVE           <- clave restringida de Stripe (rk_...), solo con permiso de escritura en Checkout Sessions
