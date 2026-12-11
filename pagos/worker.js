@@ -208,6 +208,15 @@ async function sesionStripe(env, numero, pedido, cliente, origen) {
   return d;
 }
 
+// Estado actual de la sesión, pedido a Stripe: un aviso viejo o repetido no puede dejar datos desfasados.
+async function leerSesion(env, id) {
+  if (!/^cs_[A-Za-z0-9_]+$/.test(String(id))) throw new Error("Sesión no válida");
+  const r = await fetch((env.STRIPE_API || "https://api.stripe.com") + "/v1/checkout/sessions/" + id, {
+    headers: { "Authorization": "Bearer " + env.STRIPE_CLAVE, "Stripe-Version": STRIPE_VERSION } });
+  if (!r.ok) throw new Error("Stripe no devuelve la sesión " + id + ": " + r.status);
+  return r.json();
+}
+
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 // Firma del webhook: cabecera Stripe-Signature "t=...,v1=..." con HMAC-SHA256 de "t.cuerpo". Máximo 5 minutos de diferencia.
 export async function firmaStripeValida(secreto, cabecera, cuerpo, ahora = Date.now()) {
@@ -260,13 +269,18 @@ async function avisoStripe(req, env) {
   const ev = JSON.parse(cuerpo);
   const tipos = ["checkout.session.completed", "checkout.session.async_payment_succeeded", "checkout.session.async_payment_failed"];
   if (!tipos.includes(ev.type)) return new Response("OK");
-  const s = ev.data.object;
-  const numero = String(s.client_reference_id || (s.metadata || {}).pedido || "");
+  const numero = String(ev.data.object.client_reference_id || (ev.data.object.metadata || {}).pedido || "");
   const guardado = await env.PEDIDOS.get("pedido:" + numero);
-  if (!guardado) return new Response("Pedido desconocido", { status: 404 });
+  if (!guardado) return new Response("Pedido desconocido", { status: 404 }); // si aún no está guardado, Stripe reintenta
   const registro = JSON.parse(guardado);
   if (registro.estado === "pagado") return new Response("OK"); // Stripe puede repetir el aviso
-  if (ev.type === "checkout.session.async_payment_failed") {
+  // La sesión tiene que ser la que abrimos para este pedido
+  if (registro.stripe && registro.stripe.sesion && registro.stripe.sesion !== ev.data.object.id) return new Response("Sesión que no corresponde al pedido", { status: 400 });
+  let s;
+  try { s = await leerSesion(env, ev.data.object.id); }
+  catch (e) { console.log(e.message); return new Response("No se pudo consultar Stripe", { status: 502 }); } // Stripe reintenta
+  if (s.client_reference_id !== numero) return new Response("Sesión que no corresponde al pedido", { status: 400 });
+  if (ev.type === "checkout.session.async_payment_failed" && s.payment_status !== "paid") {
     registro.estado = "rechazado";
     registro.stripe = { sesion: s.id, fecha: new Date().toISOString() };
     await env.PEDIDOS.put("pedido:" + numero, JSON.stringify(registro));

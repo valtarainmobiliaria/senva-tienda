@@ -144,6 +144,7 @@ const WH = "whsec_prueba";
 const envS = { ...env, PASARELA: "stripe", STRIPE_CLAVE: "sk_test_x", STRIPE_WEBHOOK_SECRET: WH };
 delete envS.REDSYS_CLAVE;
 const sesiones = [];
+const enStripe = {}; // lo que devolvería Stripe al consultar cada sesión
 globalThis.fetch = async (url, opt) => {
   if (String(url).endsWith("/catalogo.json")) return new Response(JSON.stringify(cat));
   if (String(url) === env.AVISO_URL) { avisos.push(JSON.parse(opt.body)); return new Response("ok"); }
@@ -152,6 +153,8 @@ globalThis.fetch = async (url, opt) => {
     const c = new URLSearchParams(opt.body.toString()); sesiones.push(c);
     return new Response(JSON.stringify({ id: "cs_test_" + sesiones.length, url: "https://checkout.stripe.com/c/pay/cs_test_" + sesiones.length }));
   }
+  const m = String(url).match(/^https:\/\/api\.stripe\.com\/v1\/checkout\/sessions\/(cs_\w+)$/);
+  if (m) { assert.equal(opt.headers["Stripe-Version"], "2026-11-18.endive"); return enStripe[m[1]] ? new Response(JSON.stringify(enStripe[m[1]])) : new Response("{}", { status: 404 }); }
   throw new Error("llamada inesperada a " + url);
 };
 const pideS = (ruta, body, cab = {}) => worker.fetch(new Request("https://pagos.example" + ruta, { method: "POST", headers: cab, body: typeof body === "string" ? body : JSON.stringify(body) }), envS);
@@ -185,7 +188,11 @@ r = await pideS("/pedido", { lineas: cesta, cliente, acepta: true }); assert.equ
 globalThis.fetch = fetchBueno;
 // webhook
 const firmaS = (cuerpo, secreto = WH, t = Math.floor(Date.now() / 1000)) => "t=" + t + ",v1=" + nodeCrypto.createHmac("sha256", secreto).update(t + "." + cuerpo).digest("hex");
-const evento = (o, tipo = "checkout.session.completed") => JSON.stringify({ type: tipo, data: { object: { id: "cs_test_1", client_reference_id: s1.numero, payment_status: "paid", amount_total: 3430, currency: "eur", payment_intent: "pi_1", ...o } } });
+const evento = (o, tipo = "checkout.session.completed") => {
+  const obj = { id: "cs_test_1", client_reference_id: s1.numero, payment_status: "paid", amount_total: 3430, currency: "eur", payment_intent: "pi_1", ...o };
+  if (!o.viejo) enStripe[obj.id] = obj; // Stripe guarda el estado real; un evento viejo trae datos desfasados
+  return JSON.stringify({ type: tipo, data: { object: obj } });
+};
 assert.ok(await firmaStripeValida(WH, firmaS("abc"), "abc"));
 assert.ok(!await firmaStripeValida(WH, firmaS("abc", "whsec_otro"), "abc"), "otro secreto");
 assert.ok(!await firmaStripeValida(WH, firmaS("abc"), "abcd"), "cuerpo cambiado");
@@ -205,8 +212,20 @@ await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) }); assert.equal(avi
 ev = evento({ client_reference_id: "9999ZZZZ" }); assert.equal((await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) })).status, 404);
 // pago diferido que falla: queda rechazado y no se avisa
 r = await pideS("/pedido", { lineas: cesta, cliente, acepta: true }); const s2 = await r.json(); avisos.length = 0;
-ev = evento({ client_reference_id: s2.numero, payment_status: "unpaid" }, "checkout.session.async_payment_failed"); await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) });
+ev = evento({ id: "cs_test_2", client_reference_id: s2.numero, payment_status: "unpaid" }, "checkout.session.async_payment_failed"); await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) });
 assert.equal(JSON.parse(kv.get("pedido:" + s2.numero)).estado, "rechazado"); assert.equal(avisos.length, 0);
+// un aviso con datos viejos ("sin pagar") no gana al estado real que da Stripe
+r = await pideS("/pedido", { lineas: cesta, cliente, acepta: true }); const s3 = await r.json(); avisos.length = 0;
+evento({ id: "cs_test_3", client_reference_id: s3.numero }, "checkout.session.async_payment_succeeded");
+ev = evento({ id: "cs_test_3", client_reference_id: s3.numero, payment_status: "unpaid", viejo: true }, "checkout.session.async_payment_failed");
+await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) });
+assert.equal(JSON.parse(kv.get("pedido:" + s3.numero)).estado, "pagado", "manda el estado que da Stripe al consultarlo"); assert.equal(avisos.length, 1);
+// Stripe no responde: error para que reintente
+r = await pideS("/pedido", { lineas: cesta, cliente, acepta: true }); const s4 = await r.json();
+// sesión de otro pedido: rechazada
+ev = evento({ id: "cs_test_2", client_reference_id: s4.numero, viejo: true }); assert.equal((await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) })).status, 400);
+ev = evento({ id: "cs_test_4", client_reference_id: s4.numero, viejo: true }); assert.equal((await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) })).status, 502);
+assert.equal(JSON.parse(kv.get("pedido:" + s4.numero)).estado, "pendiente");
 ev = evento({}, "payment_intent.created"); assert.equal((await pideS("/stripe", ev, { "Stripe-Signature": firmaS(ev) })).status, 200);
 
 console.log("Todas las pruebas pasan");
