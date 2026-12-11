@@ -12,7 +12,7 @@
   "envio": 4.5,
   "envioGratisDesde": 60,
   "plazo": "Fabricación y envío en 3-6 días laborables",
-  "pagoUrl": "",
+  "pagoUrl": "https://pagos.senvastudios.com",
   "colores": {
    "Cal": "#F2EFE8",
    "Arena": "#C9B59C",
