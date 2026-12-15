@@ -88,7 +88,7 @@
    "slug": "detalles-de-boda-personalizados",
    "grupo": "Celebraciones",
    "nombre": "Detalles de boda personalizados",
-   "corto": "Boda",
+   "corto": "Bodas",
    "titulo": "Detalles de boda personalizados y originales | SENVA",
    "descripcion": "Detalles de boda personalizados para invitados: nombres, fecha y colores de vuestra boda. Marcasitios, figuras para la tarta y recuerdos hechos por encargo.",
    "h1": "Detalles de boda personalizados",
@@ -123,130 +123,8 @@
     "Sí, quiero",
     "Mesa 4",
     "12·06·27"
-   ]
-  },
-  {
-   "slug": "regalos-de-empresa-personalizados",
-   "grupo": "Empresas y colegios",
-   "nombre": "Regalos de empresa personalizados",
-   "corto": "Empresas",
-   "titulo": "Regalos de empresa personalizados, tiradas cortas | SENVA",
-   "descripcion": "Regalos de empresa y merchandising personalizado en tiradas cortas: con vuestro logotipo y el nombre de cada persona. Presupuesto en el día y factura.",
-   "h1": "Regalos de empresa personalizados",
-   "entrada": "Detalles con el logotipo de tu empresa y el nombre de cada persona, en tiradas cortas y sin almacén. Para clientes, equipos, eventos y bienvenidas.",
-   "que": [
-    "Regalo de bienvenida para nuevas incorporaciones, con su nombre",
-    "Detalles para clientes en campañas y aniversarios",
-    "Identificadores de mesa y de puesto",
-    "Premios internos y reconocimientos",
-    "Recuerdos para ferias, jornadas y eventos"
    ],
-   "texto": [
-    "El merchandising habitual obliga a pedir cientos de unidades iguales. Aquí puedes pedir veinte, cada una con un nombre distinto, y repetir cuando haga falta: guardamos tu diseño para que el siguiente pedido sea un mensaje.",
-    "Trabajamos con vuestro logotipo y vuestros colores corporativos, enviamos vista previa y emitimos factura."
-   ],
-   "faq": [
-    [
-     "¿Cuál es la tirada mínima para una empresa?",
-     "Los llaveros con tu logotipo empiezan en 25 unidades. Para otras piezas, consúltanos: en tiradas grandes el precio por unidad baja."
-    ],
-    [
-     "¿Podéis usar nuestro logotipo?",
-     "Sí, a partir del archivo que nos enviéis. Lo adaptamos para que se lea bien en la pieza."
-    ],
-    [
-     "¿Emitís factura?",
-     "Sí, siempre, con los datos fiscales de la empresa."
-    ]
-   ],
-   "ejemplos": [
-    "Tu marca",
-    "Bienvenida",
-    "Equipo",
-    "10 años"
-   ]
-  },
-  {
-   "slug": "trofeos-personalizados",
-   "grupo": "Clubes y competiciones",
-   "nombre": "Trofeos y premios personalizados",
-   "corto": "Trofeos",
-   "titulo": "Trofeos personalizados por encargo | SENVA",
-   "descripcion": "Trofeos y premios personalizados con nombre, fecha y categoría para torneos, clubes, colegios y empresas. Diseño propio, vista previa y entrega en fecha.",
-   "h1": "Trofeos y premios personalizados",
-   "entrada": "Trofeos con el nombre del torneo, la categoría, la fecha y el puesto, en los colores de tu club o de tu evento. Diseño propio para que tu entrega de premios no se parezca a ninguna otra.",
-   "que": [
-    "Trofeos para torneos y ligas, de una a cien unidades",
-    "Premios para concursos, galas y carreras populares",
-    "Medallas y placas con nombre y fecha",
-    "Reconocimientos para voluntarios, patrocinadores y jubilaciones",
-    "Series completas: campeón, subcampeón, tercer puesto y participación"
-   ],
-   "texto": [
-    "Un trofeo estándar dice quién lo vendió. Uno personalizado dice qué se ganó, cuándo y dónde. Trabajamos cada serie a partir del nombre de la competición y de vuestros colores, y adaptamos el tamaño al presupuesto.",
-    "Si organizas el mismo torneo cada temporada, guardamos tu diseño: al año siguiente solo cambia la fecha y repites el pedido con un mensaje."
-   ],
-   "faq": [
-    [
-     "¿Con cuánta antelación hay que pedir los trofeos?",
-     "Lo ideal son dos semanas antes del evento. Para menos de diez unidades solemos poder entregar en cinco días laborables: consúltanos la fecha."
-    ],
-    [
-     "¿Podéis poner el escudo del club?",
-     "Sí, si el club nos lo facilita y autoriza su uso. Lo integramos en el diseño del trofeo."
-    ],
-    [
-     "¿Hacéis factura a nombre del club o del ayuntamiento?",
-     "Sí. Emitimos factura con los datos fiscales que nos indiques."
-    ]
-   ],
-   "ejemplos": [
-    "Campeón",
-    "Torneo 2027",
-    "1.er puesto",
-    "MVP"
-   ]
-  },
-  {
-   "slug": "regalos-para-equipos-y-clubes",
-   "grupo": "Clubes y competiciones",
-   "nombre": "Regalos para equipos y clubes deportivos",
-   "corto": "Equipos y clubes",
-   "titulo": "Regalos para equipos de fútbol y clubes | SENVA",
-   "descripcion": "Regalos personalizados para equipos: detalles con nombre y dorsal de cada jugador en los colores del club. Fin de temporada, torneos y entrenadores.",
-   "h1": "Regalos personalizados para equipos y clubes",
-   "entrada": "Un detalle con el nombre y el dorsal de cada jugador, en los colores del equipo. Para el final de temporada, un torneo, el regalo del entrenador o la bienvenida a los nuevos.",
-   "que": [
-    "Detalles con nombre y dorsal para toda la plantilla",
-    "Regalo de fin de temporada para jugadores y cuerpo técnico",
-    "Recuerdo de torneo o campus para cada participante",
-    "Regalo para el entrenador o el delegado, firmado por el equipo",
-    "Artículos para la tienda del club o para recaudar fondos"
-   ],
-   "texto": [
-    "Nos envías la lista con nombres y dorsales y los dos colores del equipo. Preparamos una muestra, la apruebas y fabricamos la serie completa. Cada pieza llega identificada para que el reparto sea rápido.",
-    "Trabajamos con equipos de fútbol base, fútbol sala, baloncesto, balonmano, atletismo y peñas. Precio de grupo a partir de 12 unidades."
-   ],
-   "faq": [
-    [
-     "¿Qué necesitáis para preparar el pedido de un equipo?",
-     "La lista de nombres y dorsales, los colores y la fecha en que lo necesitáis. Con eso enviamos muestra y presupuesto."
-    ],
-    [
-     "¿Y si se apunta un jugador más a última hora?",
-     "Añadimos unidades sueltas al mismo precio de grupo mientras el pedido esté en fabricación."
-    ],
-    [
-     "¿Podemos recoger el pedido en Valladolid?",
-     "Sí, los pedidos de clubes de Valladolid y alrededores se pueden entregar en mano."
-    ]
-   ],
-   "ejemplos": [
-    "Álex 7",
-    "Hugo 10",
-    "Míster",
-    "Equipo 7"
-   ]
+   "ruta": "bodas"
   },
   {
    "slug": "detalles-de-comunion-personalizados",
@@ -287,7 +165,8 @@
     "Mi comunión",
     "Mateo",
     "9 mayo"
-   ]
+   ],
+   "ruta": "comunion"
   },
   {
    "slug": "detalles-de-bautizo-y-nacimiento",
@@ -328,7 +207,50 @@
     "Leo",
     "Hola, Vega",
     "Bienvenido"
-   ]
+   ],
+   "ruta": "bautizo"
+  },
+  {
+   "slug": "regalos-de-empresa-personalizados",
+   "grupo": "Empresas y colegios",
+   "nombre": "Regalos de empresa personalizados",
+   "corto": "Empresas",
+   "titulo": "Regalos de empresa personalizados, tiradas cortas | SENVA",
+   "descripcion": "Regalos de empresa y merchandising personalizado en tiradas cortas: con vuestro logotipo y el nombre de cada persona. Presupuesto en el día y factura.",
+   "h1": "Regalos de empresa personalizados",
+   "entrada": "Detalles con el logotipo de tu empresa y el nombre de cada persona, en tiradas cortas y sin almacén. Para clientes, equipos, eventos y bienvenidas.",
+   "que": [
+    "Regalo de bienvenida para nuevas incorporaciones, con su nombre",
+    "Detalles para clientes en campañas y aniversarios",
+    "Identificadores de mesa y de puesto",
+    "Premios internos y reconocimientos",
+    "Recuerdos para ferias, jornadas y eventos"
+   ],
+   "texto": [
+    "El merchandising habitual obliga a pedir cientos de unidades iguales. Aquí puedes pedir veinte, cada una con un nombre distinto, y repetir cuando haga falta: guardamos tu diseño para que el siguiente pedido sea un mensaje.",
+    "Trabajamos con vuestro logotipo y vuestros colores corporativos, enviamos vista previa y emitimos factura."
+   ],
+   "faq": [
+    [
+     "¿Cuál es la tirada mínima para una empresa?",
+     "Los llaveros con tu logotipo empiezan en 25 unidades. Para otras piezas, consúltanos: en tiradas grandes el precio por unidad baja."
+    ],
+    [
+     "¿Podéis usar nuestro logotipo?",
+     "Sí, a partir del archivo que nos enviéis. Lo adaptamos para que se lea bien en la pieza."
+    ],
+    [
+     "¿Emitís factura?",
+     "Sí, siempre, con los datos fiscales de la empresa."
+    ]
+   ],
+   "ejemplos": [
+    "Tu marca",
+    "Bienvenida",
+    "Equipo",
+    "10 años"
+   ],
+   "ruta": "empresas"
   },
   {
    "slug": "regalos-para-profesores-y-fin-de-curso",
@@ -369,89 +291,92 @@
     "Gracias, Ana",
     "Promo 27",
     "Seño Laura"
-   ]
+   ],
+   "ruta": "colegios"
   },
   {
-   "slug": "soportes-para-mandos-y-auriculares",
-   "grupo": "Juego y colección",
-   "nombre": "Soportes para mandos y auriculares",
-   "corto": "Soportes",
-   "titulo": "Soportes para mandos y auriculares con nombre | SENVA",
-   "descripcion": "Soportes para mandos y auriculares de mesa y de pared, personalizados con tu nombre o tu alias y en el color de tu escritorio. Hechos por encargo.",
-   "h1": "Soportes para mandos y auriculares",
-   "entrada": "Soportes de mesa y de pared para ordenar tu zona de juego, con tu nombre o tu alias y en el color que combine con tu escritorio.",
+   "slug": "regalos-para-equipos-y-clubes",
+   "grupo": "Clubes y competiciones",
+   "nombre": "Regalos para equipos y clubes deportivos",
+   "corto": "Equipos y clubes",
+   "titulo": "Regalos para equipos de fútbol y clubes | SENVA",
+   "descripcion": "Regalos personalizados para equipos: detalles con nombre y dorsal de cada jugador en los colores del club. Fin de temporada, torneos y entrenadores.",
+   "h1": "Regalos personalizados para equipos y clubes",
+   "entrada": "Un detalle con el nombre y el dorsal de cada jugador, en los colores del equipo. Para el final de temporada, un torneo, el regalo del entrenador o la bienvenida a los nuevos.",
    "que": [
-    "Soportes de mesa para uno o dos mandos",
-    "Soportes de pared para mandos y auriculares",
-    "Colgadores de auriculares para el borde de la mesa",
-    "Versiones con tu nombre o tu alias",
-    "Lotes de dos y tres unidades"
+    "Detalles con nombre y dorsal para toda la plantilla",
+    "Regalo de fin de temporada para jugadores y cuerpo técnico",
+    "Recuerdo de torneo o campus para cada participante",
+    "Regalo para el entrenador o el delegado, firmado por el equipo",
+    "Artículos para la tienda del club o para recaudar fondos"
    ],
    "texto": [
-    "Diseños propios, sin logotipos ni personajes de terceros. Indicamos en cada ficha con qué mandos es compatible cada soporte para que encaje a la primera.",
-    "El nombre o el alias va integrado en la pieza, no en una pegatina, y puedes elegir dos colores."
+    "Nos envías la lista con nombres y dorsales y los dos colores del equipo. Preparamos una muestra, la apruebas y fabricamos la serie completa. Cada pieza llega identificada para que el reparto sea rápido.",
+    "Trabajamos con equipos de fútbol base, fútbol sala, baloncesto, balonmano, atletismo y peñas. Precio de grupo a partir de 12 unidades."
    ],
    "faq": [
     [
-     "¿Con qué mandos son compatibles?",
-     "Cada soporte indica los modelos con los que encaja. Si tienes un mando distinto, dinos cuál y lo comprobamos."
+     "¿Qué necesitáis para preparar el pedido de un equipo?",
+     "La lista de nombres y dorsales, los colores y la fecha en que lo necesitáis. Con eso enviamos muestra y presupuesto."
     ],
     [
-     "¿Los de pared necesitan taladro?",
-     "Se pueden fijar con tornillos o con adhesivo de doble cara de alta sujeción, según el peso."
+     "¿Y si se apunta un jugador más a última hora?",
+     "Añadimos unidades sueltas al mismo precio de grupo mientras el pedido esté en fabricación."
     ],
     [
-     "¿Puedo pedir un lote?",
-     "Sí. Los lotes de dos y tres unidades tienen precio reducido."
+     "¿Podemos recoger el pedido en Valladolid?",
+     "Sí, los pedidos de clubes de Valladolid y alrededores se pueden entregar en mano."
     ]
    ],
    "ejemplos": [
-    "Player 1",
-    "Tu alias",
-    "GG",
-    "Álex"
-   ]
+    "Álex 7",
+    "Hugo 10",
+    "Míster",
+    "Equipo 7"
+   ],
+   "ruta": "equipos"
   },
   {
-   "slug": "expositores-para-colecciones",
-   "grupo": "Juego y colección",
-   "nombre": "Expositores para colecciones",
-   "corto": "Expositores",
-   "titulo": "Expositores para colecciones, a medida | SENVA",
-   "descripcion": "Expositores y peanas a medida para colecciones: figuras, cartas, coches a escala y minerales. Con rótulo personalizado y en el color que elijas.",
-   "h1": "Expositores y peanas para colecciones",
-   "entrada": "Peanas, gradas y soportes para enseñar tu colección ordenada: figuras, cartas en funda, coches a escala, minerales o medallas. A medida y con rótulo personalizado.",
+   "slug": "trofeos-personalizados",
+   "grupo": "Clubes y competiciones",
+   "nombre": "Trofeos y premios personalizados",
+   "corto": "Trofeos",
+   "titulo": "Trofeos personalizados por encargo | SENVA",
+   "descripcion": "Trofeos y premios personalizados con nombre, fecha y categoría para torneos, clubes, colegios y empresas. Diseño propio, vista previa y entrega en fecha.",
+   "h1": "Trofeos y premios personalizados",
+   "entrada": "Trofeos con el nombre del torneo, la categoría, la fecha y el puesto, en los colores de tu club o de tu evento. Diseño propio para que tu entrega de premios no se parezca a ninguna otra.",
    "que": [
-    "Gradas y peanas para figuras",
-    "Soportes para cartas en funda rígida",
-    "Expositores para coches y motos a escala",
-    "Soportes para medallas y dorsales de carreras",
-    "Rótulos con el nombre de la colección o de cada pieza"
+    "Trofeos para torneos y ligas, de una a cien unidades",
+    "Premios para concursos, galas y carreras populares",
+    "Medallas y placas con nombre y fecha",
+    "Reconocimientos para voluntarios, patrocinadores y jubilaciones",
+    "Series completas: campeón, subcampeón, tercer puesto y participación"
    ],
    "texto": [
-    "Una colección crece, y el expositor debería crecer con ella. Hacemos módulos que se amplían: cuando sumas piezas, pides otro módulo igual y encaja con los anteriores.",
-    "Diseños propios y neutros, sin marcas ni personajes. Dinos las medidas de lo que quieres exponer y te proponemos la solución."
+    "Un trofeo estándar dice quién lo vendió. Uno personalizado dice qué se ganó, cuándo y dónde. Trabajamos cada serie a partir del nombre de la competición y de vuestros colores, y adaptamos el tamaño al presupuesto.",
+    "Si organizas el mismo torneo cada temporada, guardamos tu diseño: al año siguiente solo cambia la fecha y repites el pedido con un mensaje."
    ],
    "faq": [
     [
-     "¿Hacéis expositores a medida?",
-     "Sí. Nos indicas qué quieres exponer y sus medidas, y te enviamos una propuesta con vista previa."
+     "¿Con cuánta antelación hay que pedir los trofeos?",
+     "Lo ideal son dos semanas antes del evento. Para menos de diez unidades solemos poder entregar en cinco días laborables: consúltanos la fecha."
     ],
     [
-     "¿Puedo ampliar el expositor más adelante?",
-     "Sí. Guardamos tu diseño para que los módulos nuevos sean iguales a los que ya tienes."
+     "¿Podéis poner el escudo del club?",
+     "Sí, si el club nos lo facilita y autoriza su uso. Lo integramos en el diseño del trofeo."
     ],
     [
-     "¿Lleváis logotipos de marcas?",
-     "No. Los expositores son neutros. Podemos añadir un rótulo con el texto que quieras."
+     "¿Hacéis factura a nombre del club o del ayuntamiento?",
+     "Sí. Emitimos factura con los datos fiscales que nos indiques."
     ]
    ],
    "ejemplos": [
-    "Mi colección",
-    "Serie 1",
-    "Edición 27",
-    "Vitrina"
-   ]
+    "Campeón",
+    "Torneo 2027",
+    "1.er puesto",
+    "MVP"
+   ],
+   "ruta": "trofeos"
   },
   {
    "slug": "regalos-personalizados-con-nombre",
@@ -492,7 +417,92 @@
     "Coraima",
     "Para ti",
     "Abuela"
-   ]
+   ],
+   "ruta": "regalos"
+  },
+  {
+   "slug": "soportes-para-mandos-y-auriculares",
+   "grupo": "Juego y colección",
+   "nombre": "Soportes para mandos y auriculares",
+   "corto": "Soportes",
+   "titulo": "Soportes para mandos y auriculares con nombre | SENVA",
+   "descripcion": "Soportes para mandos y auriculares de mesa y de pared, personalizados con tu nombre o tu alias y en el color de tu escritorio. Hechos por encargo.",
+   "h1": "Soportes para mandos y auriculares",
+   "entrada": "Soportes de mesa y de pared para ordenar tu zona de juego, con tu nombre o tu alias y en el color que combine con tu escritorio.",
+   "que": [
+    "Soportes de mesa para uno o dos mandos",
+    "Soportes de pared para mandos y auriculares",
+    "Colgadores de auriculares para el borde de la mesa",
+    "Versiones con tu nombre o tu alias",
+    "Lotes de dos y tres unidades"
+   ],
+   "texto": [
+    "Diseños propios, sin logotipos ni personajes de terceros. Indicamos en cada ficha con qué mandos es compatible cada soporte para que encaje a la primera.",
+    "El nombre o el alias va integrado en la pieza, no en una pegatina, y puedes elegir dos colores."
+   ],
+   "faq": [
+    [
+     "¿Con qué mandos son compatibles?",
+     "Cada soporte indica los modelos con los que encaja. Si tienes un mando distinto, dinos cuál y lo comprobamos."
+    ],
+    [
+     "¿Los de pared necesitan taladro?",
+     "Se pueden fijar con tornillos o con adhesivo de doble cara de alta sujeción, según el peso."
+    ],
+    [
+     "¿Puedo pedir un lote?",
+     "Sí. Los lotes de dos y tres unidades tienen precio reducido."
+    ]
+   ],
+   "ejemplos": [
+    "Player 1",
+    "Tu alias",
+    "GG",
+    "Álex"
+   ],
+   "ruta": "soportes"
+  },
+  {
+   "slug": "expositores-para-colecciones",
+   "grupo": "Juego y colección",
+   "nombre": "Expositores para colecciones",
+   "corto": "Expositores",
+   "titulo": "Expositores para colecciones, a medida | SENVA",
+   "descripcion": "Expositores y peanas a medida para colecciones: figuras, cartas, coches a escala y minerales. Con rótulo personalizado y en el color que elijas.",
+   "h1": "Expositores y peanas para colecciones",
+   "entrada": "Peanas, gradas y soportes para enseñar tu colección ordenada: figuras, cartas en funda, coches a escala, minerales o medallas. A medida y con rótulo personalizado.",
+   "que": [
+    "Gradas y peanas para figuras",
+    "Soportes para cartas en funda rígida",
+    "Expositores para coches y motos a escala",
+    "Soportes para medallas y dorsales de carreras",
+    "Rótulos con el nombre de la colección o de cada pieza"
+   ],
+   "texto": [
+    "Una colección crece, y el expositor debería crecer con ella. Hacemos módulos que se amplían: cuando sumas piezas, pides otro módulo igual y encaja con los anteriores.",
+    "Diseños propios y neutros, sin marcas ni personajes. Dinos las medidas de lo que quieres exponer y te proponemos la solución."
+   ],
+   "faq": [
+    [
+     "¿Hacéis expositores a medida?",
+     "Sí. Nos indicas qué quieres exponer y sus medidas, y te enviamos una propuesta con vista previa."
+    ],
+    [
+     "¿Puedo ampliar el expositor más adelante?",
+     "Sí. Guardamos tu diseño para que los módulos nuevos sean iguales a los que ya tienes."
+    ],
+    [
+     "¿Lleváis logotipos de marcas?",
+     "No. Los expositores son neutros. Podemos añadir un rótulo con el texto que quieras."
+    ]
+   ],
+   "ejemplos": [
+    "Mi colección",
+    "Serie 1",
+    "Edición 27",
+    "Vitrina"
+   ],
+   "ruta": "expositores"
   }
  ]
 }

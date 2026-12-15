@@ -36,7 +36,7 @@ def ld(dato):
             + json.dumps(dato, ensure_ascii=False).replace("</", "<\\/") + "</script>")
 
 
-def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
+def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats, actual=None):
     """raiz: prefijo relativo hasta tienda/ ("../" o "../../"). ruta: ruta pública de la página."""
     base = (T.get("url") or "").rstrip("/")
     canon = f'<link rel="canonical" href="{base}/{ruta}">\n<meta property="og:url" content="{base}/{ruta}">\n' if base else ""
@@ -45,9 +45,10 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
     grupos = {}
     for c in cats:
         grupos.setdefault(c["grupo"], []).append(c)
-    menu = "".join(f'<a href="{p}{c["slug"]}/">{e(c["corto"])}</a>' for c in cats)
+    menu = "".join(f'<a href="{p}{c["ruta"]}/"' + (' aria-current="page"' if c is actual else "") + f'>{e(c["corto"])}</a>' for c in cats)
+    como = "#como" if actual else f'{p}{cats[0]["ruta"]}/#como'
     pie_cats = "".join(
-        f'<div><strong>{e(g)}</strong>' + "".join(f'<a href="{p}{c["slug"]}/">{e(c["nombre"])}</a>' for c in cs) + "</div>"
+        f'<div><strong>{e(g)}</strong>' + "".join(f'<a href="{p}{c["ruta"]}/">{e(c["nombre"])}</a>' for c in cs) + "</div>"
         for g, cs in grupos.items())
     return f"""<!doctype html>
 <html lang="es">
@@ -80,8 +81,8 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="top" id="top"><div class="barra">
   <a class="logo" href="{p}" aria-label="{e(S["nombre"])}, inicio"><img src="{raiz}img/logo.png" alt="SENVA" width="900" height="277"><span>Details</span></a>
-  <nav aria-label="Principal"><a href="{p}#catalogo">Categorías</a><a href="{p}disena/">Diseñador</a><a href="{p}#como">Cómo pedir</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
-</div></header>
+  <nav aria-label="Principal"><a href="{p}disena/">Diseñador</a><a href="{como}">Cómo pedir</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
+</div><nav class="pestanas" aria-label="Ocasiones"><div>{menu}</div></nav></header>
 <main id="contenido">
 {cuerpo}
 </main>
@@ -125,7 +126,7 @@ def heroe(*, etiqueta, h1, entrada, ejemplos, migas_html="", extra=""):
 
 
 def cinta(cats, prefijo, actual=None):
-    una = "".join(f'<a href="{prefijo}{c["slug"]}/">{e(c["corto"])}</a><i>✦</i>' for c in cats if c is not actual)
+    una = "".join(f'<a href="{prefijo}{c["ruta"]}/">{e(c["corto"])}</a><i>✦</i>' for c in cats if c is not actual)
     return f'<div class="cinta" aria-label="Categorías"><div class="tira">{una}</div><div class="tira" aria-hidden="true">{una}</div></div>'
 
 
@@ -238,7 +239,7 @@ def main():
 
     def carta(c, n, prefijo):
         col = colores[n % len(colores)]
-        return (f'<a class="cat rv{" ancha" if n in (0, 5) else ""}" href="{prefijo}{c["slug"]}/" style="--c:{col};--s:{"#333333" if col in claros else "#F2EFE8"};--i:{n % 4}">'
+        return (f'<a class="cat rv{" ancha" if n in (0, 5) else ""}" href="{prefijo}{c["ruta"]}/" style="--c:{col};--s:{"#333333" if col in claros else "#F2EFE8"};--i:{n % 4}">'
                 f'<small>{n + 1:02d} · {e(c["grupo"])}</small><strong>{e(c["nombre"])}</strong><span>{e(c["entrada"])}</span><em>Ver más <b>→</b></em></a>')
 
     def ficha_cat(c):
@@ -279,13 +280,13 @@ def main():
     if base:
         org["url"] = base + "/personalizados/"
         org["logo"] = base + "/img/logo.png"
-    escribir("index.html", pagina(raiz="../", ruta="personalizados/", titulo=S["titulo"], descripcion=S["descripcion"],
-                                  cuerpo=cuerpo, datos=[org, ld_faq(S["faq"])], **comunes))
-    rutas.append("personalizados/")
+    escribir("index.html", redireccion(cats[0]["ruta"] + "/", S["titulo"]))
+    for c in cats:  # direcciones antiguas (largas) -> nuevas
+        escribir(os.path.join(c["slug"], "index.html"), redireccion("../" + c["ruta"] + "/", c["titulo"]))
 
     # ---------- Categorías ----------
     for c in cats:
-        ruta = f'personalizados/{c["slug"]}/'
+        ruta = f'personalizados/{c["ruta"]}/'
         mios = [p for p in prods if c["slug"] in secciones(p)]
         if mios:
             tienda = ('<section class="sec" id="tienda"><div class="ancho"><div class="cab rv"><span class="etq">Catálogo</span><h2>Piezas para <em>pedir ya</em></h2><p class="intro-cat">Pulsa «Diséñalo» para probar tu texto, la tipografía, los colores o tu logotipo.</p></div><div class="rejilla">'
@@ -294,7 +295,7 @@ def main():
             tienda = ""
         otras = [o for o in cats if o["grupo"] == c["grupo"] and o is not c] + [o for o in cats if o["grupo"] != c["grupo"]]
         cuerpo = f"""{heroe(etiqueta=c["grupo"], h1=c["h1"], entrada=c["entrada"], ejemplos=c.get("ejemplos") or ["Álex", "Lucía", "Equipo 7", "Marta & Dani"],
-                  migas_html=f'<nav class="migas" aria-label="Estás en"><a href="../">SENVA Details</a> › <span>{e(c["nombre"])}</span></nav>',
+                  migas_html=f'<nav class="migas" aria-label="Estás en"><span>SENVA Details</span> › <span>{e(c["nombre"])}</span></nav>',
                   extra=' <a class="btn linea" href="#tienda">Ver piezas y precios</a>' if mios else "")}
 {cinta(cats, "../", c)}
 {tienda}
@@ -302,20 +303,20 @@ def main():
   <div class="rv"><span class="etq">Qué hacemos</span><h2>{e(c["nombre"])} <em>a tu medida</em></h2>{"".join(f"<p>{e(t)}</p>" for t in c["texto"])}</div>
   <ul class="lista">{"".join(f'<li class="rv" style="--i:{n}"><b>{n + 1:02d}</b>{e(q)}</li>' for n, q in enumerate(c["que"]))}</ul>
 </div></section>
-<section class="sec panel"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
+<section class="sec panel" id="como"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
   <ol class="pasos">{pasos}</ol></div></section>
 {bloque_faq(c["faq"] + S["faq"][3:7])}
 {bloque_presupuesto(c["nombre"].lower(), T)}
 <section class="sec"><div class="ancho"><div class="cab rv"><span class="etq">También hacemos</span><h2>Sigue <em>mirando</em></h2></div><div class="rej-cat">{"".join(carta(o, cats.index(o), "../") for o in otras[:4])}</div></div></section>"""
         datos = [migas([("SENVA Details", "personalizados/"), (c["nombre"], ruta)], base), ld_faq(c["faq"] + S["faq"][3:7])]
         datos += [ld_producto(p, T, base + "/" + ruta) for p in mios]
-        escribir(os.path.join(c["slug"], "index.html"),
-                 pagina(raiz="../../", ruta=ruta, titulo=c["titulo"], descripcion=c["descripcion"], cuerpo=cuerpo, datos=datos, **comunes))
+        escribir(os.path.join(c["ruta"], "index.html"),
+                 pagina(raiz="../../", ruta=ruta, titulo=c["titulo"], descripcion=c["descripcion"], cuerpo=cuerpo, datos=datos, actual=c, **comunes))
         rutas.append(ruta)
 
     # ---------- Diseñador ----------
     cuerpo = """<section class="sec dise"><div class="ancho">
-  <nav class="migas" aria-label="Estás en"><a href="../">SENVA Details</a> › <span>Diseñador</span></nav>
+  <nav class="migas" aria-label="Estás en"><span>SENVA Details</span> › <span>Diseñador</span></nav>
   <div class="cab"><span class="etq">Diseñador</span><h1>Diséñalo y <em>míralo</em> antes de pedirlo</h1>
   <p class="intro">Elige la pieza y el modelo, escribe tu texto, prueba las tipografías y los colores o sube tu logotipo. La vista previa es orientativa: antes de fabricar te enviamos la definitiva.</p></div>
   <p id="d-cargando" class="nota">Cargando el diseñador…</p>
@@ -366,6 +367,13 @@ def main():
         for campo, tope in (("titulo", 60), ("descripcion", 160)):
             if len(c[campo]) > tope:
                 print(f'  aviso: {c["slug"]} · {campo} tiene {len(c[campo])} caracteres (máx. {tope})')
+
+
+def redireccion(destino, titulo):
+    return (f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>{e(titulo)}</title>'
+            f'<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={destino}">'
+            f'<script>location.replace("{destino}" + location.search + location.hash)</script></head>'
+            f'<body><a href="{destino}">Continuar</a></body></html>')
 
 
 def escribir(rel, texto):

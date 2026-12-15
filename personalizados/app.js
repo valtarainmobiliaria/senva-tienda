@@ -190,3 +190,6 @@ function enviarPedido(texto) {
     location.href = "mailto:senvastudios@gmail.com?subject=" + encodeURIComponent("Presupuesto SENVA Details") + "&body=" + encodeURIComponent(texto);
   } else window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
 }
+/* pestañas: deja a la vista la de la página actual (móvil) */
+(() => { const a = document.querySelector('.pestanas a[aria-current]'), c = a && a.parentElement;
+  if (c && c.scrollWidth > c.clientWidth) c.scrollLeft = a.offsetLeft - (c.clientWidth - a.offsetWidth) / 2; })();
