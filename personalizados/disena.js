@@ -66,6 +66,14 @@
   const MANZANA = (() => { const p = []; for (let k = 0; k < 90; k++) { const t = 2 * Math.PI * k / 90, d = ((t + Math.PI) % (2 * Math.PI)) - Math.PI, db = t - Math.PI;
     const x = 56 * Math.sin(t), y = 50 * Math.cos(t) - 6 * Math.cos(2 * t) - 12 * Math.exp(-((d / .42) ** 2)) + 6 * Math.exp(-((db / .35) ** 2)); p.push([140 + x * 2.05, 196 - y * 2.05]); }
     return "M" + p.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L") + "z"; })();
+  // patrón tipo QR (ilustrativo): el definitivo se hace con el enlace que nos des
+  function qr(x, y, lado, c) {
+    const n = 25, m = lado / n; let o = `<g filter="url(#enc)" fill="${c}">`, sem = 7;
+    const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+    const fin = (i, j) => { for (const [a, b] of [[0, 0], [n - 7, 0], [0, n - 7]]) if (i >= a && i < a + 7 && j >= b && j < b + 7) { const u = i - a, v = j - b; return u === 0 || u === 6 || v === 0 || v === 6 || (u >= 2 && u <= 4 && v >= 2 && v <= 4); } return null; };
+    for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) { const f = fin(i, j), on = f === null ? rnd() < .48 : f; if (on) o += `<rect x="${(x + i * m).toFixed(1)}" y="${(y + j * m).toFixed(1)}" width="${(m + .3).toFixed(1)}" height="${(m + .3).toFixed(1)}"/>`; }
+    return o + "</g>";
+  }
   // texto en relieve (color de letra) o recortado (letra = pieza, con canto)
   function txt(i, x, y, s, mw, modo = "rel", extra = "", colorFijo) {
     if (i === 0 && logo && !modelo.logo) { const h = Math.max(s * 1.25, 40), w = Math.min(mw, h * 2.2); return hueco_logo(x - w / 2, y - h / 2, w, h); }
@@ -158,6 +166,22 @@
     medallero: () => ({ W: 460, H: 380, fondo: "#E6E1D7", svg: txt(0, 230, 76, 84, 380, "rec") + cuerpo(rect(20, 122, 420, 40, 4), cPieza) + txt(1, 230, 142, 13, 380)
       + [70, 150, 230, 310, 390].map((x, i) => { const c = [ORO, "#B9BCC0", TERRA, ORO, "#B9BCC0"][i], cin = [CINTA, TERRA, VERDE, CINTA, ORO][i], y = 300 + (i % 2) * 24;
         return `<path d="M${x - 10} 164L${x - 6} ${y - 34}M${x + 10} 164L${x + 6} ${y - 34}" stroke="${cin}" stroke-width="12"/>` + cuerpo(circ(x, y, 34), c); }).join("") }),
+
+    /* ---------- más piezas para empresas ---------- */
+    resenas: () => ({ W: 260, H: 400, svg: cuerpo(rect(15, 352, 230, 34, 4), GRAF) + cuerpo(rect(35, 14, 190, 342, 18), cPieza)
+      + hueco_logo(85, 36, 90, 66) + txt(0, 130, 128, 26, 170) + txt(1, 130, 160, 10, 170) + qr(68, 182, 124, cTexto) }),
+    puerta: () => ({ W: 460, H: 200, fondo: "#E2DED6", svg: cuerpo(rect(20, 40, 420, 120, 12), cPieza) + hueco_logo(44, 62, 82, 76)
+      + `<line x1="146" y1="60" x2="146" y2="140" stroke="${cTexto}" stroke-opacity=".35" stroke-width="2"/>` + txt(0, 290, 88, 40, 260) + txt(1, 290, 128, 12, 260) }),
+    chapa: () => ({ W: 440, H: 200, svg: cuerpo(rect(20, 40, 400, 120, 24), cPieza) + hueco_logo(42, 58, 90, 84)
+      + txt(0, 280, 88, 34, 250) + txt(1, 280, 130, 13, 250) }),
+    portamenu: () => ({ W: 300, H: 400, svg: `<g transform="rotate(-2 150 200)">${cuerpo(rect(60, 16, 180, 270, 2), "#F6F3EC")}<text x="150" y="58" font-family="'F-great-vibes'" font-size="26" fill="#9a8f80" text-anchor="middle">Carta</text>${[0, 1, 2, 3, 4, 5, 6].map(k => `<rect x="90" y="${88 + k * 24}" width="120" height="3" fill="#d9d2c6"/>`).join("")}</g>`
+      + cuerpo(rect(40, 270, 220, 100, 10), cPieza) + (logo || !lineas[0].texto ? hueco_logo(110, 284, 80, 56) + txt(0, 150, 354, 11, 180) : txt(0, 150, 320, 28, 190)) }),
+    carro: () => ({ W: 300, H: 320, svg: anilla(150, 40, 22) + cuerpo(circ(150, 84, 26), cPieza) + agujero(150, 80, 10) + cuerpo(circ(150, 196, 104), cPieza)
+      + `<circle cx="150" cy="196" r="94" fill="none" stroke="${oscuro(cPieza, .85)}" stroke-width="3"/>` + hueco_logo(92, 142, 116, 88) + txt(0, 150, 254, 14, 130) }),
+    cubilete: () => ({ W: 300, H: 380, svg: [["#26262A", 100, 40, -6], ["#B6694F", 150, 22, 3], ["#6F8BAE", 196, 34, 8], ["#CFA45A", 128, 52, -2]].map(([c, x, y, r]) => `<rect x="${x}" y="${y}" width="14" height="160" rx="7" fill="${c}" transform="rotate(${r} ${x} 200)"/>`).join("")
+      + cuerpo(rect(50, 130, 200, 230, 8), cPieza) + `<rect x="50" y="130" width="200" height="12" fill="#000" opacity=".08"/>` + hueco_logo(85, 180, 130, 110) + txt(0, 150, 320, 16, 170) }),
+    abierto: () => ({ W: 440, H: 300, fondo: "#E2E4E0", svg: `<path d="M70 150L220 40L370 150" fill="none" stroke="#C9B48F" stroke-width="3"/><circle cx="220" cy="40" r="5" fill="#999"/>`
+      + cuerpo(rect(40, 130, 360, 150, 26), cPieza) + agujero(70, 152, 7) + agujero(370, 152, 7) + txt(0, 220, 200, 64, 300) + txt(1, 220, 252, 14, 280) }),
   };
 
   async function dibujar() {
@@ -295,6 +319,7 @@
     lineas.forEach(x => { if (x.texto) l.push(`${x.etq}: ${x.texto} · tipografía ${nombreFuente(x.fuente)}`); });
     l.push(`Colores: pieza ${nombreColor(cPieza)}, texto ${nombreColor(cTexto)}`);
     if (logoOrig) l.push(`Logotipo: os lo envío por aquí`);
+    if (modelo.forma === "resenas") l.push(`Enlace del QR (Google, Instagram o carta): os lo envío por aquí`);
     const uds = $("#d-uds").value.trim(), fecha = $("#d-fecha").value.trim();
     if (uds) l.push(`Unidades: ${uds}`); if (fecha) l.push(`Lo necesito para: ${fecha}`);
     l.push(``, `Diseño: ${location.href}`);
