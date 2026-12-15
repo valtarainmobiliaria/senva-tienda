@@ -28,7 +28,8 @@
   /* ---------- dibujo ---------- */
   const brillo = `<linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
   <filter id="sombra" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="3" dy="7" stdDeviation="6" flood-color="#3b2a18" flood-opacity=".28"/></filter>
-  <filter id="rel" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx=".7" dy="1.1" stdDeviation=".5" flood-color="#000" flood-opacity=".38"/></filter>`;
+  <filter id="rel" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx=".7" dy="1.1" stdDeviation=".5" flood-color="#000" flood-opacity=".38"/></filter>
+  <filter id="enc" x="-15%" y="-15%" width="130%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius=".8" result="d"/><feFlood flood-color="#1a1410" flood-opacity=".45"/><feComposite in2="d" operator="in" result="junta"/><feDropShadow in="SourceGraphic" dx=".7" dy="1.1" stdDeviation=".5" flood-color="#000" flood-opacity=".38" result="letra"/><feMerge><feMergeNode in="junta"/><feMergeNode in="letra"/></feMerge></filter>`;
   const oscuro = (h, k = .72) => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.substr(i, 2), 16) * k).toString(16).padStart(2, "0")).join("");
 
   // cuerpo de la pieza: forma con sombra, brillo y canto
@@ -38,6 +39,25 @@
   const agujero = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${FONDO}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>`;
   const anilla = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#9EA2A6" stroke-width="3.2"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1" transform="translate(-.8 -.8)"/>`;
   const corazon = (cx, cy, s) => { const p = []; for (let i = 0; i <= 60; i++) { const t = Math.PI * 2 * i / 60; p.push([cx + 16 * Math.sin(t) ** 3 * s / 34, cy - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * s / 34]); } return "M" + p.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L") + "z"; };
+  const VERDE = "#8FA287", ROSA = "#E2B2A8", TERRA = "#B6694F", ORO = "#CFA45A";
+  const hojaSvg = (x, y, ang, l, c = VERDE) => `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${l / 2}" ry="${(l * .2).toFixed(1)}" fill="${c}" transform="rotate(${(ang * 180 / Math.PI).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`;
+  function laurel(cx, cy, r) {
+    let o = `<g filter="url(#enc)">`;
+    for (const s of [1, -1]) {
+      let d = "";
+      for (let k = 0; k <= 30; k++) { const a = (258 - 138 * k / 30) * Math.PI / 180; d += (k ? "L" : "M") + (cx + s * r * Math.cos(a)).toFixed(1) + " " + (cy - r * Math.sin(a)).toFixed(1); }
+      o += `<path d="${d}" fill="none" stroke="${VERDE}" stroke-width="1.6"/>`;
+      for (let k = 1; k <= 9; k++) { const a = (258 - 138 * k / 9.5) * Math.PI / 180;
+        for (const l of [1, -1]) { const rr = r + l * 5, x = cx + s * rr * Math.cos(a), y = cy - rr * Math.sin(a);
+          const tx = s * Math.sin(a), ty = Math.cos(a), dx = s * Math.cos(a), dy = -Math.sin(a), vx = tx + l * .6 * dx, vy = ty + l * .6 * dy;
+          o += hojaSvg(x + vx * 4, y + vy * 4, Math.atan2(vy, vx), 13); } }
+    }
+    return o + "</g>";
+  }
+  const ramita = (cx, y) => `<g filter="url(#enc)"><path d="M${cx - 34} ${y}H${cx + 34}" stroke="${VERDE}" stroke-width="1.6"/>` + [-20, 0, 20].map(x => hojaSvg(cx + x - 5, y - 4, -.5, 12) + hojaSvg(cx + x + 5, y - 4, -2.64, 12)).join("") + "</g>";
+  const florSvg = (x, y, r, c) => `<g>${[0, 1, 2, 3, 4].map(k => { const a = k * 1.2566 + .3; return `<circle cx="${(x + r * .62 * Math.cos(a)).toFixed(1)}" cy="${(y + r * .62 * Math.sin(a)).toFixed(1)}" r="${(r * .55).toFixed(1)}" fill="${c}"/>`; }).join("")}<circle cx="${x}" cy="${y}" r="${r * .32}" fill="${ORO}"/></g>`;
+  const ramo = (x, y, s) => `<g filter="url(#enc)">` + hojaSvg(x + 14 * s, y + 12, .6 * s, 16) + hojaSvg(x - 4 * s, y + 22, 1.4, 15) + hojaSvg(x + 22 * s, y - 6, -.3 * s, 14)
+    + florSvg(x, y, 14, ROSA) + florSvg(x + 26 * s, y + 10, 10, TERRA) + florSvg(x - 6 * s, y + 30, 9, ROSA) + "</g>";
   const arco = (x, y, w, h) => `M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}z`;
 
   // texto en relieve (color de letra) o recortado (letra = pieza, con canto)
@@ -46,10 +66,10 @@
     const col = modo === "rec" ? cPieza : cTexto, fam = `F-${L.fuente}`;
     const base = `x="${x}" y="${y}" font-family="'${fam}'" font-size="${s}" text-anchor="middle" dominant-baseline="central" data-mw="${mw}" data-s="${s}" ${extra}`;
     if (modo === "rec" || modo === "rec2") return `<g class="ajusta" filter="url(#sombra)"><text ${base} fill="${oscuro(col)}" transform="translate(2.2 3)">${esc(L.texto)}</text><text ${base} fill="${col}">${esc(L.texto)}</text><text ${base} fill="url(#gb)">${esc(L.texto)}</text></g>`;
-    return `<g class="ajusta" filter="url(#rel)"><text ${base} fill="${col}">${esc(L.texto)}</text></g>`;
+    return `<g class="ajusta" filter="url(#enc)"><text ${base} fill="${col}">${esc(L.texto)}</text></g>`;
   }
   function hueco_logo(x, y, w, h) {
-    if (logo) return `<image href="${logo}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" filter="url(#rel)"/>`;
+    if (logo) return `<image href="${logo}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" filter="url(#enc)"/>`;
     return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="${cTexto}" stroke-width="2" stroke-dasharray="6 5" opacity=".8"/><text x="${x + w / 2}" y="${y + h / 2}" font-family="Lato,sans-serif" font-weight="700" font-size="${Math.min(16, h / 3)}" fill="${cTexto}" text-anchor="middle" dominant-baseline="central">TU LOGO</text>`;
   }
   const quiereLogo = () => modelo.logo && (logo || !lineas[0] || !lineas[0].def);
@@ -60,6 +80,12 @@
     etiqueta: () => ({ W: 360, H: 160, svg: cuerpo("M20 35H270L320 80L270 125H20z", cPieza) + agujero(282, 80, 10) + txt(0, 145, 80, 50, 230) }),
     arco: () => ({ W: 260, H: 360, svg: cuerpo(rect(20, 318, 220, 26, 4), cTexto) + cuerpo(arco(35, 20, 190, 300), cPieza) + txt(0, 130, 120, 36, 160) + txt(1, 130, 228, 120, 160) }),
     "rect-v": () => ({ W: 260, H: 360, svg: cuerpo(rect(20, 318, 220, 26, 4), cTexto) + cuerpo(rect(40, 20, 180, 300, 4), cPieza) + txt(0, 130, 88, 34, 160) + txt(1, 130, 210, 110, 160) }),
+    "arco-ramas": () => ({ W: 260, H: 360, svg: cuerpo(rect(20, 318, 220, 26, 4), cTexto) + cuerpo(arco(35, 20, 190, 300), cPieza)
+      + `<path d="${arco(47, 32, 166, 276)}" fill="none" stroke="${cTexto}" stroke-width="2.6" filter="url(#enc)"/>` + laurel(130, 214, 64) + txt(0, 130, 118, 30, 150) + txt(1, 130, 214, 96, 100) }),
+    doble: () => ({ W: 280, H: 380, svg: cuerpo(rect(15, 338, 250, 28, 4), cTexto) + cuerpo(arco(25, 12, 230, 330), cPieza === HEX.salvia ? HEX.blanco : HEX.salvia)
+      + cuerpo(arco(48, 62, 184, 280), cPieza) + txt(0, 140, 140, 30, 150) + txt(1, 140, 238, 110, 130) + ramita(140, 324) }),
+    flores: () => ({ W: 260, H: 360, svg: cuerpo(rect(20, 318, 220, 26, 4), cTexto) + cuerpo(rect(32, 18, 196, 302, 18), cPieza)
+      + ramo(64, 56, 1) + ramo(196, 282, -1) + txt(0, 130, 160, 46, 160) + txt(1, 130, 214, 15, 140) }),
     numero: () => ({ W: 260, H: 330, svg: txt(0, 130, 160, 250, 230, "rec") + cuerpo(rect(45, 262, 170, 40, 5), cPieza) + `<text x="130" y="282" font-family="'F-great-vibes'" font-size="20" fill="${cTexto}" text-anchor="middle" dominant-baseline="central" filter="url(#rel)">Mesa</text>` }),
     barra: () => ({ W: 380, H: 280, svg: cuerpo(rect(105, 165, 9, 110), cPieza) + cuerpo(rect(266, 165, 9, 110), cPieza) + txt(0, 190, 98, 70, 340, "rec") + cuerpo(rect(40, 136, 300, 30, 3), cPieza) + txt(1, 190, 151, 17, 260) }),
     libre: () => ({ W: 380, H: 270, svg: cuerpo(rect(115, 128, 9, 140), cPieza) + cuerpo(rect(258, 128, 9, 140), cPieza) + txt(0, 190, 100, 84, 340, "rec") }),
@@ -168,6 +194,8 @@
     if (m.colores) { cPieza = HEX[m.colores[0]] || cPieza; cTexto = HEX[m.colores[1]] || cTexto; pintarColores(); }
     $("#d-logo").hidden = !m.logo;
     $("#d-foto").src = RAIZ + m.imagen;
+    const pr = m.precio || prod.precio;
+    $("#d-precio").textContent = (prod.porUnidad ? "Desde " : "") + pr.toFixed(2).replace(".", ",") + " €" + (prod.porUnidad ? " / ud" : "") + (prod.minimo ? ` · mínimo ${prod.minimo} uds` : "");
     pintarLineas(); elegirLinea(0, false); dibujar(); guardarUrl();
   }
   function elegirProducto(ref, mid) {
@@ -213,7 +241,7 @@
     const l = [`Hola, quiero un presupuesto de SENVA Details.`, ``, `Pieza: ${prod.nombre} (${modelo.nombre})`];
     lineas.forEach(x => { if (x.texto) l.push(`${x.etq}: ${x.texto} · tipografía ${nombreFuente(x.fuente)}`); });
     l.push(`Colores: pieza ${nombreColor(cPieza)}, texto ${nombreColor(cTexto)}`);
-    if (logoOrig) l.push(`Logotipo: os lo adjunto`);
+    if (logoOrig) l.push(`Logotipo: os lo envío por aquí`);
     const uds = $("#d-uds").value.trim(), fecha = $("#d-fecha").value.trim();
     if (uds) l.push(`Unidades: ${uds}`); if (fecha) l.push(`Lo necesito para: ${fecha}`);
     l.push(``, `Diseño: ${location.href}`);

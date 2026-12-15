@@ -7,7 +7,7 @@
   "intro": "Objetos escultóricos impresos en 3D. Piezas de autor y objetos útiles para el día a día, fabricados por encargo en Valladolid.",
   "lugar": "Valladolid, España",
   "heroImagen": "img/portada.jpg",
-  "whatsapp": "34600000000",
+  "whatsapp": "34680306031",
   "email": "senvastudios@gmail.com",
   "envio": 4.5,
   "envioGratisDesde": 60,
@@ -1116,7 +1116,7 @@
    "seccion": "detalles-de-boda-personalizados",
    "precio": 2.5,
    "porUnidad": true,
-   "descripcion": "El nombre de cada invitado para colocar sobre el plato o la servilleta. Después se lo llevan de recuerdo.",
+   "descripcion": "El nombre de cada invitado para colocar sobre el plato o la servilleta, y después se lo llevan de recuerdo. En la placa y en la etiqueta, el nombre va calado y las letras, en otro color, se encajan con un ligero relieve.",
    "medidas": "Unos 70 × 20 mm según el nombre",
    "colores": [
     "Oro",
@@ -1197,15 +1197,90 @@
    "seccion": "detalles-de-boda-personalizados",
    "precio": 6.0,
    "porUnidad": true,
-   "descripcion": "Con «Mesa» y el número en relieve, o con el nombre de la mesa en lugar del número. Sobre peana a juego.",
+   "descripcion": "Seis modelos, de los más sencillos a los de corona de olivo, doble arco o flores. Con «Mesa» y el número, o con el nombre de la mesa. Letras encastradas en relieve y peana a juego.",
    "medidas": "110 × 160 mm aprox.",
    "colores": [
     "Blanco y salvia",
     "Blanco y oro",
     "Crema y terracota"
    ],
-   "imagen": "personalizados/img/mesa.webp",
+   "imagen": "personalizados/img/mesa-ramas.webp",
    "modelos": [
+    {
+     "id": "ramas",
+     "nombre": "Arco con corona de olivo",
+     "imagen": "personalizados/img/mesa-ramas.webp",
+     "forma": "arco-ramas",
+     "precio": 8.0,
+     "colores": [
+      "blanco",
+      "oro"
+     ],
+     "lineas": [
+      {
+       "etq": "Encabezado",
+       "def": "Mesa",
+       "fuente": "great-vibes",
+       "max": 10
+      },
+      {
+       "etq": "Número o nombre",
+       "def": "5",
+       "fuente": "cormorant-garamond",
+       "max": 8
+      }
+     ]
+    },
+    {
+     "id": "doble",
+     "nombre": "Doble arco",
+     "imagen": "personalizados/img/mesa-doble.webp",
+     "forma": "doble",
+     "precio": 9.0,
+     "colores": [
+      "blanco",
+      "oro"
+     ],
+     "lineas": [
+      {
+       "etq": "Encabezado",
+       "def": "Mesa",
+       "fuente": "great-vibes",
+       "max": 10
+      },
+      {
+       "etq": "Número o nombre",
+       "def": "3",
+       "fuente": "playfair-display",
+       "max": 8
+      }
+     ]
+    },
+    {
+     "id": "flores",
+     "nombre": "Con flores",
+     "imagen": "personalizados/img/mesa-flores.webp",
+     "forma": "flores",
+     "precio": 8.0,
+     "colores": [
+      "crema",
+      "terracota"
+     ],
+     "lineas": [
+      {
+       "etq": "Nombre de la mesa",
+       "def": "Lavanda",
+       "fuente": "great-vibes",
+       "max": 12
+      },
+      {
+       "etq": "Número",
+       "def": "MESA 4",
+       "fuente": "montserrat",
+       "max": 12
+      }
+     ]
+    },
     {
      "id": "arco",
      "nombre": "En arco",
@@ -1374,7 +1449,7 @@
    "seccion": "detalles-de-boda-personalizados",
    "precio": 2.5,
    "porUnidad": true,
-   "descripcion": "Llavero con vuestras iniciales y la fecha en relieve y anilla de acero. Un detalle útil que los invitados sí usan.",
+   "descripcion": "Llavero con vuestras iniciales y la fecha en relieve y anilla de acero. Un detalle útil que los invitados sí usan. Letras encastradas: el texto va calado en la pieza y las letras, en otro color, se encajan con un ligero relieve.",
    "medidas": "44 a 54 mm según el modelo",
    "colores": [
     "Blanco",
@@ -1469,7 +1544,7 @@
    "seccion": "detalles-de-boda-personalizados",
    "precio": 59.0,
    "porUnidad": false,
-   "descripcion": "Placa de bienvenida con vuestros nombres y la fecha en relieve, para el atril o la mesa de entrada.",
+   "descripcion": "Placa de bienvenida con vuestros nombres y la fecha en relieve, para el atril o la mesa de entrada. Letras encastradas: el texto va calado en la pieza y las letras, en otro color, se encajan con un ligero relieve.",
    "medidas": "300 × 210 mm o 200 × 280 mm",
    "colores": [
     "Blanco y salvia",
@@ -1561,7 +1636,7 @@
    "seccion": "detalles-de-boda-personalizados",
    "precio": 25.0,
    "porUnidad": false,
-   "descripcion": "Caja redonda con cojín y hueco para las dos alianzas. En la tapa, vuestras iniciales y la fecha.",
+   "descripcion": "Caja redonda con cojín y hueco para las dos alianzas. En la tapa, vuestras iniciales y la fecha. Letras encastradas: el texto va calado en la pieza y las letras, en otro color, se encajan con un ligero relieve.",
    "medidas": "Ø 80 mm",
    "colores": [
     "Blanco y oro",
@@ -1608,7 +1683,7 @@
    ],
    "precio": 4.5,
    "porUnidad": true,
-   "descripcion": "Posavasos de 100 mm con vuestras iniciales y la fecha, o con el logotipo de tu empresa. Para regalar a los invitados o en juegos para la oficina.",
+   "descripcion": "Posavasos de 100 mm con vuestras iniciales y la fecha, o con el logotipo de tu empresa. Para regalar a los invitados o en juegos para la oficina. Encastrado: el texto o el logotipo va calado en la pieza y se encaja impreso en otro color, con un ligero relieve.",
    "medidas": "Ø 100 mm",
    "colores": [
     "Arena",
@@ -1656,7 +1731,7 @@
    "seccion": "regalos-de-empresa-personalizados",
    "precio": 4.5,
    "porUnidad": true,
-   "descripcion": "Llavero con «Bienvenidos a casa» y el logotipo de tu inmobiliaria o promotora. El detalle que el cliente guarda cuando recoge las llaves.",
+   "descripcion": "Llavero con «Bienvenidos a casa» y el logotipo de tu inmobiliaria o promotora. El detalle que el cliente guarda cuando recoge las llaves. Encastrado: el texto o el logotipo va calado en la pieza y se encaja impreso en otro color, con un ligero relieve.",
    "medidas": "46 × 58 mm o 85 × 40 mm",
    "colores": [
     "Rosa",
@@ -1724,7 +1799,7 @@
    "seccion": "regalos-de-empresa-personalizados",
    "precio": 3.9,
    "porUnidad": true,
-   "descripcion": "Llavero con el logotipo de tu empresa en relieve y anilla de acero. Para clientes, ferias, plantilla o eventos.",
+   "descripcion": "Llavero con el logotipo de tu empresa en relieve y anilla de acero. Para clientes, ferias, plantilla o eventos. Encastrado: el texto o el logotipo va calado en la pieza y se encaja impreso en otro color, con un ligero relieve.",
    "medidas": "44 mm o 54 × 34 mm",
    "colores": [
     "Blanco",
@@ -1785,7 +1860,7 @@
    "seccion": "regalos-de-empresa-personalizados",
    "precio": 9.0,
    "porUnidad": true,
-   "descripcion": "Soporte para el móvil con el logotipo en el frontal. El regalo de empresa que se queda en la mesa todo el año.",
+   "descripcion": "Soporte para el móvil con el logotipo en el frontal. El regalo de empresa que se queda en la mesa todo el año. Encastrado: el texto o el logotipo va calado en la pieza y se encaja impreso en otro color, con un ligero relieve.",
    "medidas": "76 × 80 × 120 mm",
    "colores": [
     "Blanco",
@@ -1826,7 +1901,7 @@
    "seccion": "regalos-de-empresa-personalizados",
    "precio": 12.0,
    "porUnidad": true,
-   "descripcion": "Soporte para tarjetas de visita con tu logotipo en el frontal. Para el mostrador, la recepción o cada mesa de la oficina.",
+   "descripcion": "Soporte para tarjetas de visita con tu logotipo en el frontal. Para el mostrador, la recepción o cada mesa de la oficina. Encastrado: el texto o el logotipo va calado en la pieza y se encaja impreso en otro color, con un ligero relieve.",
    "medidas": "96 × 40 × 24 mm",
    "colores": [
     "Negro y oro",

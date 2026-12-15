@@ -79,7 +79,7 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
 <div class="progreso" aria-hidden="true"></div><div class="foco" aria-hidden="true"></div><div class="grano" aria-hidden="true"></div>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="top" id="top"><div class="barra">
-  <a class="logo" href="{p}" aria-label="{e(S["nombre"])}, inicio"><img src="{raiz}img/logo-claro.png" alt="SENVA" width="900" height="277"><span>Details</span></a>
+  <a class="logo" href="{p}" aria-label="{e(S["nombre"])}, inicio"><img src="{raiz}img/logo.png" alt="SENVA" width="900" height="277"><span>Details</span></a>
   <nav aria-label="Principal"><a href="{p}#catalogo">Catálogo</a><a href="{p}disena/">Diseñador</a><a href="{p}#como">Cómo pedir</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
 </div></header>
 <main id="contenido">
@@ -139,8 +139,8 @@ def bloque_presupuesto(tema, T):
     <div class="par"><label>Unidades<input name="uds" inputmode="numeric" placeholder="Por ejemplo, 15"></label>
     <label>Lo necesitas para<input name="fecha" placeholder="Fecha o «sin prisa»"></label></div>
     <label>Qué necesitas<textarea name="idea" rows="4" required placeholder="Para quién es, qué texto lleva, colores…"></textarea></label>
-    <button class="btn">Pedir presupuesto</button>
-    <p class="nota">Se abre tu correo con el mensaje ya escrito.</p>
+    <button class="btn">Pedir presupuesto por WhatsApp</button>
+    <p class="nota">Se abre WhatsApp con tu mensaje ya escrito.</p>
   </form>
 </div></section>"""
 
@@ -317,8 +317,8 @@ def main():
     <div class="d-vista"><div class="d-lienzo"><svg id="lienzo" role="img" aria-label="Vista previa de tu pieza"></svg></div>
       <p class="d-datos"><strong id="d-precio"></strong> <span id="d-medidas"></span></p>
       <div class="d-pedido"><label>Unidades<input id="d-uds" inputmode="numeric" placeholder="Por ejemplo, 120"></label><label>Lo necesitas para<input id="d-fecha" placeholder="Fecha del evento"></label></div>
-      <p class="d-botones"><button type="button" class="btn" id="d-pedir">Pedir presupuesto</button><button type="button" class="btn linea" id="d-descargar">Descargar vista previa</button></p>
-      <p class="nota">Si subes tu logotipo, descarga la vista previa y envíanosla junto con el archivo original al contestar el mensaje.</p>
+      <p class="d-botones"><button type="button" class="btn" id="d-pedir">Pedir presupuesto por WhatsApp</button><button type="button" class="btn linea" id="d-descargar">Descargar vista previa</button></p>
+      <p class="nota">Si subes tu logotipo, descarga la vista previa y envíanosla por WhatsApp junto con el archivo original.</p>
       <figure class="d-foto"><img id="d-foto" alt="Imagen orientativa del modelo" width="900" height="900"><figcaption>Así queda el modelo (imagen orientativa)</figcaption></figure>
     </div>
     <div class="d-panel">
