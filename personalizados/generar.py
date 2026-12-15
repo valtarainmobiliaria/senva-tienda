@@ -104,11 +104,11 @@ TONOS = [("Arcilla", "#B16A50", ""), ("Cobalto", "#3D63E0", ""), ("Mantequilla",
          ("Oliva", "#8E9670", ""), ("Vino", "#9A3D58", ""), ("Cal", "#F2EFE8", "")]
 
 
-def heroe(*, etiqueta, h1, entrada, ejemplos, migas_html="", extra=""):
+def heroe(*, etiqueta, h1, entrada, ejemplos, migas_html="", extra="", fuente="great-vibes"):
     tonos = "".join(f'<button type="button" data-c="{c}" style="--c:{c}" aria-label="{n}" aria-pressed="{str(i == 0).lower()}"></button>'
                     for i, (n, c, s2) in enumerate(TONOS))
     return f"""<section class="hero"><div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="probador" id="probador" data-ejemplos='{e(json.dumps(ejemplos, ensure_ascii=False))}'>
+  <div class="probador" id="probador" data-fuente="{fuente}" data-ejemplos='{e(json.dumps(ejemplos, ensure_ascii=False))}'>
     <canvas aria-hidden="true"></canvas>
     <div class="palabra" aria-live="polite"></div>
     <div class="mandos"><span class="vivo"><i></i>Imprimiendo en directo</span>
@@ -296,6 +296,7 @@ def main():
         otras = [o for o in cats if o["grupo"] == c["grupo"] and o is not c] + [o for o in cats if o["grupo"] != c["grupo"]]
         cuerpo = f"""{heroe(etiqueta=c["grupo"], h1=c["h1"], entrada=c["entrada"], ejemplos=c.get("ejemplos") or ["Álex", "Lucía", "Equipo 7", "Marta & Dani"],
                   migas_html=f'<nav class="migas" aria-label="Estás en"><span>SENVA Details</span> › <span>{e(c["nombre"])}</span></nav>',
+                  fuente="great-vibes" if c["grupo"] == "Celebraciones" or c["ruta"] == "regalos" else "playfair-display",
                   extra=' <a class="btn linea" href="#tienda">Ver piezas y precios</a>' if mios else "")}
 {cinta(cats, "../", c)}
 {tienda}

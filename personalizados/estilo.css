@@ -342,3 +342,5 @@ html{scroll-padding-top:140px}
   .probador{margin-top:120px}
   .hero{padding-top:0}
 }
+/* nombre de la portada: tipografía fina, relieve suave (15-12) */
+.palabra{font-family:F3D,Georgia,serif;font-weight:400;letter-spacing:0;text-shadow:0 .015em 0 color-mix(in srgb,var(--tono) 70%,#000),0 .08em .3em rgba(90,65,40,.18)}

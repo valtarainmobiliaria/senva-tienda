@@ -55,6 +55,8 @@
     const palabra = pr.querySelector(".palabra"), campo = pr.querySelector("input"), lienzo = pr.querySelector("canvas");
     const ejemplos = JSON.parse(pr.dataset.ejemplos);
     let i = 0, escribiendo = false, escena = null, color = "#B16A50";
+    const tipo = pr.dataset.fuente || "great-vibes";
+    try { const ff = new FontFace("F3D", `url(${RAIZ}personalizados/fuentes/${tipo}.woff2) format("woff2")`); ff.load().then(x => { document.fonts.add(x); palabra.style.fontFamily = "F3D"; }).catch(() => {}); } catch (e) {}
     const plano = txt => { palabra.textContent = txt; palabra.style.setProperty("--largo", Math.max(txt.length, 4)); };
     const pintar = txt => { plano(txt); if (escena) escena.nombre(txt); };
     const siguiente = () => { if (escribiendo) return; i = (i + 1) % ejemplos.length; pintar(ejemplos[i]); };
@@ -74,7 +76,7 @@
     const hayGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch (e) { return false; } })();
     if (hayGL && !quieto) {
       const cargar = src => new Promise((ok, mal) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = mal; document.head.append(s); });
-      const arrancar = () => cargar(RAIZ + "vendor/three.min.js").then(() => fetch(RAIZ + "personalizados/letra3d.json")).then(r => r.json()).then(letra => {
+      const arrancar = () => cargar(RAIZ + "vendor/three.min.js").then(() => fetch(RAIZ + "personalizados/letra3d-" + tipo + ".json")).then(r => r.json()).then(letra => {
         escena = montar(lienzo, letra, color, siguiente);
         clearInterval(reloj); pr.classList.add("en3d"); escena.nombre(palabra.textContent);
       }).catch(() => {});
@@ -106,10 +108,10 @@
     const DUR = 2.3, PAUSA = 2.6;
     function nombre(txt) {
       if (malla) { grupo.remove(malla); malla.geometry.dispose(); }
-      const g = new T.TextGeometry(txt || " ", {font: fuente, size: 1, height: .34, curveSegments: 5, bevelEnabled: true, bevelThickness: .03, bevelSize: .022, bevelSegments: 2});
+      const g = new T.TextGeometry(txt || " ", {font: fuente, size: 1, height: .2, curveSegments: 8, bevelEnabled: true, bevelThickness: .018, bevelSize: .01, bevelSegments: 3});
       g.computeBoundingBox(); const b = g.boundingBox;
       const esc0 = Math.min(7.4 / Math.max(b.max.x - b.min.x, .1), 2.6);
-      g.translate(-(b.max.x + b.min.x) / 2, -b.min.y, -.17); g.scale(esc0, esc0, esc0);
+      g.translate(-(b.max.x + b.min.x) / 2, -b.min.y, -.1); g.scale(esc0, esc0, esc0);
       g.computeBoundingBox(); alto = g.boundingBox.max.y; ancho = g.boundingBox.max.x - g.boundingBox.min.x;
       malla = new T.Mesh(g, mat); grupo.add(malla);
       capa.scale.set(ancho + .5, 1.3, 1);
