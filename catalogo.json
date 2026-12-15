@@ -1113,7 +1113,11 @@
    "sub": "Nombre de cada invitado",
    "categoria": "SENVA Details",
    "linea": "Personalizados",
-   "seccion": "detalles-de-boda-personalizados",
+   "seccion": [
+    "detalles-de-boda-personalizados",
+    "detalles-de-comunion-personalizados",
+    "detalles-de-bautizo-y-nacimiento"
+   ],
    "precio": 2.5,
    "porUnidad": true,
    "descripcion": "El nombre de cada invitado para colocar sobre el plato o la servilleta, y después se lo llevan de recuerdo. En la placa y en la etiqueta, el nombre va calado y las letras, en otro color, se encajan con un ligero relieve.",
@@ -1446,7 +1450,13 @@
    "sub": "Detalle para los invitados",
    "categoria": "SENVA Details",
    "linea": "Personalizados",
-   "seccion": "detalles-de-boda-personalizados",
+   "seccion": [
+    "detalles-de-boda-personalizados",
+    "detalles-de-comunion-personalizados",
+    "detalles-de-bautizo-y-nacimiento",
+    "regalos-para-profesores-y-fin-de-curso",
+    "regalos-personalizados-con-nombre"
+   ],
    "precio": 2.5,
    "porUnidad": true,
    "descripcion": "Llavero con vuestras iniciales y la fecha en relieve y anilla de acero. Un detalle útil que los invitados sí usan. Letras encastradas: el texto va calado en la pieza y las letras, en otro color, se encajan con un ligero relieve.",
@@ -1679,7 +1689,8 @@
    "linea": "Personalizados",
    "seccion": [
     "detalles-de-boda-personalizados",
-    "regalos-de-empresa-personalizados"
+    "regalos-de-empresa-personalizados",
+    "regalos-personalizados-con-nombre"
    ],
    "precio": 4.5,
    "porUnidad": true,
@@ -1796,7 +1807,10 @@
    "sub": "Regalo de empresa y de eventos",
    "categoria": "SENVA Details",
    "linea": "Personalizados",
-   "seccion": "regalos-de-empresa-personalizados",
+   "seccion": [
+    "regalos-de-empresa-personalizados",
+    "regalos-para-equipos-y-clubes"
+   ],
    "precio": 3.9,
    "porUnidad": true,
    "descripcion": "Llavero con el logotipo de tu empresa en relieve y anilla de acero. Para clientes, ferias, plantilla o eventos. Encastrado: el texto o el logotipo va calado en la pieza y se encaja impreso en otro color, con un ligero relieve.",
@@ -1967,6 +1981,762 @@
    ],
    "colorPieza": "negro",
    "colorTexto": "blanco",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-TROFEO",
+   "nombre": "Trofeo personalizado",
+   "sub": "Para torneos, ligas y carreras",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "trofeos-personalizados",
+    "regalos-para-equipos-y-clubes",
+    "regalos-para-profesores-y-fin-de-curso"
+   ],
+   "precio": 16.0,
+   "descripcion": "Tres modelos: estrella sobre peana, copa con el escudo de vuestro club o placa con corona de laurel. Con el puesto, el nombre del torneo y la fecha. Letras encastradas: el texto va calado en la pieza y las letras, impresas en otro color, encajan con un ligero relieve.",
+   "medidas": "De 150 a 200 mm de alto",
+   "colores": [
+    "Oro y grafito",
+    "Plata y grafito",
+    "Blanco y oro",
+    "Colores del club"
+   ],
+   "imagen": "personalizados/img/trofeo-estrella.webp",
+   "modelos": [
+    {
+     "id": "estrella",
+     "nombre": "Estrella",
+     "imagen": "personalizados/img/trofeo-estrella.webp",
+     "forma": "trofeo-estrella",
+     "lineas": [
+      {
+       "etq": "En la estrella",
+       "def": "1",
+       "fuente": "playfair-display",
+       "max": 3
+      },
+      {
+       "etq": "Peana",
+       "def": "CAMPEÓN",
+       "fuente": "montserrat",
+       "max": 14
+      },
+      {
+       "etq": "Torneo y fecha",
+       "def": "TORNEO DE PRIMAVERA 2027",
+       "fuente": "montserrat",
+       "max": 28
+      }
+     ],
+     "precio": 18.0,
+     "colores": [
+      "oro",
+      "blanco"
+     ]
+    },
+    {
+     "id": "copa",
+     "nombre": "Copa con escudo",
+     "imagen": "personalizados/img/trofeo-copa.webp",
+     "forma": "copa",
+     "lineas": [
+      {
+       "etq": "Peana",
+       "def": "LIGA 26/27",
+       "fuente": "montserrat",
+       "max": 16
+      }
+     ],
+     "precio": 22.0,
+     "logo": true,
+     "colores": [
+      "oro",
+      "blanco"
+     ]
+    },
+    {
+     "id": "laurel",
+     "nombre": "Placa con laurel",
+     "imagen": "personalizados/img/trofeo-laurel.webp",
+     "forma": "trofeo-laurel",
+     "lineas": [
+      {
+       "etq": "Encabezado",
+       "def": "Campeón",
+       "fuente": "great-vibes",
+       "max": 12
+      },
+      {
+       "etq": "Puesto",
+       "def": "1",
+       "fuente": "playfair-display",
+       "max": 3
+      },
+      {
+       "etq": "Peana",
+       "def": "CARRERA POPULAR 2027",
+       "fuente": "montserrat",
+       "max": 28
+      }
+     ],
+     "precio": 16.0,
+     "colores": [
+      "blanco",
+      "oro"
+     ]
+    }
+   ],
+   "colorPieza": "oro",
+   "colorTexto": "blanco",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-MEDALLA",
+   "nombre": "Medalla con nombre",
+   "sub": "Una para cada participante",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "trofeos-personalizados",
+    "regalos-para-equipos-y-clubes",
+    "regalos-para-profesores-y-fin-de-curso"
+   ],
+   "precio": 3.5,
+   "descripcion": "Medalla de 60 mm con el nombre de cada participante y el evento, con cinta del color que elijáis. Oro, plata o bronce para el podio y medalla de participación para todos. Letras encastradas: el texto va calado en la pieza y las letras, impresas en otro color, encajan con un ligero relieve.",
+   "medidas": "60 mm de diámetro",
+   "colores": [
+    "Oro",
+    "Plata",
+    "Bronce (terracota)",
+    "Cinta a elegir"
+   ],
+   "imagen": "personalizados/img/medalla.webp",
+   "modelos": [
+    {
+     "id": "redonda",
+     "nombre": "Redonda con filete",
+     "imagen": "personalizados/img/medalla.webp",
+     "forma": "medalla",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "Lucía",
+       "fuente": "great-vibes",
+       "max": 12
+      },
+      {
+       "etq": "Evento",
+       "def": "CARRERA 2027",
+       "fuente": "montserrat",
+       "max": 18
+      }
+     ],
+     "logo": true
+    }
+   ],
+   "colorPieza": "oro",
+   "colorTexto": "blanco",
+   "presupuesto": true,
+   "imagenOrientativa": true,
+   "porUnidad": true,
+   "minimo": 10
+  },
+  {
+   "ref": "SD-LLAVERO-EQUIPO",
+   "nombre": "Llavero de equipo",
+   "sub": "Con nombre y dorsal, o con el escudo",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "regalos-para-equipos-y-clubes",
+    "regalos-personalizados-con-nombre"
+   ],
+   "precio": 3.9,
+   "descripcion": "Llavero en forma de camiseta con el nombre y el dorsal de cada jugador, o en forma de escudo con el escudo de vuestro club. Para toda la plantilla, campus y torneos. Letras encastradas: el texto va calado en la pieza y las letras, impresas en otro color, encajan con un ligero relieve.",
+   "medidas": "60 × 55 mm aprox.",
+   "colores": [
+    "Colores del club",
+    "Blanco",
+    "Azul",
+    "Terracota",
+    "Grafito"
+   ],
+   "imagen": "personalizados/img/llavero-camiseta.webp",
+   "modelos": [
+    {
+     "id": "camiseta",
+     "nombre": "Camiseta con dorsal",
+     "imagen": "personalizados/img/llavero-camiseta.webp",
+     "forma": "camiseta",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "LUCAS",
+       "fuente": "archivo-black",
+       "max": 10
+      },
+      {
+       "etq": "Dorsal",
+       "def": "10",
+       "fuente": "archivo-black",
+       "max": 2
+      }
+     ],
+     "colores": [
+      "azul",
+      "blanco"
+     ]
+    },
+    {
+     "id": "escudo",
+     "nombre": "Escudo del club",
+     "imagen": "personalizados/img/llavero-escudo.webp",
+     "forma": "escudo",
+     "lineas": [
+      {
+       "etq": "Texto (opcional)",
+       "def": "",
+       "fuente": "montserrat",
+       "max": 12
+      }
+     ],
+     "logo": true,
+     "colores": [
+      "azul",
+      "blanco"
+     ]
+    }
+   ],
+   "colorPieza": "azul",
+   "colorTexto": "blanco",
+   "presupuesto": true,
+   "imagenOrientativa": true,
+   "porUnidad": true,
+   "minimo": 15
+  },
+  {
+   "ref": "SD-PLACA-ENTRENADOR",
+   "nombre": "Placa de agradecimiento",
+   "sub": "Para el entrenador, el delegado o el club",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "regalos-para-equipos-y-clubes",
+    "trofeos-personalizados"
+   ],
+   "precio": 24.0,
+   "descripcion": "Placa de pie con el escudo del equipo, una dedicatoria y la temporada. El regalo de fin de temporada de toda la plantilla. Letras encastradas: el texto va calado en la pieza y las letras, impresas en otro color, encajan con un ligero relieve.",
+   "medidas": "120 × 185 mm",
+   "colores": [
+    "Crema y azul",
+    "Blanco y oro",
+    "Colores del club"
+   ],
+   "imagen": "personalizados/img/placa-entrenador.webp",
+   "modelos": [
+    {
+     "id": "vertical",
+     "nombre": "Vertical con escudo",
+     "imagen": "personalizados/img/placa-entrenador.webp",
+     "forma": "placa-logo",
+     "lineas": [
+      {
+       "etq": "Dedicatoria",
+       "def": "Gracias, míster",
+       "fuente": "great-vibes",
+       "max": 18
+      },
+      {
+       "etq": "Equipo y temporada",
+       "def": "INFANTIL A · TEMPORADA 26/27",
+       "fuente": "montserrat",
+       "max": 30
+      },
+      {
+       "etq": "Firma",
+       "def": "Todo el equipo",
+       "fuente": "montserrat",
+       "max": 20
+      }
+     ],
+     "logo": true
+    }
+   ],
+   "colorPieza": "crema",
+   "colorTexto": "azul",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-TOPPER-NOMBRE",
+   "nombre": "Figura con nombre para la tarta",
+   "sub": "Comunión, bautizo y cumpleaños",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "detalles-de-comunion-personalizados",
+    "detalles-de-bautizo-y-nacimiento",
+    "regalos-personalizados-con-nombre"
+   ],
+   "precio": 19.0,
+   "descripcion": "Adorno para la tarta con el nombre en letra unida, solo o con una barra para «Mi Primera Comunión», «Mi bautizo» o la frase que queráis. Se pincha en la tarta y se guarda de recuerdo.",
+   "medidas": "120 a 150 mm de ancho",
+   "colores": [
+    "Oro",
+    "Rosa",
+    "Blanco",
+    "Azul",
+    "Salvia"
+   ],
+   "imagen": "personalizados/img/topper-nombre.webp",
+   "modelos": [
+    {
+     "id": "nombre",
+     "nombre": "Nombre",
+     "imagen": "personalizados/img/topper-nombre.webp",
+     "forma": "libre",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "Lucía",
+       "fuente": "great-vibes",
+       "max": 12
+      }
+     ],
+     "colores": [
+      "rosa",
+      "rosa"
+     ]
+    },
+    {
+     "id": "comunion",
+     "nombre": "Nombre y frase",
+     "imagen": "personalizados/img/topper-comunion.webp",
+     "forma": "barra",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "Lucía",
+       "fuente": "great-vibes",
+       "max": 12
+      },
+      {
+       "etq": "Frase",
+       "def": "Mi Primera Comunión",
+       "fuente": "montserrat",
+       "max": 24
+      }
+     ],
+     "colores": [
+      "oro",
+      "blanco"
+     ]
+    }
+   ],
+   "colorPieza": "oro",
+   "colorTexto": "blanco",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-NACIMIENTO",
+   "nombre": "Placa de nacimiento",
+   "sub": "Nombre, fecha, hora, peso y talla",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "detalles-de-bautizo-y-nacimiento",
+    "regalos-personalizados-con-nombre"
+   ],
+   "precio": 24.0,
+   "descripcion": "El recuerdo del día en que nació: nombre, fecha, hora, peso y talla en una placa en arco con estrellas y ramita. Para la habitación o de regalo para los abuelos. Letras encastradas: el texto va calado en la pieza y las letras, impresas en otro color, encajan con un ligero relieve.",
+   "medidas": "120 × 185 mm",
+   "colores": [
+    "Blanco y salvia",
+    "Blanco y rosa",
+    "Crema y azul"
+   ],
+   "imagen": "personalizados/img/nacimiento.webp",
+   "modelos": [
+    {
+     "id": "arco",
+     "nombre": "En arco con estrellas",
+     "imagen": "personalizados/img/nacimiento.webp",
+     "forma": "nacimiento",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "Martina",
+       "fuente": "great-vibes",
+       "max": 12
+      },
+      {
+       "etq": "Fecha",
+       "def": "14 · 03 · 2027",
+       "fuente": "montserrat",
+       "max": 18
+      },
+      {
+       "etq": "Hora, peso y talla",
+       "def": "08:42 h · 3,250 kg · 50 cm",
+       "fuente": "montserrat",
+       "max": 32
+      }
+     ]
+    }
+   ],
+   "colorPieza": "blanco",
+   "colorTexto": "salvia",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-NOMBRE-PARED",
+   "nombre": "Nombre para la pared",
+   "sub": "Para la habitación",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "detalles-de-bautizo-y-nacimiento",
+    "regalos-personalizados-con-nombre"
+   ],
+   "precio": 29.0,
+   "descripcion": "Nombre en letra unida de una sola pieza, con estrellas a juego, para colgar en la pared. Hasta 6 letras y 30 cm de ancho; nombres más largos, consúltanos.",
+   "medidas": "Hasta 300 mm de ancho",
+   "colores": [
+    "Salvia",
+    "Rosa",
+    "Azul",
+    "Blanco",
+    "Mostaza en las estrellas"
+   ],
+   "imagen": "personalizados/img/nombre-pared.webp",
+   "modelos": [
+    {
+     "id": "estrellas",
+     "nombre": "Con estrellas",
+     "imagen": "personalizados/img/nombre-pared.webp",
+     "forma": "pared",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "Hugo",
+       "fuente": "pacifico",
+       "max": 10
+      }
+     ]
+    }
+   ],
+   "colorPieza": "salvia",
+   "colorTexto": "oro",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-PROFE",
+   "nombre": "Placa para el profe",
+   "sub": "Regalo de fin de curso",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "regalos-para-profesores-y-fin-de-curso"
+   ],
+   "precio": 19.0,
+   "descripcion": "Manzana de pie con dedicatoria, el nombre del profe y la clase. El regalo de toda la clase en junio. Letras encastradas: el texto va calado en la pieza y las letras, impresas en otro color, encajan con un ligero relieve.",
+   "medidas": "115 × 130 mm",
+   "colores": [
+    "Terracota y crema",
+    "Salvia y blanco",
+    "Rosa y blanco"
+   ],
+   "imagen": "personalizados/img/profe.webp",
+   "modelos": [
+    {
+     "id": "manzana",
+     "nombre": "Manzana",
+     "imagen": "personalizados/img/profe.webp",
+     "forma": "manzana",
+     "lineas": [
+      {
+       "etq": "Dedicatoria",
+       "def": "Gracias, seño",
+       "fuente": "great-vibes",
+       "max": 16
+      },
+      {
+       "etq": "Nombre",
+       "def": "MARTA",
+       "fuente": "archivo-black",
+       "max": 10
+      },
+      {
+       "etq": "Clase y curso",
+       "def": "3.º B · 2026-27",
+       "fuente": "montserrat",
+       "max": 20
+      }
+     ]
+    }
+   ],
+   "colorPieza": "terracota",
+   "colorTexto": "crema",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-MARCAPAGINAS",
+   "nombre": "Marcapáginas con nombre",
+   "sub": "Fin de curso, comunión y lectores",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "regalos-para-profesores-y-fin-de-curso",
+    "detalles-de-comunion-personalizados",
+    "regalos-personalizados-con-nombre"
+   ],
+   "precio": 2.9,
+   "descripcion": "Marcapáginas fino con el nombre en relieve y borla de cordón. Un detalle para toda la clase o para los invitados de la comunión. Letras encastradas: el texto va calado en la pieza y las letras, impresas en otro color, encajan con un ligero relieve.",
+   "medidas": "150 × 38 × 2 mm",
+   "colores": [
+    "Salvia",
+    "Terracota",
+    "Azul",
+    "Blanco",
+    "Rosa"
+   ],
+   "imagen": "personalizados/img/marcapaginas.webp",
+   "modelos": [
+    {
+     "id": "borla",
+     "nombre": "Con borla",
+     "imagen": "personalizados/img/marcapaginas.webp",
+     "forma": "marcapaginas",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "Lucía",
+       "fuente": "dancing-script",
+       "max": 12
+      }
+     ]
+    }
+   ],
+   "colorPieza": "salvia",
+   "colorTexto": "blanco",
+   "presupuesto": true,
+   "imagenOrientativa": true,
+   "porUnidad": true,
+   "minimo": 20
+  },
+  {
+   "ref": "SD-SOPORTE-MANDO",
+   "nombre": "Soporte para mando con nombre",
+   "sub": "Tu nombre o tu alias",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "soportes-para-mandos-y-auriculares",
+    "regalos-personalizados-con-nombre"
+   ],
+   "precio": 15.0,
+   "descripcion": "Soporte de mesa para un mando, con tu nombre o tu alias encastrado en la base. Vale para los mandos más habituales: dinos el modelo y lo ajustamos. Letras encastradas: el texto va calado en la pieza y las letras, impresas en otro color, encajan con un ligero relieve.",
+   "medidas": "130 × 80 mm de base",
+   "colores": [
+    "Grafito y azul",
+    "Blanco y terracota",
+    "Negro y blanco"
+   ],
+   "imagen": "personalizados/img/soporte-mando.webp",
+   "modelos": [
+    {
+     "id": "uno",
+     "nombre": "Para un mando",
+     "imagen": "personalizados/img/soporte-mando.webp",
+     "forma": "mando",
+     "lineas": [
+      {
+       "etq": "Nombre o alias",
+       "def": "ÁLEX",
+       "fuente": "bungee",
+       "max": 10
+      }
+     ]
+    }
+   ],
+   "colorPieza": "negro",
+   "colorTexto": "azul",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-SOPORTE-AURIS",
+   "nombre": "Soporte para auriculares con nombre",
+   "sub": "Para el escritorio",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "soportes-para-mandos-y-auriculares",
+    "regalos-personalizados-con-nombre"
+   ],
+   "precio": 19.0,
+   "descripcion": "Soporte de sobremesa para auriculares de diadema con tu nombre o tu alias en la base. Estable y con apoyo ancho para no marcar la diadema. Letras encastradas: el texto va calado en la pieza y las letras, impresas en otro color, encajan con un ligero relieve.",
+   "medidas": "230 mm de alto",
+   "colores": [
+    "Blanco y terracota",
+    "Grafito y azul",
+    "Negro y blanco"
+   ],
+   "imagen": "personalizados/img/soporte-auris.webp",
+   "modelos": [
+    {
+     "id": "pie",
+     "nombre": "De pie",
+     "imagen": "personalizados/img/soporte-auris.webp",
+     "forma": "auris",
+     "lineas": [
+      {
+       "etq": "Nombre o alias",
+       "def": "MARTA",
+       "fuente": "bungee",
+       "max": 10
+      }
+     ]
+    }
+   ],
+   "colorPieza": "blanco",
+   "colorTexto": "terracota",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-GRADA",
+   "nombre": "Grada para figuras con rótulo",
+   "sub": "Para lucir la colección",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "expositores-para-colecciones"
+   ],
+   "precio": 22.0,
+   "descripcion": "Grada de tres escalones para figuras y miniaturas, con el nombre de tu colección encastrado en el frente. A medida del ancho de tu estantería. Letras encastradas: el texto va calado en la pieza y las letras, impresas en otro color, encajan con un ligero relieve.",
+   "medidas": "230 × 135 mm (a medida)",
+   "colores": [
+    "Grafito y blanco",
+    "Blanco y negro"
+   ],
+   "imagen": "personalizados/img/grada.webp",
+   "modelos": [
+    {
+     "id": "tres",
+     "nombre": "Tres escalones",
+     "imagen": "personalizados/img/grada.webp",
+     "forma": "grada",
+     "lineas": [
+      {
+       "etq": "Rótulo",
+       "def": "MI COLECCIÓN",
+       "fuente": "montserrat",
+       "max": 22
+      }
+     ]
+    }
+   ],
+   "colorPieza": "negro",
+   "colorTexto": "blanco",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-MEDALLERO",
+   "nombre": "Medallero con nombre",
+   "sub": "Para colgar tus medallas",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "expositores-para-colecciones",
+    "trofeos-personalizados",
+    "regalos-personalizados-con-nombre"
+   ],
+   "precio": 24.0,
+   "descripcion": "Barra de pared con tu nombre en relieve y ganchos para colgar las medallas de carreras, torneos o competiciones. Con un lema a tu elección. Letras encastradas: el texto va calado en la pieza y las letras, impresas en otro color, encajan con un ligero relieve.",
+   "medidas": "320 mm de ancho",
+   "colores": [
+    "Grafito y terracota",
+    "Blanco y azul",
+    "Negro y oro"
+   ],
+   "imagen": "personalizados/img/medallero.webp",
+   "modelos": [
+    {
+     "id": "barra",
+     "nombre": "Barra con nombre",
+     "imagen": "personalizados/img/medallero.webp",
+     "forma": "medallero",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "LAURA",
+       "fuente": "archivo-black",
+       "max": 10
+      },
+      {
+       "etq": "Lema",
+       "def": "KILÓMETROS QUE CUENTAN",
+       "fuente": "montserrat",
+       "max": 26
+      }
+     ]
+    }
+   ],
+   "colorPieza": "negro",
+   "colorTexto": "terracota",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-NOMBRE-3D",
+   "nombre": "Nombre en 3D de sobremesa",
+   "sub": "Para la estantería o el escritorio",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "regalos-personalizados-con-nombre",
+    "detalles-de-bautizo-y-nacimiento"
+   ],
+   "precio": 14.0,
+   "descripcion": "Nombre de pie en letra unida de una sola pieza, sobre una peana a juego. Para regalar a cualquiera, a cualquier edad.",
+   "medidas": "Hasta 200 mm de ancho",
+   "colores": [
+    "Terracota",
+    "Salvia",
+    "Blanco",
+    "Negro",
+    "Azul",
+    "Rosa"
+   ],
+   "imagen": "personalizados/img/nombre-3d.webp",
+   "modelos": [
+    {
+     "id": "peana",
+     "nombre": "Sobre peana",
+     "imagen": "personalizados/img/nombre-3d.webp",
+     "forma": "peana",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "Carmen",
+       "fuente": "playfair-display",
+       "max": 10
+      }
+     ]
+    }
+   ],
+   "colorPieza": "terracota",
+   "colorTexto": "terracota",
    "presupuesto": true,
    "imagenOrientativa": true
   }

@@ -312,3 +312,16 @@ form input,form select,form textarea{background:#fff}
 .d-modelos button[aria-pressed=true]{background:#F3E6DE}
 .d-cats button[aria-pressed=true]{background:var(--grafito);color:#F2EFE8}
 ::selection{color:#fff}
+/* portada: una tarjeta con foto por categoría (15-12) */
+.rej-catf{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.catf{display:flex;flex-direction:column;gap:6px;padding:12px 12px 18px;border-radius:6px;background:#FBF8F3;border:1px solid var(--borde);text-decoration:none;color:var(--texto);transition:border-color .3s,translate .4s var(--suave),box-shadow .4s}
+.catf:hover{border-color:var(--tono);translate:0 -4px;box-shadow:0 24px 50px -30px rgba(90,65,40,.45)}
+.catf-foto{display:block;aspect-ratio:4/3;overflow:hidden;border-radius:4px;margin-bottom:8px;background:var(--capa)}
+.catf-foto img{width:100%;height:100%;object-fit:cover;transition:scale .8s var(--suave)}
+.catf:hover .catf-foto img{scale:1.05}
+.catf small{padding:0 6px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tono)}
+.catf strong{padding:0 6px;font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1}
+.catf-dato{padding:0 6px;font-size:14px;color:var(--tenue)}
+.catf em{padding:6px 6px 0;margin-top:auto;font-style:normal;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center}
+.catf em b{color:var(--tono);font-size:18px}
+#d-logo-nota{margin:0 0 10px}

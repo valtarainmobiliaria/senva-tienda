@@ -80,7 +80,7 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="top" id="top"><div class="barra">
   <a class="logo" href="{p}" aria-label="{e(S["nombre"])}, inicio"><img src="{raiz}img/logo.png" alt="SENVA" width="900" height="277"><span>Details</span></a>
-  <nav aria-label="Principal"><a href="{p}#catalogo">Catálogo</a><a href="{p}disena/">Diseñador</a><a href="{p}#como">Cómo pedir</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
+  <nav aria-label="Principal"><a href="{p}#catalogo">Categorías</a><a href="{p}disena/">Diseñador</a><a href="{p}#como">Cómo pedir</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
 </div></header>
 <main id="contenido">
 {cuerpo}
@@ -241,25 +241,31 @@ def main():
         return (f'<a class="cat rv{" ancha" if n in (0, 5) else ""}" href="{prefijo}{c["slug"]}/" style="--c:{col};--s:{"#333333" if col in claros else "#F2EFE8"};--i:{n % 4}">'
                 f'<small>{n + 1:02d} · {e(c["grupo"])}</small><strong>{e(c["nombre"])}</strong><span>{e(c["entrada"])}</span><em>Ver más <b>→</b></em></a>')
 
-    catalogo = ""
-    if prods:
-        def bloque(titulo, lista):
-            return (f'<h3 class="sub-cat rv">{titulo}</h3><div class="rejilla">'
-                    + "".join(tarjeta_presupuesto(p, "../", secciones(p)[0] + "/#presupuesto") for p in lista) + "</div>")
-        bodas = [p for p in prods if "boda" in secciones(p)[0]]
-        empresas = [p for p in prods if p not in bodas]
-        catalogo = ('<section class="sec" id="catalogo"><div class="ancho"><div class="cab rv"><span class="etq">Catálogo</span><h2>Piezas para<br><em>pedir ya</em></h2>'
-                    '<p class="intro-cat">Elige el modelo, prueba tu texto con más de 60 tipografías y sube tu logotipo para ver cómo queda. <a href="disena/">Abrir el diseñador →</a></p></div>'
-                    + bloque("Para bodas", bodas) + bloque("Para empresas", empresas)
-                    + '<p class="nota rv">Las imágenes son orientativas: cada pieza se fabrica con vuestro texto y vuestros colores, y antes de fabricar os enviamos la vista previa.</p></div></section>')
+    def ficha_cat(c):
+        mios = [p for p in prods if c["slug"] in secciones(p)]
+        if not mios:
+            return ""
+        propio = [p for p in mios if secciones(p)[0] == c["slug"]] or mios
+        img = propio[0]["imagen"]
+        minimo = min(min([m.get("precio", p["precio"]) for m in p.get("modelos") or [p]] + [p["precio"]]) for p in mios)
+        nmod = sum(len(p.get("modelos") or [1]) for p in mios)
+        return (f'<a class="catf rv" href="{c["slug"]}/"><span class="catf-foto"><img src="../{e(img)}" alt="" loading="lazy" width="900" height="900"></span>'
+                f'<small>{e(c["grupo"])}</small><strong>{e(c["corto"])}</strong>'
+                f'<span class="catf-dato">{len(mios)} piezas · {nmod} modelos · desde {eur(minimo)}</span><em>Ver piezas <b>→</b></em></a>')
+    grupos_orden = []
+    for c in cats:
+        if c["grupo"] not in grupos_orden:
+            grupos_orden.append(c["grupo"])
+    catalogo = ('<section class="sec" id="catalogo"><div class="ancho"><div class="cab rv"><span class="etq">Catálogo</span><h2>Elige tu<br><em>ocasión</em></h2>'
+                '<p class="intro-cat">Cada ocasión tiene su página con sus piezas, modelos y precios. En todas puedes probar tu texto con más de 60 tipografías y subir tu logotipo o tu dibujo. <a href="disena/">Abrir el diseñador →</a></p></div>'
+                + '<div class="rej-catf">' + "".join(ficha_cat(c) for g in grupos_orden for c in cats if c["grupo"] == g) + "</div>"
+                + '<p class="nota rv">Las imágenes son orientativas: cada pieza se fabrica con vuestro texto y vuestros colores, y antes de fabricar os enviamos la vista previa.</p></div></section>')
     pasos = "".join(f'<li class="rv" style="--i:{n}"><strong>{e(a)}</strong><span>{e(b)}</span></li>' for n, (a, b) in enumerate(S["pasos"]))
     cuerpo = f"""{heroe(etiqueta="Taller propio · " + T["lugar"], h1=S["h1"], entrada=S["entrada"],
                   ejemplos=["Lucía", "Ana & Luis", "Mesa 7", "Bienvenidos", "Marta & Dani", "12.09.27"],
-                  extra=' <a class="btn linea" href="disena/">Diséñalo tú</a>')}
+                  extra=' <a class="btn linea" href="#catalogo">Ver categorías</a> <a class="btn linea" href="disena/">Diséñalo tú</a>')}
 {cinta(cats, "")}
 {catalogo}
-<section class="sec" id="categorias"><div class="ancho"><div class="cab rv"><span class="etq">Qué hacemos</span><h2>Un personalizado<br><em>para cada ocasión</em></h2></div>
-  <div class="rej-cat">{"".join(carta(c, n, "") for n, c in enumerate(cats))}</div></div></section>
 <section class="sec panel" id="como"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
   <ol class="pasos">{pasos}</ol></div></section>
 <section class="sec"><div class="ancho"><div class="cab rv"><span class="etq">Por qué SENVA</span><h2>Lo que nos <em>diferencia</em></h2></div>
@@ -282,7 +288,7 @@ def main():
         ruta = f'personalizados/{c["slug"]}/'
         mios = [p for p in prods if c["slug"] in secciones(p)]
         if mios:
-            tienda = ('<section class="sec" id="tienda"><div class="ancho"><div class="cab rv"><span class="etq">Catálogo</span><h2>Piezas para <em>pedir ya</em></h2></div><div class="rejilla">'
+            tienda = ('<section class="sec" id="tienda"><div class="ancho"><div class="cab rv"><span class="etq">Catálogo</span><h2>Piezas para <em>pedir ya</em></h2><p class="intro-cat">Pulsa «Diséñalo» para probar tu texto, la tipografía, los colores o tu logotipo.</p></div><div class="rejilla">'
                       + "".join(tarjeta(p, "../../", T) for p in mios) + "</div></div></section>")
         else:
             tienda = ""
@@ -313,6 +319,7 @@ def main():
   <div class="cab"><span class="etq">Diseñador</span><h1>Diséñalo y <em>míralo</em> antes de pedirlo</h1>
   <p class="intro">Elige la pieza y el modelo, escribe tu texto, prueba las tipografías y los colores o sube tu logotipo. La vista previa es orientativa: antes de fabricar te enviamos la definitiva.</p></div>
   <p id="d-cargando" class="nota">Cargando el diseñador…</p>
+  <script type="application/json" id="d-secciones">""" + json.dumps([[c["slug"], c["nombre"]] for c in cats], ensure_ascii=False).replace("</", "<\\/") + """</script>
   <div class="d-rej">
     <div class="d-vista"><div class="d-lienzo"><svg id="lienzo" role="img" aria-label="Vista previa de tu pieza"></svg></div>
       <p class="d-datos"><strong id="d-precio"></strong> <span id="d-medidas"></span></p>
@@ -325,8 +332,8 @@ def main():
       <div class="d-paso"><h2><b>1</b> Pieza</h2><select id="d-prod" aria-label="Pieza"></select></div>
       <div class="d-paso"><h2><b>2</b> Modelo</h2><div id="d-modelos" class="d-modelos"></div></div>
       <div class="d-paso"><h2><b>3</b> Texto</h2><div id="d-lineas"></div></div>
-      <div class="d-paso" id="d-logo" hidden><h2><b>4</b> Tu logotipo</h2>
-        <label class="d-subir"><input type="file" id="d-archivo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span>Subir logotipo o diseño</span><small>PNG, JPG o SVG. Se queda en tu navegador: no se sube a ningún sitio.</small></label>
+      <div class="d-paso" id="d-logo"><h2><b>4</b> Tu logotipo o dibujo <small>(opcional)</small></h2><p class="nota" id="d-logo-nota"></p>
+        <label class="d-subir"><input type="file" id="d-archivo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span>Subir logotipo, escudo o dibujo</span><small>PNG, JPG o SVG. Se queda en tu navegador: no se sube a ningún sitio.</small></label>
         <div id="d-logo-ajustes" hidden><p class="nota">Archivo: <span id="d-logo-nombre"></span>. Se fabrica en relieve a una sola tinta: ajusta qué parte del dibujo sale en relieve.</p>
           <label>Qué entra en el relieve<input type="range" id="d-umbral" min="30" max="245" value="160"></label>
           <label class="d-check"><input type="checkbox" id="d-invertir"> Invertir (para logotipos claros sobre fondo oscuro)</label>

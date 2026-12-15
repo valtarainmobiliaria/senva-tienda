@@ -60,10 +60,17 @@
     + florSvg(x, y, 14, ROSA) + florSvg(x + 26 * s, y + 10, 10, TERRA) + florSvg(x - 6 * s, y + 30, 9, ROSA) + "</g>";
   const arco = (x, y, w, h) => `M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}z`;
 
+  const GRAF = "#38383A", CINTA = "#6F8BAE", FIG = ["#C8463A", "#3D63E0", "#E9C23D", "#4E9A62", "#EEEBE4", "#8C64A6"];
+  const estrella = (cx, cy, re, ri) => "M" + Array.from({ length: 10 }, (_, k) => { const r = k % 2 ? ri : re, a = (-90 + 36 * k) * Math.PI / 180; return (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1); }).join("L") + "z";
+  const cuerpoPlano = (d, c) => `<path d="${d}" fill="${c}"/>`;
+  const MANZANA = (() => { const p = []; for (let k = 0; k < 90; k++) { const t = 2 * Math.PI * k / 90, d = ((t + Math.PI) % (2 * Math.PI)) - Math.PI, db = t - Math.PI;
+    const x = 56 * Math.sin(t), y = 50 * Math.cos(t) - 6 * Math.cos(2 * t) - 12 * Math.exp(-((d / .42) ** 2)) + 6 * Math.exp(-((db / .35) ** 2)); p.push([140 + x * 2.05, 196 - y * 2.05]); }
+    return "M" + p.map(q => q.map(v => v.toFixed(1)).join(" ")).join("L") + "z"; })();
   // texto en relieve (color de letra) o recortado (letra = pieza, con canto)
-  function txt(i, x, y, s, mw, modo = "rel", extra = "") {
+  function txt(i, x, y, s, mw, modo = "rel", extra = "", colorFijo) {
+    if (i === 0 && logo && !modelo.logo) { const h = Math.max(s * 1.25, 40), w = Math.min(mw, h * 2.2); return hueco_logo(x - w / 2, y - h / 2, w, h); }
     const L = lineas[i]; if (!L || !L.texto) return "";
-    const col = modo === "rec" ? cPieza : cTexto, fam = `F-${L.fuente}`;
+    const col = colorFijo || (modo === "rec" ? cPieza : cTexto), fam = `F-${L.fuente}`;
     const base = `x="${x}" y="${y}" font-family="'${fam}'" font-size="${s}" text-anchor="middle" dominant-baseline="central" data-mw="${mw}" data-s="${s}" ${extra}`;
     if (modo === "rec" || modo === "rec2") return `<g class="ajusta" filter="url(#sombra)"><text ${base} fill="${oscuro(col)}" transform="translate(2.2 3)">${esc(L.texto)}</text><text ${base} fill="${col}">${esc(L.texto)}</text><text ${base} fill="url(#gb)">${esc(L.texto)}</text></g>`;
     return `<g class="ajusta" filter="url(#enc)"><text ${base} fill="${col}">${esc(L.texto)}</text></g>`;
@@ -105,6 +112,52 @@
     soporte: () => ({ W: 300, H: 380, svg: cuerpo("M70 20L230 20L248 230L52 230z", cPieza) + `<path d="M80 40h140l6 160h-152z" fill="#121212"/><rect x="84" y="46" width="132" height="148" rx="10" fill="#1d1f24"/>` + cuerpo(rect(25, 220, 250, 130, 14), cPieza) + (quiereLogo() || logo ? hueco_logo(90, 238, 120, 70) + txt(0, 150, 326, 16, 200) : txt(0, 150, 285, 34, 210)) }),
     tarjetero: () => ({ W: 360, H: 300, svg: `<g transform="rotate(-4 180 120)">${cuerpo(rect(52, 30, 256, 150, 4), "#F6F4EF")}</g>` + cuerpo(rect(25, 150, 310, 120, 10), cPieza) + (quiereLogo() || logo ? hueco_logo(115, 165, 130, 70) + txt(0, 180, 250, 15, 240) : txt(0, 180, 210, 34, 260)) }),
     sobremesa: () => ({ W: 460, H: 220, svg: cuerpo(rect(15, 150, 430, 42, 6), cPieza) + (logo ? `<g filter="url(#sombra)">${hueco_logo(25, 40, 110, 110)}</g>` : `<g filter="url(#sombra)"><circle cx="80" cy="96" r="44" fill="none" stroke="${cTexto}" stroke-width="20"/></g>`) + txt(0, 290, 104, 66, 290, "rec2") }),
+
+    /* ---------- resto de categorías ---------- */
+    "trofeo-estrella": () => ({ W: 300, H: 380, svg: cuerpo(rect(144, 214, 12, 70), cPieza) + cuerpo(estrella(150, 150, 98, 42), cPieza)
+      + cuerpo(rect(72, 282, 156, 26, 3), GRAF) + cuerpo(rect(50, 306, 200, 58, 4), GRAF) + txt(0, 150, 158, 64, 70)
+      + txt(2, 150, 295, 9, 140, "rel", "", cTexto) + txt(1, 150, 336, 20, 170, "rel", "", cPieza) }),
+    copa: () => ({ W: 300, H: 380, svg: `<path d="M64 92q-34 6-30 34t42 34M236 92q34 6 30 34t-42 34" fill="none" stroke="${oscuro(cPieza)}" stroke-width="12" transform="translate(2 3)"/><path d="M64 92q-34 6-30 34t42 34M236 92q34 6 30 34t-42 34" fill="none" stroke="${cPieza}" stroke-width="12"/>`
+      + cuerpo("M62 40H238Q236 126 182 164Q166 174 162 186V232Q166 244 196 250L202 276H98L104 250Q134 244 138 232V186Q134 174 118 164Q64 126 62 40z", cPieza)
+      + hueco_logo(100, 66, 100, 84) + cuerpo(rect(40, 276, 220, 80, 5), GRAF) + txt(0, 150, 316, 26, 190, "rel", "", cPieza) }),
+    "trofeo-laurel": () => ({ W: 260, H: 380, svg: cuerpo(rect(15, 318, 230, 50, 4), GRAF) + cuerpo(arco(35, 20, 190, 300), cPieza)
+      + laurel(130, 196, 64) + txt(0, 130, 92, 32, 150) + txt(1, 130, 198, 96, 100) + txt(2, 130, 343, 12, 200, "rel", "", cTexto) }),
+    medalla: () => ({ W: 300, H: 360, svg: `<path d="M118 0L136 96H164L182 0" fill="none"/><rect x="110" y="-10" width="34" height="118" fill="${CINTA}" transform="rotate(-8 127 50)"/><rect x="156" y="-10" width="34" height="118" fill="${oscuro(CINTA, .85)}" transform="rotate(8 173 50)"/>`
+      + cuerpo(circ(150, 108, 22), cPieza) + agujero(150, 104, 9) + cuerpo(circ(150, 228, 118), cPieza)
+      + `<circle cx="150" cy="228" r="102" fill="none" stroke="${oscuro(cPieza, .85)}" stroke-width="5" filter="url(#rel)"/>`
+      + (logo ? hueco_logo(95, 150, 110, 80) + txt(0, 150, 258, 30, 160) + txt(1, 150, 292, 14, 150) : txt(0, 150, 212, 62, 170) + txt(1, 150, 272, 18, 150)) }),
+    camiseta: () => ({ W: 300, H: 320, svg: anilla(150, 34, 22) + cuerpo(circ(150, 62, 22), cPieza) + agujero(150, 60, 9)
+      + cuerpo("M102 70L46 86L18 142L50 162L66 140V290H234V140L250 162L282 142L254 86L198 70Q182 96 150 98Q118 96 102 70z", cPieza)
+      + txt(0, 150, 140, 26, 140) + txt(1, 150, 220, 100, 150) }),
+    escudo: () => ({ W: 300, H: 330, svg: anilla(150, 30, 22) + cuerpo(circ(150, 56, 22), cPieza) + agujero(150, 54, 9)
+      + cuerpo("M58 70H242L250 140Q244 210 196 260L150 300L104 260Q56 210 50 140z", cPieza)
+      + hueco_logo(90, 100, 120, 110) + txt(0, 150, 238, 18, 120) }),
+    "placa-logo": () => ({ W: 280, H: 400, svg: cuerpo(rect(15, 340, 250, 44, 4), GRAF) + cuerpo(rect(30, 16, 220, 330, 16), cPieza)
+      + hueco_logo(90, 44, 100, 96) + txt(0, 140, 196, 40, 190) + txt(1, 140, 248, 12, 190) + txt(2, 140, 292, 16, 170) }),
+    nacimiento: () => ({ W: 260, H: 380, svg: cuerpo(rect(15, 334, 230, 32, 4), cTexto) + cuerpo(arco(30, 16, 200, 322), cPieza)
+      + `<g filter="url(#enc)">${cuerpoPlano(estrella(104, 58, 10, 4.5), ORO)}${cuerpoPlano(estrella(130, 46, 14, 6), ORO)}${cuerpoPlano(estrella(156, 58, 10, 4.5), ORO)}</g>`
+      + txt(0, 130, 138, 52, 170) + txt(1, 130, 202, 15, 160) + txt(2, 130, 236, 11, 170) + ramita(130, 284) }),
+    pared: () => ({ W: 440, H: 280, fondo: "#E6E1D7", svg: txt(0, 220, 140, 130, 330, "rec")
+      + cuerpo(estrella(50, 70, 30, 13), cTexto) + cuerpo(estrella(392, 60, 22, 10), cTexto) + cuerpo(estrella(372, 220, 15, 7), cTexto) }),
+    manzana: () => ({ W: 280, H: 360, svg: cuerpo(rect(40, 308, 200, 36, 4), VERDE) + `<path d="M140 136q4 -26 16 -40" stroke="#5a3d28" stroke-width="7" fill="none" stroke-linecap="round"/>`
+      + cuerpo(`M182 84q-30 6 -30 38q34 -2 30 -38z`, VERDE) + cuerpo(MANZANA, cPieza)
+      + txt(0, 140, 150, 34, 190) + txt(1, 140, 200, 40, 190) + txt(2, 140, 246, 15, 170) }),
+    marcapaginas: () => ({ W: 440, H: 200, svg: `<path d="M46 100q-24 30 -10 80" stroke="${cPieza}" stroke-width="4" fill="none"/>` + cuerpo(rect(20, 60, 400, 80, 14), cPieza) + agujero(52, 100, 8)
+      + txt(0, 240, 100, 52, 300) }),
+    mando: () => ({ W: 380, H: 330, svg: cuerpo(rect(60, 70, 260, 150, 6), oscuro(cPieza, .85))
+      + cuerpo("M80 92Q190 70 300 92Q338 100 346 150Q356 228 318 244Q296 252 278 222L262 194H118L102 222Q84 252 62 244Q24 228 34 150Q42 100 80 92z", "#E4E3E0")
+      + `<circle cx="138" cy="164" r="17" fill="#2b2b2e"/><circle cx="242" cy="164" r="17" fill="#2b2b2e"/>` + [[292, 116], [310, 134], [274, 134], [292, 152]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#2b2b2e"/>`).join("")
+      + `<path d="M76 134h30M91 119v30" stroke="#2b2b2e" stroke-width="10"/>` + cuerpo(rect(30, 236, 320, 76, 8), cPieza) + txt(0, 190, 274, 40, 260) }),
+    auris: () => ({ W: 300, H: 400, svg: cuerpo(rect(138, 72, 24, 260), cPieza) + cuerpo(rect(112, 60, 76, 22, 8), cPieza)
+      + `<path d="M62 190Q62 66 150 66Q238 66 238 190" fill="none" stroke="#232326" stroke-width="16"/>` + cuerpo(rect(34, 160, 56, 104, 26), "#2b2b2e") + cuerpo(rect(210, 160, 56, 104, 26), "#2b2b2e")
+      + cuerpo(rect(40, 322, 220, 60, 8), cPieza) + txt(0, 150, 352, 30, 190) }),
+    grada: () => ({ W: 420, H: 300, svg: cuerpo(rect(30, 90, 360, 60, 3), cPieza) + cuerpo(rect(30, 150, 360, 60, 3), cPieza) + cuerpo(rect(30, 210, 360, 70, 3), cPieza)
+      + [0, 1, 2].map(k => [0, 1, 2, 3, 4, 5].map(j => { const x = 70 + j * 56, y = 90 + k * 60, c = FIG[(j + k * 2) % FIG.length];
+        return `<g filter="url(#rel)"><rect x="${x - 11}" y="${y - 36}" width="22" height="36" rx="8" fill="${c}"/><circle cx="${x}" cy="${y - 44}" r="12" fill="${c}"/></g>`; }).join("")).join("")
+      + txt(0, 210, 248, 24, 300) }),
+    medallero: () => ({ W: 460, H: 380, fondo: "#E6E1D7", svg: txt(0, 230, 76, 84, 380, "rec") + cuerpo(rect(20, 122, 420, 40, 4), cPieza) + txt(1, 230, 142, 13, 380)
+      + [70, 150, 230, 310, 390].map((x, i) => { const c = [ORO, "#B9BCC0", TERRA, ORO, "#B9BCC0"][i], cin = [CINTA, TERRA, VERDE, CINTA, ORO][i], y = 300 + (i % 2) * 24;
+        return `<path d="M${x - 10} 164L${x - 6} ${y - 34}M${x + 10} 164L${x + 6} ${y - 34}" stroke="${cin}" stroke-width="12"/>` + cuerpo(circ(x, y, 34), c); }).join("") }),
   };
 
   async function dibujar() {
@@ -112,7 +165,7 @@
     await Promise.all(lineas.map(l => cargarFuente(l.fuente)).concat([cargarFuente("great-vibes")]));
     const sv = $("#lienzo");
     sv.setAttribute("viewBox", `0 0 ${f.W} ${f.H}`);
-    sv.innerHTML = `<defs>${brillo}</defs><rect width="${f.W}" height="${f.H}" fill="${FONDO}"/>` + f.svg;
+    sv.innerHTML = `<defs>${brillo}</defs><rect width="${f.W}" height="${f.H}" fill="${f.fondo || FONDO}"/>` + f.svg;
     sv.querySelectorAll(".ajusta").forEach(g => {
       const ts = g.querySelectorAll("text"), t = ts[0], mw = +t.dataset.mw, s = +t.dataset.s;
       const w = t.getComputedTextLength();
@@ -192,7 +245,7 @@
     $("#d-modelos").innerHTML = prod.modelos.map(x => `<button type="button" aria-pressed="${x === m}"><img src="${RAIZ + x.imagen}" alt="" width="64" height="64" loading="lazy"><span>${esc(x.nombre)}</span></button>`).join("");
     $("#d-modelos").querySelectorAll("button").forEach((b, i) => b.onclick = () => elegirModelo(prod.modelos[i]));
     if (m.colores) { cPieza = HEX[m.colores[0]] || cPieza; cTexto = HEX[m.colores[1]] || cTexto; pintarColores(); }
-    $("#d-logo").hidden = !m.logo;
+    $("#d-logo-nota").textContent = m.logo ? "Esta pieza tiene sitio para el logotipo." : "En esta pieza el logotipo o dibujo ocupa el lugar del texto principal.";
     $("#d-foto").src = RAIZ + m.imagen;
     const pr = m.precio || prod.precio;
     $("#d-precio").textContent = (prod.porUnidad ? "Desde " : "") + pr.toFixed(2).replace(".", ",") + " €" + (prod.porUnidad ? " / ud" : "") + (prod.minimo ? ` · mínimo ${prod.minimo} uds` : "");
@@ -251,8 +304,11 @@
   /* ---------- arranque ---------- */
   Promise.all([fetch(RAIZ + "catalogo.json").then(r => r.json()), fetch(RAIZ + "personalizados/fuentes/fuentes.json").then(r => r.json())]).then(([cat, fu]) => {
     PRODS = cat.productos.filter(p => p.linea === "Personalizados" && p.modelos); FUENTES = fu;
-    const grupos = [["Para bodas", p => [].concat(p.seccion)[0].includes("boda")], ["Para empresas", p => ![].concat(p.seccion)[0].includes("boda")]];
-    $("#d-prod").innerHTML = grupos.map(([g, f]) => `<optgroup label="${g}">` + PRODS.filter(f).map(p => `<option value="${p.ref}">${esc(p.nombre)}</option>`).join("") + "</optgroup>").join("");
+    let secs = []; try { secs = JSON.parse($("#d-secciones").textContent); } catch (e) {}
+    const visto = new Set();
+    $("#d-prod").innerHTML = secs.map(([slug, nom]) => { const ps = PRODS.filter(p => [].concat(p.seccion)[0] === slug && !visto.has(p.ref)); ps.forEach(p => visto.add(p.ref));
+      return ps.length ? `<optgroup label="${esc(nom)}">` + ps.map(p => `<option value="${p.ref}">${esc(p.nombre)}</option>`).join("") + "</optgroup>" : ""; }).join("")
+      + PRODS.filter(p => !visto.has(p.ref)).map(p => `<option value="${p.ref}">${esc(p.nombre)}</option>`).join("");
     $("#d-prod").onchange = e => elegirProducto(e.target.value);
     $("#d-archivo").onchange = e => subirLogo(e.target.files[0]);
     $("#d-umbral").oninput = procesarLogo; $("#d-invertir").onchange = procesarLogo;
