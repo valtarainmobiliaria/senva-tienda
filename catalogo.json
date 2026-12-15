@@ -1106,6 +1106,135 @@
    ],
    "categoria": "Infantil",
    "linea": "Kids"
+  },
+  {
+   "ref": "SD-MARCASITIO",
+   "nombre": "Marcasitio con nombre",
+   "sub": "Nombre de cada invitado",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": "detalles-de-boda-personalizados",
+   "precio": 1.9,
+   "porUnidad": true,
+   "descripcion": "El nombre de cada invitado en letra caligráfica, de pie sobre una base fina. Se coloca sobre el plato o la servilleta y después se lo llevan de recuerdo.",
+   "medidas": "Unos 70 × 20 mm según el nombre",
+   "colores": [
+    "Oro",
+    "Blanco",
+    "Salvia",
+    "Terracota",
+    "Negro"
+   ],
+   "imagen": "personalizados/img/marcasitio.webp",
+   "presupuesto": true,
+   "imagenOrientativa": true,
+   "minimo": 20
+  },
+  {
+   "ref": "SD-MESA",
+   "nombre": "Número de mesa",
+   "sub": "Placa en arco con peana",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": "detalles-de-boda-personalizados",
+   "precio": 6.0,
+   "porUnidad": true,
+   "descripcion": "Placa en arco con «Mesa» y el número en relieve, sobre peana a juego. También con el nombre de la mesa en lugar del número.",
+   "medidas": "110 × 160 mm",
+   "colores": [
+    "Blanco y salvia",
+    "Blanco y oro",
+    "Arena y terracota"
+   ],
+   "imagen": "personalizados/img/mesa.webp",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-TOPPER",
+   "nombre": "Figura para la tarta",
+   "sub": "Vuestros nombres y la fecha",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": "detalles-de-boda-personalizados",
+   "precio": 29.0,
+   "porUnidad": false,
+   "descripcion": "Vuestros nombres en letra caligráfica sobre una barra con la fecha de la boda, con dos varillas para clavar en la tarta.",
+   "medidas": "Unos 120 × 60 mm",
+   "colores": [
+    "Oro",
+    "Blanco",
+    "Negro",
+    "Rosa"
+   ],
+   "imagen": "personalizados/img/topper.webp",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-RECUERDO",
+   "nombre": "Llavero recuerdo",
+   "sub": "Iniciales y fecha de la boda",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": "detalles-de-boda-personalizados",
+   "precio": 2.5,
+   "porUnidad": true,
+   "descripcion": "Llavero redondo con vuestras iniciales y la fecha en relieve y anilla de acero. Un detalle útil que los invitados sí usan.",
+   "medidas": "Ø 44 mm",
+   "colores": [
+    "Blanco",
+    "Salvia",
+    "Arena",
+    "Rosa"
+   ],
+   "imagen": "personalizados/img/recuerdo.webp",
+   "presupuesto": true,
+   "imagenOrientativa": true,
+   "minimo": 25
+  },
+  {
+   "ref": "SD-CARTEL",
+   "nombre": "Cartel de bienvenida",
+   "sub": "Para la entrada del banquete",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": "detalles-de-boda-personalizados",
+   "precio": 59.0,
+   "porUnidad": false,
+   "descripcion": "Placa de bienvenida con vuestros nombres y la fecha en relieve, para el atril o la mesa de entrada. Texto a vuestra elección.",
+   "medidas": "300 × 210 mm",
+   "colores": [
+    "Blanco y salvia",
+    "Blanco y oro",
+    "Arena y terracota"
+   ],
+   "imagen": "personalizados/img/cartel.webp",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-CASA",
+   "nombre": "Llavero «Bienvenidos a casa»",
+   "sub": "Para entregar las llaves con tu marca",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": "regalos-de-empresa-personalizados",
+   "precio": 4.5,
+   "porUnidad": true,
+   "descripcion": "Llavero en forma de casa con «Bienvenidos a casa» y el logotipo de tu inmobiliaria o promotora. El detalle que el cliente guarda cuando recoge las llaves.",
+   "medidas": "46 × 58 mm",
+   "colores": [
+    "Rosa",
+    "Azul",
+    "Blanco",
+    "Salvia",
+    "Colores de tu marca"
+   ],
+   "imagen": "personalizados/img/inmobiliaria.webp",
+   "presupuesto": true,
+   "imagenOrientativa": true,
+   "minimo": 25
   }
  ]
 }

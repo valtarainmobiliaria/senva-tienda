@@ -232,3 +232,9 @@ footer a:hover{color:var(--texto)}
   .cinta{overflow-x:auto}
   .foco{display:none}
 }
+
+.prod .foto{position:relative}
+.prod .orient{position:absolute;left:10px;bottom:10px;font-size:11px;letter-spacing:.04em;padding:4px 9px;border-radius:99px;background:rgba(20,18,16,.62);color:#F2EFE8;backdrop-filter:blur(4px)}
+.prod .med,.prod .cols{font-size:13px}
+.prod>.btn{margin-top:auto;align-self:flex-start}
+#catalogo>.ancho>.nota{margin-top:22px;font-size:14px;color:var(--tenue);max-width:70ch}

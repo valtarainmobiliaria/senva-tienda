@@ -166,3 +166,9 @@
     location.href = RAIZ + "index.html#cesta";
   }));
 })();
+
+// «Pedir presupuesto» desde una pieza del catálogo: deja escrita la pieza en el formulario
+document.querySelectorAll("a[data-pide]").forEach(a => a.addEventListener("click", () => {
+  const idea = document.querySelector("form.presu textarea");
+  if (idea) idea.value = "Pieza: " + a.dataset.pide + "\nTexto: \nColores: \n";
+}));

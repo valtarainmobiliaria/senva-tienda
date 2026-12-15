@@ -156,7 +156,23 @@ def ld_faq(faq):
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
 
 
+def tarjeta_presupuesto(p, raiz, destino="#presupuesto"):
+    precio = ("Desde " if p.get("porUnidad") else "") + eur(p["precio"]) + (" / ud" if p.get("porUnidad") else "")
+    minimo = f'<span class="grupo">Mínimo {p["minimo"]} uds</span>' if p.get("minimo") else ""
+    aviso = '<span class="orient">Imagen orientativa</span>' if p.get("imagenOrientativa") else ""
+    colores = f'<p class="cols">{e(" · ".join(p["colores"]))}</p>' if p.get("colores") else ""
+    return f"""<article class="prod rv" id="{e(p["ref"])}">
+  <div class="foto"><img src="{raiz}{e(p["imagen"])}" alt="{e(p["nombre"] + ", " + p.get("sub", "").lower())}" loading="lazy" width="900" height="900">{aviso}</div>
+  <h3>{e(p["nombre"])}</h3><p class="it">{e(p.get("sub", ""))}</p><p>{e(p.get("descripcion", ""))}</p>
+  <p class="med">{e(p.get("medidas", ""))}</p>{colores}
+  <p class="precio">{precio} {minimo}</p>
+  <a class="btn" href="{destino}" data-pide="{e(p["nombre"])}">Pedir presupuesto</a>
+</article>"""
+
+
 def tarjeta(p, raiz, T):
+    if p.get("presupuesto"):
+        return tarjeta_presupuesto(p, raiz)
     hay = p.get("disponible") is not False
     campos = ""
     if p.get("personalizable"):
@@ -211,18 +227,24 @@ def main():
         return (f'<a class="cat rv{" ancha" if n in (0, 5) else ""}" href="{prefijo}{c["slug"]}/" style="--c:{col};--s:{"#333333" if col in claros else "#F2EFE8"};--i:{n % 4}">'
                 f'<small>{n + 1:02d} · {e(c["grupo"])}</small><strong>{e(c["nombre"])}</strong><span>{e(c["entrada"])}</span><em>Ver más <b>→</b></em></a>')
 
+    catalogo = ""
+    if prods:
+        catalogo = ('<section class="sec" id="catalogo"><div class="ancho"><div class="cab rv"><span class="etq">Catálogo</span><h2>Piezas para<br><em>pedir ya</em></h2></div><div class="rejilla">'
+                    + "".join(tarjeta_presupuesto(p, "../", p["seccion"] + "/#presupuesto") for p in prods)
+                    + '</div><p class="nota rv">Las imágenes son orientativas: cada pieza se fabrica con vuestro texto y vuestros colores, y antes de fabricar os enviamos la vista previa.</p></div></section>')
     pasos = "".join(f'<li class="rv" style="--i:{n}"><strong>{e(a)}</strong><span>{e(b)}</span></li>' for n, (a, b) in enumerate(S["pasos"]))
     cuerpo = f"""{heroe(etiqueta="Taller propio · " + T["lugar"], h1=S["h1"], entrada=S["entrada"],
-                  ejemplos=["Álex", "Coraima", "Equipo 7", "Lucía", "4.º B", "Marta & Dani"],
-                  extra=' <a class="btn linea" href="#categorias">Ver qué hacemos</a>')}
+                  ejemplos=["Lucía", "Ana & Luis", "Mesa 7", "Bienvenidos", "Marta & Dani", "12.09.27"],
+                  extra=' <a class="btn linea" href="#catalogo">Ver el catálogo</a>')}
 {cinta(cats, "")}
+{catalogo}
 <section class="sec" id="categorias"><div class="ancho"><div class="cab rv"><span class="etq">Qué hacemos</span><h2>Un personalizado<br><em>para cada ocasión</em></h2></div>
   <div class="rej-cat">{"".join(carta(c, n, "") for n, c in enumerate(cats))}</div></div></section>
 <section class="sec panel" id="como"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
   <ol class="pasos">{pasos}</ol></div></section>
 <section class="sec"><div class="ancho"><div class="cab rv"><span class="etq">Por qué SENVA</span><h2>Lo que nos <em>diferencia</em></h2></div>
   <div class="rej-raz">{"".join(f'<div class="rv" style="--i:{n}"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for n, (a, b) in enumerate(S["razones"]))}</div></div></section>
-<div class="cinta grande" aria-hidden="true"><div class="tira">{"".join(f"<span>{x}</span><i>✦</i>" for x in ["Tu nombre", "Tu dorsal", "Tu fecha", "Tus colores", "Tu equipo", "Tu logotipo"]) * 2}</div></div>
+<div class="cinta grande" aria-hidden="true"><div class="tira">{"".join(f"<span>{x}</span><i>✦</i>" for x in ["Vuestros nombres", "Vuestra fecha", "Vuestros colores", "Tu logotipo", "Tu empresa", "Tu celebración"]) * 2}</div></div>
 {bloque_faq(S["faq"])}
 {bloque_presupuesto("un pedido personalizado", T)}"""
     org = {"@context": "https://schema.org", "@type": "OnlineStore", "name": S["nombre"], "description": S["descripcion"],
@@ -240,14 +262,14 @@ def main():
         ruta = f'personalizados/{c["slug"]}/'
         mios = [p for p in prods if p.get("seccion") == c["slug"]]
         if mios:
-            tienda = ('<section class="sec" id="tienda"><div class="ancho"><div class="cab rv"><span class="etq">Tienda</span><h2>Disponibles <em>ahora</em></h2></div><div class="rejilla">'
+            tienda = ('<section class="sec" id="tienda"><div class="ancho"><div class="cab rv"><span class="etq">Catálogo</span><h2>Piezas para <em>pedir ya</em></h2></div><div class="rejilla">'
                       + "".join(tarjeta(p, "../../", T) for p in mios) + "</div></div></section>")
         else:
             tienda = ""
         otras = [o for o in cats if o["grupo"] == c["grupo"] and o is not c] + [o for o in cats if o["grupo"] != c["grupo"]]
         cuerpo = f"""{heroe(etiqueta=c["grupo"], h1=c["h1"], entrada=c["entrada"], ejemplos=c.get("ejemplos") or ["Álex", "Lucía", "Equipo 7", "Marta & Dani"],
                   migas_html=f'<nav class="migas" aria-label="Estás en"><a href="../">SENVA Details</a> › <span>{e(c["nombre"])}</span></nav>',
-                  extra=' <a class="btn linea" href="#tienda">Comprar ahora</a>' if mios else "")}
+                  extra=' <a class="btn linea" href="#tienda">Ver piezas y precios</a>' if mios else "")}
 {cinta(cats, "../", c)}
 {tienda}
 <section class="sec"><div class="ancho dos">
