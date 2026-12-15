@@ -1116,7 +1116,7 @@
    "seccion": "detalles-de-boda-personalizados",
    "precio": 2.5,
    "porUnidad": true,
-   "descripcion": "El nombre de cada invitado en letra caligráfica, de pie sobre una base fina. Se coloca sobre el plato o la servilleta y después se lo llevan de recuerdo.",
+   "descripcion": "El nombre de cada invitado para colocar sobre el plato o la servilleta. Después se lo llevan de recuerdo.",
    "medidas": "Unos 70 × 20 mm según el nombre",
    "colores": [
     "Oro",
@@ -1126,6 +1126,64 @@
     "Negro"
    ],
    "imagen": "personalizados/img/marcasitio.webp",
+   "modelos": [
+    {
+     "id": "peana",
+     "nombre": "Nombre de pie",
+     "imagen": "personalizados/img/marcasitio.webp",
+     "forma": "peana",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "Lucía",
+       "fuente": "parisienne",
+       "max": 12
+      }
+     ],
+     "colores": [
+      "oro",
+      "oro"
+     ]
+    },
+    {
+     "id": "placa",
+     "nombre": "Placa con nombre",
+     "imagen": "personalizados/img/marcasitio-placa.webp",
+     "forma": "placa",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "Lucía",
+       "fuente": "great-vibes",
+       "max": 12
+      }
+     ],
+     "colores": [
+      "blanco",
+      "oro"
+     ]
+    },
+    {
+     "id": "etiqueta",
+     "nombre": "Etiqueta colgante",
+     "imagen": "personalizados/img/marcasitio-etiqueta.webp",
+     "forma": "etiqueta",
+     "lineas": [
+      {
+       "etq": "Nombre",
+       "def": "Pablo",
+       "fuente": "dancing-script",
+       "max": 10
+      }
+     ],
+     "colores": [
+      "salvia",
+      "blanco"
+     ]
+    }
+   ],
+   "colorPieza": "oro",
+   "colorTexto": "oro",
    "presupuesto": true,
    "imagenOrientativa": true,
    "minimo": 20
@@ -1133,33 +1191,99 @@
   {
    "ref": "SD-MESA",
    "nombre": "Número de mesa",
-   "sub": "Placa en arco con peana",
+   "sub": "Para cada mesa del banquete",
    "categoria": "SENVA Details",
    "linea": "Personalizados",
    "seccion": "detalles-de-boda-personalizados",
    "precio": 6.0,
    "porUnidad": true,
-   "descripcion": "Placa en arco con «Mesa» y el número en relieve, sobre peana a juego. También con el nombre de la mesa en lugar del número.",
-   "medidas": "110 × 160 mm",
+   "descripcion": "Con «Mesa» y el número en relieve, o con el nombre de la mesa en lugar del número. Sobre peana a juego.",
+   "medidas": "110 × 160 mm aprox.",
    "colores": [
     "Blanco y salvia",
     "Blanco y oro",
-    "Arena y terracota"
+    "Crema y terracota"
    ],
    "imagen": "personalizados/img/mesa.webp",
+   "modelos": [
+    {
+     "id": "arco",
+     "nombre": "En arco",
+     "imagen": "personalizados/img/mesa.webp",
+     "forma": "arco",
+     "lineas": [
+      {
+       "etq": "Encabezado",
+       "def": "Mesa",
+       "fuente": "parisienne",
+       "max": 10
+      },
+      {
+       "etq": "Número o nombre",
+       "def": "7",
+       "fuente": "playfair-display",
+       "max": 8
+      }
+     ]
+    },
+    {
+     "id": "rect",
+     "nombre": "Rectangular",
+     "imagen": "personalizados/img/mesa-rect.webp",
+     "forma": "rect-v",
+     "lineas": [
+      {
+       "etq": "Encabezado",
+       "def": "Mesa",
+       "fuente": "pinyon-script",
+       "max": 10
+      },
+      {
+       "etq": "Número o nombre",
+       "def": "12",
+       "fuente": "cormorant-garamond",
+       "max": 8
+      }
+     ],
+     "colores": [
+      "crema",
+      "terracota"
+     ]
+    },
+    {
+     "id": "numero",
+     "nombre": "Número de pie",
+     "imagen": "personalizados/img/mesa-numero.webp",
+     "forma": "numero",
+     "lineas": [
+      {
+       "etq": "Número",
+       "def": "7",
+       "fuente": "playfair-display",
+       "max": 3
+      }
+     ],
+     "colores": [
+      "oro",
+      "blanco"
+     ]
+    }
+   ],
+   "colorPieza": "blanco",
+   "colorTexto": "salvia",
    "presupuesto": true,
    "imagenOrientativa": true
   },
   {
    "ref": "SD-TOPPER",
    "nombre": "Figura para la tarta",
-   "sub": "Vuestros nombres y la fecha",
+   "sub": "Para coronar la tarta",
    "categoria": "SENVA Details",
    "linea": "Personalizados",
    "seccion": "detalles-de-boda-personalizados",
    "precio": 29.0,
    "porUnidad": false,
-   "descripcion": "Vuestros nombres en letra caligráfica sobre una barra con la fecha de la boda, con dos varillas para clavar en la tarta.",
+   "descripcion": "Con vuestros nombres, una frase o vuestras iniciales, y dos varillas para clavar en la tarta.",
    "medidas": "Unos 120 × 60 mm",
    "colores": [
     "Oro",
@@ -1168,27 +1292,170 @@
     "Rosa"
    ],
    "imagen": "personalizados/img/topper.webp",
+   "modelos": [
+    {
+     "id": "nombres",
+     "nombre": "Nombres y fecha",
+     "imagen": "personalizados/img/topper.webp",
+     "forma": "barra",
+     "lineas": [
+      {
+       "etq": "Nombres",
+       "def": "Ana & Luis",
+       "fuente": "parisienne",
+       "max": 16
+      },
+      {
+       "etq": "Fecha",
+       "def": "12.09.2027",
+       "fuente": "montserrat",
+       "max": 14
+      }
+     ],
+     "colores": [
+      "oro",
+      "blanco"
+     ]
+    },
+    {
+     "id": "frase",
+     "nombre": "Frase",
+     "imagen": "personalizados/img/topper-siquiero.webp",
+     "forma": "libre",
+     "lineas": [
+      {
+       "etq": "Frase",
+       "def": "Sí, quiero",
+       "fuente": "great-vibes",
+       "max": 16
+      }
+     ],
+     "colores": [
+      "oro",
+      "oro"
+     ]
+    },
+    {
+     "id": "iniciales",
+     "nombre": "Iniciales y corazón",
+     "imagen": "personalizados/img/topper-iniciales.webp",
+     "forma": "iniciales",
+     "lineas": [
+      {
+       "etq": "Inicial 1",
+       "def": "A",
+       "fuente": "playfair-display",
+       "max": 2
+      },
+      {
+       "etq": "Inicial 2",
+       "def": "L",
+       "fuente": "playfair-display",
+       "max": 2
+      }
+     ],
+     "colores": [
+      "negro",
+      "terracota"
+     ]
+    }
+   ],
+   "colorPieza": "oro",
+   "colorTexto": "oro",
    "presupuesto": true,
    "imagenOrientativa": true
   },
   {
    "ref": "SD-RECUERDO",
    "nombre": "Llavero recuerdo",
-   "sub": "Iniciales y fecha de la boda",
+   "sub": "Detalle para los invitados",
    "categoria": "SENVA Details",
    "linea": "Personalizados",
    "seccion": "detalles-de-boda-personalizados",
    "precio": 2.5,
    "porUnidad": true,
-   "descripcion": "Llavero redondo con vuestras iniciales y la fecha en relieve y anilla de acero. Un detalle útil que los invitados sí usan.",
-   "medidas": "Ø 44 mm",
+   "descripcion": "Llavero con vuestras iniciales y la fecha en relieve y anilla de acero. Un detalle útil que los invitados sí usan.",
+   "medidas": "44 a 54 mm según el modelo",
    "colores": [
     "Blanco",
     "Salvia",
     "Arena",
-    "Rosa"
+    "Rosa",
+    "Terracota"
    ],
    "imagen": "personalizados/img/recuerdo.webp",
+   "modelos": [
+    {
+     "id": "redondo",
+     "nombre": "Redondo",
+     "imagen": "personalizados/img/recuerdo.webp",
+     "forma": "redondo",
+     "lineas": [
+      {
+       "etq": "Iniciales",
+       "def": "A&L",
+       "fuente": "parisienne",
+       "max": 6
+      },
+      {
+       "etq": "Fecha",
+       "def": "12.09.2027",
+       "fuente": "montserrat",
+       "max": 14
+      }
+     ]
+    },
+    {
+     "id": "corazon",
+     "nombre": "Corazón",
+     "imagen": "personalizados/img/recuerdo-corazon.webp",
+     "forma": "corazon",
+     "lineas": [
+      {
+       "etq": "Iniciales",
+       "def": "A&L",
+       "fuente": "parisienne",
+       "max": 6
+      },
+      {
+       "etq": "Fecha",
+       "def": "12.09.2027",
+       "fuente": "montserrat",
+       "max": 14
+      }
+     ],
+     "colores": [
+      "rosa",
+      "blanco"
+     ]
+    },
+    {
+     "id": "rect",
+     "nombre": "Rectangular",
+     "imagen": "personalizados/img/recuerdo-rect.webp",
+     "forma": "rect-h",
+     "lineas": [
+      {
+       "etq": "Iniciales",
+       "def": "A&L",
+       "fuente": "dancing-script",
+       "max": 8
+      },
+      {
+       "etq": "Fecha",
+       "def": "12.09.2027",
+       "fuente": "montserrat",
+       "max": 14
+      }
+     ],
+     "colores": [
+      "arena",
+      "blanco"
+     ]
+    }
+   ],
+   "colorPieza": "salvia",
+   "colorTexto": "blanco",
    "presupuesto": true,
    "imagenOrientativa": true,
    "minimo": 25
@@ -1202,16 +1469,183 @@
    "seccion": "detalles-de-boda-personalizados",
    "precio": 59.0,
    "porUnidad": false,
-   "descripcion": "Placa de bienvenida con vuestros nombres y la fecha en relieve, para el atril o la mesa de entrada. Texto a vuestra elección.",
-   "medidas": "300 × 210 mm",
+   "descripcion": "Placa de bienvenida con vuestros nombres y la fecha en relieve, para el atril o la mesa de entrada.",
+   "medidas": "300 × 210 mm o 200 × 280 mm",
    "colores": [
     "Blanco y salvia",
     "Blanco y oro",
-    "Arena y terracota"
+    "Crema y terracota"
    ],
    "imagen": "personalizados/img/cartel.webp",
+   "modelos": [
+    {
+     "id": "horizontal",
+     "nombre": "Horizontal",
+     "imagen": "personalizados/img/cartel.webp",
+     "forma": "cartel-h",
+     "lineas": [
+      {
+       "etq": "Saludo",
+       "def": "Bienvenidos",
+       "fuente": "parisienne",
+       "max": 14
+      },
+      {
+       "etq": "Línea pequeña",
+       "def": "a la boda de",
+       "fuente": "montserrat",
+       "max": 22
+      },
+      {
+       "etq": "Nombres",
+       "def": "Ana & Luis",
+       "fuente": "parisienne",
+       "max": 16
+      },
+      {
+       "etq": "Fecha",
+       "def": "12 de septiembre de 2027",
+       "fuente": "montserrat",
+       "max": 28
+      }
+     ]
+    },
+    {
+     "id": "arco",
+     "nombre": "En arco",
+     "imagen": "personalizados/img/cartel-arco.webp",
+     "forma": "cartel-arco",
+     "lineas": [
+      {
+       "etq": "Saludo",
+       "def": "Bienvenidos",
+       "fuente": "great-vibes",
+       "max": 14
+      },
+      {
+       "etq": "Línea pequeña",
+       "def": "a nuestra boda",
+       "fuente": "montserrat",
+       "max": 22
+      },
+      {
+       "etq": "Nombres",
+       "def": "Marta & Dani",
+       "fuente": "great-vibes",
+       "max": 16
+      },
+      {
+       "etq": "Fecha",
+       "def": "20 · 06 · 2027",
+       "fuente": "montserrat",
+       "max": 22
+      }
+     ],
+     "colores": [
+      "crema",
+      "terracota"
+     ]
+    }
+   ],
+   "colorPieza": "blanco",
+   "colorTexto": "salvia",
    "presupuesto": true,
    "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-ALIANZAS",
+   "nombre": "Caja para las alianzas",
+   "sub": "Para llevar los anillos al altar",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": "detalles-de-boda-personalizados",
+   "precio": 25.0,
+   "porUnidad": false,
+   "descripcion": "Caja redonda con cojín y hueco para las dos alianzas. En la tapa, vuestras iniciales y la fecha.",
+   "medidas": "Ø 80 mm",
+   "colores": [
+    "Blanco y oro",
+    "Crema y salvia",
+    "Negro y oro"
+   ],
+   "imagen": "personalizados/img/alianzas.webp",
+   "modelos": [
+    {
+     "id": "redonda",
+     "nombre": "Redonda",
+     "imagen": "personalizados/img/alianzas.webp",
+     "forma": "caja",
+     "lineas": [
+      {
+       "etq": "Iniciales",
+       "def": "A & L",
+       "fuente": "great-vibes",
+       "max": 8
+      },
+      {
+       "etq": "Fecha",
+       "def": "12.09.2027",
+       "fuente": "montserrat",
+       "max": 14
+      }
+     ]
+    }
+   ],
+   "colorPieza": "blanco",
+   "colorTexto": "oro",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-POSAVASOS",
+   "nombre": "Posavasos personalizado",
+   "sub": "Con iniciales o con tu logotipo",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": [
+    "detalles-de-boda-personalizados",
+    "regalos-de-empresa-personalizados"
+   ],
+   "precio": 4.5,
+   "porUnidad": true,
+   "descripcion": "Posavasos de 100 mm con vuestras iniciales y la fecha, o con el logotipo de tu empresa. Para regalar a los invitados o en juegos para la oficina.",
+   "medidas": "Ø 100 mm",
+   "colores": [
+    "Arena",
+    "Blanco",
+    "Salvia",
+    "Negro",
+    "Colores de tu marca"
+   ],
+   "imagen": "personalizados/img/posavasos.webp",
+   "modelos": [
+    {
+     "id": "iniciales",
+     "nombre": "Iniciales y fecha",
+     "imagen": "personalizados/img/posavasos.webp",
+     "forma": "posavasos",
+     "lineas": [
+      {
+       "etq": "Texto",
+       "def": "A & L",
+       "fuente": "great-vibes",
+       "max": 10
+      },
+      {
+       "etq": "Fecha",
+       "def": "12.09.2027",
+       "fuente": "montserrat",
+       "max": 14
+      }
+     ],
+     "logo": true
+    }
+   ],
+   "colorPieza": "arena",
+   "colorTexto": "blanco",
+   "presupuesto": true,
+   "imagenOrientativa": true,
+   "minimo": 12
   },
   {
    "ref": "SD-CASA",
@@ -1222,19 +1656,244 @@
    "seccion": "regalos-de-empresa-personalizados",
    "precio": 4.5,
    "porUnidad": true,
-   "descripcion": "Llavero en forma de casa con «Bienvenidos a casa» y el logotipo de tu inmobiliaria o promotora. El detalle que el cliente guarda cuando recoge las llaves.",
-   "medidas": "46 × 58 mm",
+   "descripcion": "Llavero con «Bienvenidos a casa» y el logotipo de tu inmobiliaria o promotora. El detalle que el cliente guarda cuando recoge las llaves.",
+   "medidas": "46 × 58 mm o 85 × 40 mm",
    "colores": [
     "Rosa",
     "Azul",
     "Blanco",
     "Salvia",
+    "Negro",
     "Colores de tu marca"
    ],
    "imagen": "personalizados/img/inmobiliaria.webp",
+   "modelos": [
+    {
+     "id": "casa",
+     "nombre": "Casa",
+     "imagen": "personalizados/img/inmobiliaria.webp",
+     "forma": "casa",
+     "lineas": [
+      {
+       "etq": "Texto",
+       "def": "Bienvenidos",
+       "fuente": "parisienne",
+       "max": 12
+      },
+      {
+       "etq": "Segunda línea",
+       "def": "a casa",
+       "fuente": "montserrat",
+       "max": 12
+      }
+     ],
+     "logo": true
+    },
+    {
+     "id": "llave",
+     "nombre": "Llave",
+     "imagen": "personalizados/img/inmobiliaria-llave.webp",
+     "forma": "llave",
+     "lineas": [
+      {
+       "etq": "Texto",
+       "def": "Bienvenidos",
+       "fuente": "parisienne",
+       "max": 12
+      }
+     ],
+     "logo": true,
+     "colores": [
+      "negro",
+      "blanco"
+     ]
+    }
+   ],
+   "colorPieza": "rosa",
+   "colorTexto": "negro",
    "presupuesto": true,
    "imagenOrientativa": true,
    "minimo": 25
+  },
+  {
+   "ref": "SD-LLAVERO-LOGO",
+   "nombre": "Llavero con tu logotipo",
+   "sub": "Regalo de empresa y de eventos",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": "regalos-de-empresa-personalizados",
+   "precio": 3.9,
+   "porUnidad": true,
+   "descripcion": "Llavero con el logotipo de tu empresa en relieve y anilla de acero. Para clientes, ferias, plantilla o eventos.",
+   "medidas": "44 mm o 54 × 34 mm",
+   "colores": [
+    "Blanco",
+    "Negro",
+    "Azul",
+    "Terracota",
+    "Colores de tu marca"
+   ],
+   "imagen": "personalizados/img/logo-redondo.webp",
+   "modelos": [
+    {
+     "id": "redondo",
+     "nombre": "Redondo",
+     "imagen": "personalizados/img/logo-redondo.webp",
+     "forma": "redondo",
+     "lineas": [
+      {
+       "etq": "Texto (opcional)",
+       "def": "",
+       "fuente": "montserrat",
+       "max": 14
+      }
+     ],
+     "logo": true
+    },
+    {
+     "id": "rect",
+     "nombre": "Rectangular",
+     "imagen": "personalizados/img/logo-rect.webp",
+     "forma": "rect-h",
+     "lineas": [
+      {
+       "etq": "Texto (opcional)",
+       "def": "",
+       "fuente": "montserrat",
+       "max": 14
+      }
+     ],
+     "logo": true,
+     "colores": [
+      "terracota",
+      "blanco"
+     ]
+    }
+   ],
+   "colorPieza": "negro",
+   "colorTexto": "blanco",
+   "presupuesto": true,
+   "imagenOrientativa": true,
+   "minimo": 25
+  },
+  {
+   "ref": "SD-SOPORTE",
+   "nombre": "Soporte de móvil con logotipo",
+   "sub": "Para la mesa de trabajo",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": "regalos-de-empresa-personalizados",
+   "precio": 9.0,
+   "porUnidad": true,
+   "descripcion": "Soporte para el móvil con el logotipo en el frontal. El regalo de empresa que se queda en la mesa todo el año.",
+   "medidas": "76 × 80 × 120 mm",
+   "colores": [
+    "Blanco",
+    "Negro",
+    "Azul",
+    "Colores de tu marca"
+   ],
+   "imagen": "personalizados/img/soporte-movil.webp",
+   "modelos": [
+    {
+     "id": "frontal",
+     "nombre": "Logotipo en el frontal",
+     "imagen": "personalizados/img/soporte-movil.webp",
+     "forma": "soporte",
+     "lineas": [
+      {
+       "etq": "Texto (opcional)",
+       "def": "",
+       "fuente": "montserrat",
+       "max": 16
+      }
+     ],
+     "logo": true
+    }
+   ],
+   "colorPieza": "blanco",
+   "colorTexto": "azul",
+   "presupuesto": true,
+   "imagenOrientativa": true,
+   "minimo": 10
+  },
+  {
+   "ref": "SD-TARJETERO",
+   "nombre": "Tarjetero con logotipo",
+   "sub": "Para la mesa o el mostrador",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": "regalos-de-empresa-personalizados",
+   "precio": 12.0,
+   "porUnidad": true,
+   "descripcion": "Soporte para tarjetas de visita con tu logotipo en el frontal. Para el mostrador, la recepción o cada mesa de la oficina.",
+   "medidas": "96 × 40 × 24 mm",
+   "colores": [
+    "Negro y oro",
+    "Blanco y negro",
+    "Colores de tu marca"
+   ],
+   "imagen": "personalizados/img/tarjetero.webp",
+   "modelos": [
+    {
+     "id": "frontal",
+     "nombre": "Logotipo en el frontal",
+     "imagen": "personalizados/img/tarjetero.webp",
+     "forma": "tarjetero",
+     "lineas": [
+      {
+       "etq": "Texto (opcional)",
+       "def": "",
+       "fuente": "montserrat",
+       "max": 16
+      }
+     ],
+     "logo": true
+    }
+   ],
+   "colorPieza": "negro",
+   "colorTexto": "oro",
+   "presupuesto": true,
+   "imagenOrientativa": true
+  },
+  {
+   "ref": "SD-LOGO-3D",
+   "nombre": "Logotipo de sobremesa",
+   "sub": "Tu marca en volumen",
+   "categoria": "SENVA Details",
+   "linea": "Personalizados",
+   "seccion": "regalos-de-empresa-personalizados",
+   "precio": 39.0,
+   "porUnidad": false,
+   "descripcion": "Tu logotipo y el nombre de la empresa en volumen sobre una peana. Para el mostrador, la recepción o el escaparate.",
+   "medidas": "Hasta 200 × 45 × 60 mm",
+   "colores": [
+    "Negro y blanco",
+    "Blanco y negro",
+    "Colores de tu marca"
+   ],
+   "imagen": "personalizados/img/logo-sobremesa.webp",
+   "modelos": [
+    {
+     "id": "peana",
+     "nombre": "Sobre peana",
+     "imagen": "personalizados/img/logo-sobremesa.webp",
+     "forma": "sobremesa",
+     "lineas": [
+      {
+       "etq": "Nombre de la empresa",
+       "def": "TU MARCA",
+       "fuente": "archivo-black",
+       "max": 14
+      }
+     ],
+     "logo": true
+    }
+   ],
+   "colorPieza": "negro",
+   "colorTexto": "blanco",
+   "presupuesto": true,
+   "imagenOrientativa": true
   }
  ]
 }

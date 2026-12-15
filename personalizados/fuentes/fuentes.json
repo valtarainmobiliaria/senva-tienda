@@ -1,0 +1,368 @@
+[
+{
+"id": "great-vibes",
+"nombre": "Great Vibes",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "parisienne",
+"nombre": "Parisienne",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "allura",
+"nombre": "Allura",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "alex-brush",
+"nombre": "Alex Brush",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "pinyon-script",
+"nombre": "Pinyon Script",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "dancing-script",
+"nombre": "Dancing Script",
+"peso": 700,
+"cat": "Caligráfica"
+},
+{
+"id": "satisfy",
+"nombre": "Satisfy",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "kaushan-script",
+"nombre": "Kaushan Script",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "pacifico",
+"nombre": "Pacifico",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "yellowtail",
+"nombre": "Yellowtail",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "cookie",
+"nombre": "Cookie",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "rouge-script",
+"nombre": "Rouge Script",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "arizonia",
+"nombre": "Arizonia",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "petit-formal-script",
+"nombre": "Petit Formal Script",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "lobster",
+"nombre": "Lobster",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "courgette",
+"nombre": "Courgette",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "damion",
+"nombre": "Damion",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "mr-dafoe",
+"nombre": "Mr Dafoe",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "norican",
+"nombre": "Norican",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "playball",
+"nombre": "Playball",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "grand-hotel",
+"nombre": "Grand Hotel",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "marck-script",
+"nombre": "Marck Script",
+"peso": 400,
+"cat": "Caligráfica"
+},
+{
+"id": "caveat",
+"nombre": "Caveat",
+"peso": 700,
+"cat": "Manuscrita"
+},
+{
+"id": "kalam",
+"nombre": "Kalam",
+"peso": 700,
+"cat": "Manuscrita"
+},
+{
+"id": "patrick-hand",
+"nombre": "Patrick Hand",
+"peso": 400,
+"cat": "Manuscrita"
+},
+{
+"id": "gochi-hand",
+"nombre": "Gochi Hand",
+"peso": 400,
+"cat": "Manuscrita"
+},
+{
+"id": "indie-flower",
+"nombre": "Indie Flower",
+"peso": 400,
+"cat": "Manuscrita"
+},
+{
+"id": "shadows-into-light",
+"nombre": "Shadows Into Light",
+"peso": 400,
+"cat": "Manuscrita"
+},
+{
+"id": "amatic-sc",
+"nombre": "Amatic SC",
+"peso": 700,
+"cat": "Manuscrita"
+},
+{
+"id": "permanent-marker",
+"nombre": "Permanent Marker",
+"peso": 400,
+"cat": "Manuscrita"
+},
+{
+"id": "playfair-display",
+"nombre": "Playfair Display",
+"peso": 700,
+"cat": "Clásica"
+},
+{
+"id": "cinzel",
+"nombre": "Cinzel",
+"peso": 700,
+"cat": "Clásica"
+},
+{
+"id": "abril-fatface",
+"nombre": "Abril Fatface",
+"peso": 400,
+"cat": "Clásica"
+},
+{
+"id": "dm-serif-display",
+"nombre": "DM Serif Display",
+"peso": 400,
+"cat": "Clásica"
+},
+{
+"id": "bodoni-moda",
+"nombre": "Bodoni Moda",
+"peso": 700,
+"cat": "Clásica"
+},
+{
+"id": "libre-baskerville",
+"nombre": "Libre Baskerville",
+"peso": 700,
+"cat": "Clásica"
+},
+{
+"id": "prata",
+"nombre": "Prata",
+"peso": 400,
+"cat": "Clásica"
+},
+{
+"id": "yeseva-one",
+"nombre": "Yeseva One",
+"peso": 400,
+"cat": "Clásica"
+},
+{
+"id": "marcellus",
+"nombre": "Marcellus",
+"peso": 400,
+"cat": "Clásica"
+},
+{
+"id": "cormorant-garamond",
+"nombre": "Cormorant Garamond",
+"peso": 700,
+"cat": "Clásica"
+},
+{
+"id": "italiana",
+"nombre": "Italiana",
+"peso": 400,
+"cat": "Clásica"
+},
+{
+"id": "montserrat",
+"nombre": "Montserrat",
+"peso": 700,
+"cat": "Moderna"
+},
+{
+"id": "poppins",
+"nombre": "Poppins",
+"peso": 600,
+"cat": "Moderna"
+},
+{
+"id": "raleway",
+"nombre": "Raleway",
+"peso": 700,
+"cat": "Moderna"
+},
+{
+"id": "josefin-sans",
+"nombre": "Josefin Sans",
+"peso": 700,
+"cat": "Moderna"
+},
+{
+"id": "bebas-neue",
+"nombre": "Bebas Neue",
+"peso": 400,
+"cat": "Moderna"
+},
+{
+"id": "oswald",
+"nombre": "Oswald",
+"peso": 600,
+"cat": "Moderna"
+},
+{
+"id": "quicksand",
+"nombre": "Quicksand",
+"peso": 700,
+"cat": "Moderna"
+},
+{
+"id": "league-spartan",
+"nombre": "League Spartan",
+"peso": 700,
+"cat": "Moderna"
+},
+{
+"id": "archivo-black",
+"nombre": "Archivo Black",
+"peso": 400,
+"cat": "Moderna"
+},
+{
+"id": "outfit",
+"nombre": "Outfit",
+"peso": 600,
+"cat": "Moderna"
+},
+{
+"id": "comfortaa",
+"nombre": "Comfortaa",
+"peso": 700,
+"cat": "Divertida"
+},
+{
+"id": "fredoka",
+"nombre": "Fredoka",
+"peso": 600,
+"cat": "Divertida"
+},
+{
+"id": "baloo-2",
+"nombre": "Baloo 2",
+"peso": 700,
+"cat": "Divertida"
+},
+{
+"id": "righteous",
+"nombre": "Righteous",
+"peso": 400,
+"cat": "Divertida"
+},
+{
+"id": "bungee",
+"nombre": "Bungee",
+"peso": 400,
+"cat": "Divertida"
+},
+{
+"id": "lilita-one",
+"nombre": "Lilita One",
+"peso": 400,
+"cat": "Divertida"
+},
+{
+"id": "chewy",
+"nombre": "Chewy",
+"peso": 400,
+"cat": "Divertida"
+},
+{
+"id": "sniglet",
+"nombre": "Sniglet",
+"peso": 800,
+"cat": "Divertida"
+},
+{
+"id": "titan-one",
+"nombre": "Titan One",
+"peso": 400,
+"cat": "Divertida"
+},
+{
+"id": "rye",
+"nombre": "Rye",
+"peso": 400,
+"cat": "Divertida"
+}
+]

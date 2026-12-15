@@ -80,7 +80,7 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="top" id="top"><div class="barra">
   <a class="logo" href="{p}" aria-label="{e(S["nombre"])}, inicio"><img src="{raiz}img/logo-claro.png" alt="SENVA" width="900" height="277"><span>Details</span></a>
-  <nav aria-label="Principal"><a href="{p}#categorias">Qué hacemos</a><a href="{p}#como">Cómo pedir</a><a href="{raiz}index.html#cesta">Cesta</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
+  <nav aria-label="Principal"><a href="{p}#catalogo">Catálogo</a><a href="{p}disena/">Diseñador</a><a href="{p}#como">Cómo pedir</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
 </div></header>
 <main id="contenido">
 {cuerpo}
@@ -139,8 +139,8 @@ def bloque_presupuesto(tema, T):
     <div class="par"><label>Unidades<input name="uds" inputmode="numeric" placeholder="Por ejemplo, 15"></label>
     <label>Lo necesitas para<input name="fecha" placeholder="Fecha o «sin prisa»"></label></div>
     <label>Qué necesitas<textarea name="idea" rows="4" required placeholder="Para quién es, qué texto lleva, colores…"></textarea></label>
-    <button class="btn">Pedir presupuesto por WhatsApp</button>
-    <p class="nota">Se abre WhatsApp con tu mensaje ya escrito.</p>
+    <button class="btn">Pedir presupuesto</button>
+    <p class="nota">Se abre tu correo con el mensaje ya escrito.</p>
   </form>
 </div></section>"""
 
@@ -156,17 +156,31 @@ def ld_faq(faq):
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
 
 
+def secciones(p):
+    s = p.get("seccion")
+    return s if isinstance(s, list) else [s]
+
+
 def tarjeta_presupuesto(p, raiz, destino="#presupuesto"):
     precio = ("Desde " if p.get("porUnidad") else "") + eur(p["precio"]) + (" / ud" if p.get("porUnidad") else "")
     minimo = f'<span class="grupo">Mínimo {p["minimo"]} uds</span>' if p.get("minimo") else ""
     aviso = '<span class="orient">Imagen orientativa</span>' if p.get("imagenOrientativa") else ""
     colores = f'<p class="cols">{e(" · ".join(p["colores"]))}</p>' if p.get("colores") else ""
+    mods = p.get("modelos") or []
+    chips = ""
+    if len(mods) > 1:
+        chips = ('<div class="modelos" role="group" aria-label="Modelos">' + "".join(
+            f'<button type="button" data-img="{raiz}{e(m["imagen"])}" data-m="{e(m["id"])}" aria-pressed="{str(i == 0).lower()}">'
+            f'<img src="{raiz}{e(m["imagen"])}" alt="" width="52" height="52" loading="lazy"><span>{e(m["nombre"])}</span></button>'
+            for i, m in enumerate(mods)) + "</div>")
+    nmods = f'<span class="nmods">{len(mods)} modelos</span>' if len(mods) > 1 else ""
+    disena = f'<a class="btn" href="{raiz}personalizados/disena/?p={e(p["ref"])}&amp;m={e(mods[0]["id"])}" data-disena>Diséñalo</a>' if mods else ""
     return f"""<article class="prod rv" id="{e(p["ref"])}">
-  <div class="foto"><img src="{raiz}{e(p["imagen"])}" alt="{e(p["nombre"] + ", " + p.get("sub", "").lower())}" loading="lazy" width="900" height="900">{aviso}</div>
-  <h3>{e(p["nombre"])}</h3><p class="it">{e(p.get("sub", ""))}</p><p>{e(p.get("descripcion", ""))}</p>
+  <div class="foto"><img src="{raiz}{e(p["imagen"])}" alt="{e(p["nombre"] + ", " + p.get("sub", "").lower())}" loading="lazy" width="900" height="900">{aviso}{nmods}</div>
+  {chips}<h3>{e(p["nombre"])}</h3><p class="it">{e(p.get("sub", ""))}</p><p>{e(p.get("descripcion", ""))}</p>
   <p class="med">{e(p.get("medidas", ""))}</p>{colores}
   <p class="precio">{precio} {minimo}</p>
-  <a class="btn" href="{destino}" data-pide="{e(p["nombre"])}">Pedir presupuesto</a>
+  <p class="acciones">{disena}<a class="btn linea" href="{destino}" data-pide="{e(p["nombre"])}">Presupuesto</a></p>
 </article>"""
 
 
@@ -229,13 +243,19 @@ def main():
 
     catalogo = ""
     if prods:
-        catalogo = ('<section class="sec" id="catalogo"><div class="ancho"><div class="cab rv"><span class="etq">Catálogo</span><h2>Piezas para<br><em>pedir ya</em></h2></div><div class="rejilla">'
-                    + "".join(tarjeta_presupuesto(p, "../", p["seccion"] + "/#presupuesto") for p in prods)
-                    + '</div><p class="nota rv">Las imágenes son orientativas: cada pieza se fabrica con vuestro texto y vuestros colores, y antes de fabricar os enviamos la vista previa.</p></div></section>')
+        def bloque(titulo, lista):
+            return (f'<h3 class="sub-cat rv">{titulo}</h3><div class="rejilla">'
+                    + "".join(tarjeta_presupuesto(p, "../", secciones(p)[0] + "/#presupuesto") for p in lista) + "</div>")
+        bodas = [p for p in prods if "boda" in secciones(p)[0]]
+        empresas = [p for p in prods if p not in bodas]
+        catalogo = ('<section class="sec" id="catalogo"><div class="ancho"><div class="cab rv"><span class="etq">Catálogo</span><h2>Piezas para<br><em>pedir ya</em></h2>'
+                    '<p class="intro-cat">Elige el modelo, prueba tu texto con más de 60 tipografías y sube tu logotipo para ver cómo queda. <a href="disena/">Abrir el diseñador →</a></p></div>'
+                    + bloque("Para bodas", bodas) + bloque("Para empresas", empresas)
+                    + '<p class="nota rv">Las imágenes son orientativas: cada pieza se fabrica con vuestro texto y vuestros colores, y antes de fabricar os enviamos la vista previa.</p></div></section>')
     pasos = "".join(f'<li class="rv" style="--i:{n}"><strong>{e(a)}</strong><span>{e(b)}</span></li>' for n, (a, b) in enumerate(S["pasos"]))
     cuerpo = f"""{heroe(etiqueta="Taller propio · " + T["lugar"], h1=S["h1"], entrada=S["entrada"],
                   ejemplos=["Lucía", "Ana & Luis", "Mesa 7", "Bienvenidos", "Marta & Dani", "12.09.27"],
-                  extra=' <a class="btn linea" href="#catalogo">Ver el catálogo</a>')}
+                  extra=' <a class="btn linea" href="disena/">Diséñalo tú</a>')}
 {cinta(cats, "")}
 {catalogo}
 <section class="sec" id="categorias"><div class="ancho"><div class="cab rv"><span class="etq">Qué hacemos</span><h2>Un personalizado<br><em>para cada ocasión</em></h2></div>
@@ -260,7 +280,7 @@ def main():
     # ---------- Categorías ----------
     for c in cats:
         ruta = f'personalizados/{c["slug"]}/'
-        mios = [p for p in prods if p.get("seccion") == c["slug"]]
+        mios = [p for p in prods if c["slug"] in secciones(p)]
         if mios:
             tienda = ('<section class="sec" id="tienda"><div class="ancho"><div class="cab rv"><span class="etq">Catálogo</span><h2>Piezas para <em>pedir ya</em></h2></div><div class="rejilla">'
                       + "".join(tarjeta(p, "../../", T) for p in mios) + "</div></div></section>")
@@ -278,14 +298,51 @@ def main():
 </div></section>
 <section class="sec panel"><div class="ancho"><div class="cab rv"><span class="etq">Cómo pedir</span><h2>Tres pasos,<br><em>sin sorpresas</em></h2></div>
   <ol class="pasos">{pasos}</ol></div></section>
-{bloque_faq(c["faq"] + S["faq"][3:5])}
+{bloque_faq(c["faq"] + S["faq"][3:7])}
 {bloque_presupuesto(c["nombre"].lower(), T)}
 <section class="sec"><div class="ancho"><div class="cab rv"><span class="etq">También hacemos</span><h2>Sigue <em>mirando</em></h2></div><div class="rej-cat">{"".join(carta(o, cats.index(o), "../") for o in otras[:4])}</div></div></section>"""
-        datos = [migas([("SENVA Details", "personalizados/"), (c["nombre"], ruta)], base), ld_faq(c["faq"] + S["faq"][3:5])]
+        datos = [migas([("SENVA Details", "personalizados/"), (c["nombre"], ruta)], base), ld_faq(c["faq"] + S["faq"][3:7])]
         datos += [ld_producto(p, T, base + "/" + ruta) for p in mios]
         escribir(os.path.join(c["slug"], "index.html"),
                  pagina(raiz="../../", ruta=ruta, titulo=c["titulo"], descripcion=c["descripcion"], cuerpo=cuerpo, datos=datos, **comunes))
         rutas.append(ruta)
+
+    # ---------- Diseñador ----------
+    cuerpo = """<section class="sec dise"><div class="ancho">
+  <nav class="migas" aria-label="Estás en"><a href="../">SENVA Details</a> › <span>Diseñador</span></nav>
+  <div class="cab"><span class="etq">Diseñador</span><h1>Diséñalo y <em>míralo</em> antes de pedirlo</h1>
+  <p class="intro">Elige la pieza y el modelo, escribe tu texto, prueba las tipografías y los colores o sube tu logotipo. La vista previa es orientativa: antes de fabricar te enviamos la definitiva.</p></div>
+  <p id="d-cargando" class="nota">Cargando el diseñador…</p>
+  <div class="d-rej">
+    <div class="d-vista"><div class="d-lienzo"><svg id="lienzo" role="img" aria-label="Vista previa de tu pieza"></svg></div>
+      <p class="d-datos"><strong id="d-precio"></strong> <span id="d-medidas"></span></p>
+      <div class="d-pedido"><label>Unidades<input id="d-uds" inputmode="numeric" placeholder="Por ejemplo, 120"></label><label>Lo necesitas para<input id="d-fecha" placeholder="Fecha del evento"></label></div>
+      <p class="d-botones"><button type="button" class="btn" id="d-pedir">Pedir presupuesto</button><button type="button" class="btn linea" id="d-descargar">Descargar vista previa</button></p>
+      <p class="nota">Si subes tu logotipo, descarga la vista previa y envíanosla junto con el archivo original al contestar el mensaje.</p>
+      <figure class="d-foto"><img id="d-foto" alt="Imagen orientativa del modelo" width="900" height="900"><figcaption>Así queda el modelo (imagen orientativa)</figcaption></figure>
+    </div>
+    <div class="d-panel">
+      <div class="d-paso"><h2><b>1</b> Pieza</h2><select id="d-prod" aria-label="Pieza"></select></div>
+      <div class="d-paso"><h2><b>2</b> Modelo</h2><div id="d-modelos" class="d-modelos"></div></div>
+      <div class="d-paso"><h2><b>3</b> Texto</h2><div id="d-lineas"></div></div>
+      <div class="d-paso" id="d-logo" hidden><h2><b>4</b> Tu logotipo</h2>
+        <label class="d-subir"><input type="file" id="d-archivo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span>Subir logotipo o diseño</span><small>PNG, JPG o SVG. Se queda en tu navegador: no se sube a ningún sitio.</small></label>
+        <div id="d-logo-ajustes" hidden><p class="nota">Archivo: <span id="d-logo-nombre"></span>. Se fabrica en relieve a una sola tinta: ajusta qué parte del dibujo sale en relieve.</p>
+          <label>Qué entra en el relieve<input type="range" id="d-umbral" min="30" max="245" value="160"></label>
+          <label class="d-check"><input type="checkbox" id="d-invertir"> Invertir (para logotipos claros sobre fondo oscuro)</label>
+          <button type="button" class="btn linea" id="d-quitar">Quitar logotipo</button></div></div>
+      <div class="d-paso"><h2><b>5</b> Colores</h2><p class="d-et">Pieza</p><div id="d-cpieza" class="d-col"></div><p class="d-et">Texto y relieve</p><div id="d-ctexto" class="d-col"></div></div>
+      <div class="d-paso" id="d-fuentes"><h2><b>6</b> Tipografía <small>para «<span id="d-fuente-para"></span>»</small></h2>
+        <div id="d-cats" class="d-cats"></div><div id="d-rej" class="d-frej"></div></div>
+    </div>
+  </div>
+</div></section>
+""" + bloque_presupuesto("una pieza de SENVA Details", T)
+    pag = pagina(raiz="../../", ruta="personalizados/disena/", titulo="Diseñador de detalles personalizados | SENVA Details",
+                 descripcion="Prueba tu texto con más de 60 tipografías, elige colores y sube tu logotipo para ver cómo queda tu marcasitio, llavero o figura para la tarta antes de pedirlo.",
+                 cuerpo=cuerpo, datos=[migas([("SENVA Details", "personalizados/"), ("Diseñador", "personalizados/disena/")], base)], **comunes)
+    escribir(os.path.join("disena", "index.html"), pag.replace('<script src="../../personalizados/app.js" defer></script>', '<script src="../../personalizados/app.js" defer></script>\n<script src="../../personalizados/disena.js" defer></script>'))
+    rutas.append("personalizados/disena/")
 
     # ---------- Mapa del sitio ----------
     if base:

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diseñador de detalles personalizados | SENVA Details</title>
+<meta name="description" content="Prueba tu texto con más de 60 tipografías, elige colores y sube tu logotipo para ver cómo queda tu marcasitio, llavero o figura para la tarta antes de pedirlo.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="SENVA Details">
+<meta property="og:title" content="Diseñador de detalles personalizados | SENVA Details">
+<meta property="og:description" content="Prueba tu texto con más de 60 tipografías, elige colores y sube tu logotipo para ver cómo queda tu marcasitio, llavero o figura para la tarta antes de pedirlo.">
+<meta property="og:image" content="../../personalizados/compartir.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../img/icono.png">
+<link rel="preload" href="../../fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/lato-regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(../../fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"DejaVu Serif";src:url(../../fonts/dejavu-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:"Lato";src:url(../../fonts/lato-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Lato";src:url(../../fonts/lato-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+</style>
+<link rel="stylesheet" href="../../personalizados/estilo.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SENVA Details"}, {"@type": "ListItem", "position": 2, "name": "Diseñador"}]}</script>
+</head>
+<body data-raiz="../../" data-wa="34600000000">
+<div class="progreso" aria-hidden="true"></div><div class="foco" aria-hidden="true"></div><div class="grano" aria-hidden="true"></div>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+<header class="top" id="top"><div class="barra">
+  <a class="logo" href="../../personalizados/" aria-label="SENVA Details, inicio"><img src="../../img/logo-claro.png" alt="SENVA" width="900" height="277"><span>Details</span></a>
+  <nav aria-label="Principal"><a href="../../personalizados/#catalogo">Catálogo</a><a href="../../personalizados/disena/">Diseñador</a><a href="../../personalizados/#como">Cómo pedir</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
+</div></header>
+<main id="contenido">
+<section class="sec dise"><div class="ancho">
+  <nav class="migas" aria-label="Estás en"><a href="../">SENVA Details</a> › <span>Diseñador</span></nav>
+  <div class="cab"><span class="etq">Diseñador</span><h1>Diséñalo y <em>míralo</em> antes de pedirlo</h1>
+  <p class="intro">Elige la pieza y el modelo, escribe tu texto, prueba las tipografías y los colores o sube tu logotipo. La vista previa es orientativa: antes de fabricar te enviamos la definitiva.</p></div>
+  <p id="d-cargando" class="nota">Cargando el diseñador…</p>
+  <div class="d-rej">
+    <div class="d-vista"><div class="d-lienzo"><svg id="lienzo" role="img" aria-label="Vista previa de tu pieza"></svg></div>
+      <p class="d-datos"><strong id="d-precio"></strong> <span id="d-medidas"></span></p>
+      <div class="d-pedido"><label>Unidades<input id="d-uds" inputmode="numeric" placeholder="Por ejemplo, 120"></label><label>Lo necesitas para<input id="d-fecha" placeholder="Fecha del evento"></label></div>
+      <p class="d-botones"><button type="button" class="btn" id="d-pedir">Pedir presupuesto</button><button type="button" class="btn linea" id="d-descargar">Descargar vista previa</button></p>
+      <p class="nota">Si subes tu logotipo, descarga la vista previa y envíanosla junto con el archivo original al contestar el mensaje.</p>
+      <figure class="d-foto"><img id="d-foto" alt="Imagen orientativa del modelo" width="900" height="900"><figcaption>Así queda el modelo (imagen orientativa)</figcaption></figure>
+    </div>
+    <div class="d-panel">
+      <div class="d-paso"><h2><b>1</b> Pieza</h2><select id="d-prod" aria-label="Pieza"></select></div>
+      <div class="d-paso"><h2><b>2</b> Modelo</h2><div id="d-modelos" class="d-modelos"></div></div>
+      <div class="d-paso"><h2><b>3</b> Texto</h2><div id="d-lineas"></div></div>
+      <div class="d-paso" id="d-logo" hidden><h2><b>4</b> Tu logotipo</h2>
+        <label class="d-subir"><input type="file" id="d-archivo" accept="image/png,image/jpeg,image/svg+xml,image/webp"><span>Subir logotipo o diseño</span><small>PNG, JPG o SVG. Se queda en tu navegador: no se sube a ningún sitio.</small></label>
+        <div id="d-logo-ajustes" hidden><p class="nota">Archivo: <span id="d-logo-nombre"></span>. Se fabrica en relieve a una sola tinta: ajusta qué parte del dibujo sale en relieve.</p>
+          <label>Qué entra en el relieve<input type="range" id="d-umbral" min="30" max="245" value="160"></label>
+          <label class="d-check"><input type="checkbox" id="d-invertir"> Invertir (para logotipos claros sobre fondo oscuro)</label>
+          <button type="button" class="btn linea" id="d-quitar">Quitar logotipo</button></div></div>
+      <div class="d-paso"><h2><b>5</b> Colores</h2><p class="d-et">Pieza</p><div id="d-cpieza" class="d-col"></div><p class="d-et">Texto y relieve</p><div id="d-ctexto" class="d-col"></div></div>
+      <div class="d-paso" id="d-fuentes"><h2><b>6</b> Tipografía <small>para «<span id="d-fuente-para"></span>»</small></h2>
+        <div id="d-cats" class="d-cats"></div><div id="d-rej" class="d-frej"></div></div>
+    </div>
+  </div>
+</div></section>
+<section class="sec presu-sec" id="presupuesto"><div class="ancho dos">
+  <div class="rv"><span class="etq">Presupuesto en el día</span><h2>Cuéntanos qué necesitas</h2>
+  <p>Te respondemos con precio cerrado y una vista previa. Sin compromiso.</p>
+  <p class="nota">También por correo: <a href="mailto:senvastudios@gmail.com">senvastudios@gmail.com</a></p></div>
+  <form class="presu rv" data-tema="una pieza de SENVA Details">
+    <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+    <div class="par"><label>Unidades<input name="uds" inputmode="numeric" placeholder="Por ejemplo, 15"></label>
+    <label>Lo necesitas para<input name="fecha" placeholder="Fecha o «sin prisa»"></label></div>
+    <label>Qué necesitas<textarea name="idea" rows="4" required placeholder="Para quién es, qué texto lleva, colores…"></textarea></label>
+    <button class="btn">Pedir presupuesto</button>
+    <p class="nota">Se abre tu correo con el mensaje ya escrito.</p>
+  </form>
+</div></section>
+</main>
+<footer><div class="ancho">
+  <p class="pie-lema">Dinos un nombre.<br><em>Nosotros le damos forma.</em></p>
+  <div class="pie-cats"><div><strong>Celebraciones</strong><a href="../../personalizados/detalles-de-boda-personalizados/">Detalles de boda personalizados</a><a href="../../personalizados/detalles-de-comunion-personalizados/">Detalles de comunión personalizados</a><a href="../../personalizados/detalles-de-bautizo-y-nacimiento/">Detalles de bautizo y regalos de nacimiento</a></div><div><strong>Empresas y colegios</strong><a href="../../personalizados/regalos-de-empresa-personalizados/">Regalos de empresa personalizados</a><a href="../../personalizados/regalos-para-profesores-y-fin-de-curso/">Regalos para profesores y fin de curso</a></div><div><strong>Clubes y competiciones</strong><a href="../../personalizados/trofeos-personalizados/">Trofeos y premios personalizados</a><a href="../../personalizados/regalos-para-equipos-y-clubes/">Regalos para equipos y clubes deportivos</a></div><div><strong>Juego y colección</strong><a href="../../personalizados/soportes-para-mandos-y-auriculares/">Soportes para mandos y auriculares</a><a href="../../personalizados/expositores-para-colecciones/">Expositores para colecciones</a></div><div><strong>Regalos</strong><a href="../../personalizados/regalos-personalizados-con-nombre/">Regalos personalizados con nombre</a></div></div>
+  <div class="pie-fin">
+    <span>© 2026 SENVA Studios · Valladolid, España</span>
+    <nav aria-label="Legal"><a href="../../index.html">Colección SENVA Studios</a><a href="../../legal.html#aviso">Aviso legal</a><a href="../../legal.html#condiciones">Condiciones de venta</a><a href="../../legal.html#privacidad">Privacidad</a></nav>
+  </div>
+</div></footer>
+<script src="../../personalizados/app.js" defer></script>
+<script src="../../personalizados/disena.js" defer></script>
+</body>
+</html>

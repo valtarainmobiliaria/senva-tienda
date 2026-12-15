@@ -315,7 +315,8 @@ let T, P, C;  // C: colección que se enseña en esta página (los personalizado
 const eur = n => n.toLocaleString("es-ES", {style: "currency", currency: "EUR"});
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, hijos = []) => { const e = Object.assign(document.createElement(tag), props); hijos.forEach(h => e.append(h)); return e; };
-const wa = txt => window.open("https://wa.me/" + T.whatsapp + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
+const sinWa = () => !T.whatsapp || T.whatsapp === "34600000000";
+const wa = txt => sinWa() ? (location.href = "mailto:" + T.email + "?subject=" + encodeURIComponent("Consulta SENVA") + "&body=" + encodeURIComponent(txt)) : window.open("https://wa.me/" + T.whatsapp + "?text=" + encodeURIComponent(txt), "_blank", "noopener");
 const punto = (color, clase = "punto mini") => { const s = el("span", {className: clase, title: color}); s.style.setProperty("--c", T.colores[color] || "#ccc"); return s; };
 
 let cesta = [];
@@ -330,7 +331,7 @@ function cabecera() {
   $("e-titulo").textContent = T.estudioTitulo; $("e-texto").textContent = T.estudioTexto; $("enc-texto").textContent = T.encargosTexto;
   $("pie-marca").textContent = "© " + new Date().getFullYear() + " " + T.marca; $("pie-lugar").textContent = T.lugar; $("pie-promesa").textContent = T.promesa;
   $("correo").textContent = T.email; $("correo").href = "mailto:" + T.email;
-  $("dudas").href = "https://wa.me/" + T.whatsapp;
+  $("dudas").href = sinWa() ? "mailto:" + T.email : "https://wa.me/" + T.whatsapp;
   $("lineas-m").replaceChildren(...(T.lineas || []).map(l => el("div", {className: "linea-m"}, [el("span", {className: "etq", textContent: "SENVA"}), el("h3", {textContent: l.nombre}), el("p", {textContent: l.texto})])));
   const d = T.destacado && P.find(p => p.ref === T.destacado.ref);
   if (d) {

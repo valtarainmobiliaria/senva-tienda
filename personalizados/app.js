@@ -37,6 +37,7 @@
 
   // ---------- Titulares que entran palabra a palabra ----------
   document.querySelectorAll("h2").forEach(h => {
+    if (h.closest(".d-paso")) return;
     let n = 0;
     const partir = nodo => [...nodo.childNodes].forEach(c => {
       if (c.nodeType === 3) {
@@ -153,7 +154,7 @@
     ev.preventDefault();
     const d = new FormData(f), l = ["Hola, quiero un presupuesto de " + f.dataset.tema + ".", ""];
     [["nombre", "Nombre"], ["uds", "Unidades"], ["fecha", "Lo necesito para"], ["idea", "Qué necesito"]].forEach(([k, t]) => { if (d.get(k)) l.push(t + ": " + d.get(k)); });
-    window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent(l.join("\n")), "_blank", "noopener");
+    enviarPedido(l.join("\n"));
   }));
   document.querySelectorAll("form.comprar").forEach(f => f.addEventListener("submit", ev => {
     ev.preventDefault();
@@ -172,3 +173,20 @@ document.querySelectorAll("a[data-pide]").forEach(a => a.addEventListener("click
   const idea = document.querySelector("form.presu textarea");
   if (idea) idea.value = "Pieza: " + a.dataset.pide + "\nTexto: \nColores: \n";
 }));
+
+// Modelos de cada pieza: cambia la foto y el enlace al diseñador
+document.querySelectorAll(".prod .modelos").forEach(g => g.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+  const art = g.closest(".prod");
+  art.querySelector(".foto img").src = b.dataset.img;
+  g.querySelectorAll("button").forEach(o => o.setAttribute("aria-pressed", o === b));
+  const d = art.querySelector("[data-disena]");
+  if (d) d.href = d.href.replace(/m=[^&]*/, "m=" + b.dataset.m);
+})));
+
+// Mientras no haya número real de WhatsApp, los pedidos llegan por correo
+function enviarPedido(texto) {
+  const wa = (document.body.dataset.wa || "").replace(/\D/g, "");
+  if (!wa || /^34600000000$/.test(wa)) {
+    location.href = "mailto:senvastudios@gmail.com?subject=" + encodeURIComponent("Presupuesto SENVA Details") + "&body=" + encodeURIComponent(texto);
+  } else window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+}
