@@ -79,7 +79,7 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats):
 <div class="progreso" aria-hidden="true"></div><div class="foco" aria-hidden="true"></div><div class="grano" aria-hidden="true"></div>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="top" id="top"><div class="barra">
-  <a class="logo" href="{p}" aria-label="{e(S["nombre"])}, inicio"><img src="{raiz}img/logo-claro.png" alt="SENVA" width="900" height="277"><span>Personalizados</span></a>
+  <a class="logo" href="{p}" aria-label="{e(S["nombre"])}, inicio"><img src="{raiz}img/logo-claro.png" alt="SENVA" width="900" height="277"><span>Details</span></a>
   <nav aria-label="Principal"><a href="{p}#categorias">Qué hacemos</a><a href="{p}#como">Cómo pedir</a><a href="{raiz}index.html#cesta">Cesta</a><a class="pildora" href="#presupuesto">Presupuesto</a></nav>
 </div></header>
 <main id="contenido">
@@ -246,7 +246,7 @@ def main():
             tienda = ""
         otras = [o for o in cats if o["grupo"] == c["grupo"] and o is not c] + [o for o in cats if o["grupo"] != c["grupo"]]
         cuerpo = f"""{heroe(etiqueta=c["grupo"], h1=c["h1"], entrada=c["entrada"], ejemplos=c.get("ejemplos") or ["Álex", "Lucía", "Equipo 7", "Marta & Dani"],
-                  migas_html=f'<nav class="migas" aria-label="Estás en"><a href="../">Personalizados</a> › <span>{e(c["nombre"])}</span></nav>',
+                  migas_html=f'<nav class="migas" aria-label="Estás en"><a href="../">SENVA Details</a> › <span>{e(c["nombre"])}</span></nav>',
                   extra=' <a class="btn linea" href="#tienda">Comprar ahora</a>' if mios else "")}
 {cinta(cats, "../", c)}
 {tienda}
@@ -259,7 +259,7 @@ def main():
 {bloque_faq(c["faq"] + S["faq"][3:5])}
 {bloque_presupuesto(c["nombre"].lower(), T)}
 <section class="sec"><div class="ancho"><div class="cab rv"><span class="etq">También hacemos</span><h2>Sigue <em>mirando</em></h2></div><div class="rej-cat">{"".join(carta(o, cats.index(o), "../") for o in otras[:4])}</div></div></section>"""
-        datos = [migas([("Personalizados", "personalizados/"), (c["nombre"], ruta)], base), ld_faq(c["faq"] + S["faq"][3:5])]
+        datos = [migas([("SENVA Details", "personalizados/"), (c["nombre"], ruta)], base), ld_faq(c["faq"] + S["faq"][3:5])]
         datos += [ld_producto(p, T, base + "/" + ruta) for p in mios]
         escribir(os.path.join(c["slug"], "index.html"),
                  pagina(raiz="../../", ruta=ruta, titulo=c["titulo"], descripcion=c["descripcion"], cuerpo=cuerpo, datos=datos, **comunes))
