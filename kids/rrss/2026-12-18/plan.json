@@ -1,0 +1,18 @@
+{
+ "fecha": "2026-12-18",
+ "pieza": "SK-NAC",
+ "nombre": "Cuadro de nacimiento",
+ "precio": 39,
+ "ficha": "https://senvakids.com/cuadro-de-nacimiento/",
+ "historias": [
+  "https://senvakids.com/rrss/2026-12-18/h1.jpg",
+  "https://senvakids.com/rrss/2026-12-18/h2.jpg",
+  "https://senvakids.com/rrss/2026-12-18/h3.jpg",
+  "https://senvakids.com/rrss/2026-12-18/h4.jpg"
+ ],
+ "publicacion": {
+  "tipo": "reel",
+  "video_url": "https://senvakids.com/rrss/2026-12-18/reel.mp4",
+  "portada": "https://senvakids.com/rrss/2026-12-18/h1.jpg"
+ }
+}
