@@ -344,3 +344,8 @@ html{scroll-padding-top:140px}
 }
 /* nombre de la portada: tipografía fina, relieve suave (15-12) */
 .palabra{font-family:F3D,Georgia,serif;font-weight:400;letter-spacing:0;text-shadow:0 .015em 0 color-mix(in srgb,var(--tono) 70%,#000),0 .08em .3em rgba(90,65,40,.18)}
+
+/* Franja de marcas encima de la cabecera flotante (18-12-2026) */
+header.top{transition:top .3s}
+.mx~header.top:not(.baja){top:58px}
+@media(max-width:480px){.mx~header.top:not(.baja){top:51px}}

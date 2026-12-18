@@ -16,6 +16,10 @@ import datetime
 import html
 import json
 import os
+import sys as _sys
+_sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
+from marcas import franja as _franja
+FRANJA = _franja("details", "@R@img/")
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 TIENDA = os.path.dirname(AQUI)
@@ -77,6 +81,7 @@ def pagina(*, raiz, ruta, titulo, descripcion, cuerpo, datos, T, S, cats, actual
 {"".join(ld(d) for d in datos)}
 </head>
 <body data-raiz="{raiz}" data-wa="{T["whatsapp"]}">
+{FRANJA.replace("@R@", raiz)}
 <div class="progreso" aria-hidden="true"></div><div class="foco" aria-hidden="true"></div><div class="grano" aria-hidden="true"></div>
 <a class="salto" href="#contenido">Saltar al contenido</a>
 <header class="top" id="top"><div class="barra">

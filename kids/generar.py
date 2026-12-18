@@ -15,6 +15,10 @@ import json
 import os
 import pathlib
 from urllib.parse import quote
+import sys as _sys
+_sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent.parent))
+from marcas import franja as _franja
+FRANJA = _franja("kids", "@R@img/")
 
 AQUI = pathlib.Path(__file__).parent
 SALIDA = pathlib.Path(os.environ.get("KIDS_SALIDA", AQUI))
@@ -157,6 +161,7 @@ def pagina(raiz, titulo, desc, cuerpo, clase=""):
 <link rel="stylesheet" href="{raiz}estilo.css">
 </head>
 <body data-raiz="{raiz}" class="{clase}">
+{FRANJA.replace("@R@", raiz)}
 <a class="salto" href="#contenido">Ir al contenido</a>
 <header class="cabecera">
   <a class="logo" href="{u(raiz)}" aria-label="SENVA Kids, inicio">{LOGO}</a>
@@ -172,7 +177,7 @@ def pagina(raiz, titulo, desc, cuerpo, clase=""):
 </main>
 <footer class="pie">
   <a class="logo" href="{u(raiz)}" aria-label="SENVA Kids, inicio">{LOGO}</a>
-  <p>La línea infantil de SENVA Studios. Piezas impresas en 3D por encargo en Valladolid.</p>
+  <p>La línea infantil de SENVA Studios. Piezas impresas en 3D por encargo.</p>
   <p class="aviso">Artículos de decoración. No son juguetes: mantener fuera del alcance de bebés y niños pequeños.</p>
   <nav aria-label="Pie">
     <a href="{u(raiz)}#coleccion">Colección</a>
