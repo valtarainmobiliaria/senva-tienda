@@ -211,7 +211,7 @@ def portada():
     raiz = ""
     tarjetas = "".join(tarjeta(raiz, p) for p in PRODUCTOS)
     cinta = "".join(f"<span>{e(x)}</span><i>★</i>" for x in
-                    ["Con su nombre", "Tú eliges los colores", "Impreso en Valladolid", "Pago con tarjeta o Bizum",
+                    ["Con su nombre", "Tú eliges los colores", "Fabricado al pedirlo", "Pago con tarjeta o Bizum",
                      "Para regalar", "Decoración infantil"]) * 2
     temas = "".join(
         f'<button type="button" data-tema="{e(n)}"{ACTIVA if i == 0 else ""}>'
