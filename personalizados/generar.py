@@ -109,6 +109,27 @@ TONOS = [("Arcilla", "#B16A50", ""), ("Cobalto", "#3D63E0", ""), ("Mantequilla",
          ("Oliva", "#8E9670", ""), ("Vino", "#9A3D58", ""), ("Cal", "#F2EFE8", "")]
 
 
+# Promoción «Regalo con tu pedido» (aprobada por Javier el 19-12-2026). Se oculta sola el 01-02-2027.
+PROMO = {
+    "bodas": ("Con tu pedido de boda desde 150 €", "te regalamos la figura para la tarta", "La figura está valorada en 29 €."),
+    "comunion": ("Con tu pedido de comunión o bautizo desde 100 €", "te regalamos la figura con nombre para la tarta", "La figura está valorada en 19 €."),
+    "bautizo": ("Con tu pedido de comunión o bautizo desde 100 €", "te regalamos la figura con nombre para la tarta", "La figura está valorada en 19 €."),
+    "empresas": ("Con tu pedido para tu negocio desde 80 €", "te regalamos un expositor de reseñas con QR", "El expositor está valorado en 14 €."),
+}
+
+
+def promo(ruta):
+    if ruta not in PROMO:
+        return ""
+    a, b, c = PROMO[ruta]
+    return (f'<section class="promo" id="promo"><div class="ancho"><div class="promo-caja rv">'
+            f'<span class="etq">Hasta el 31 de enero</span>'
+            f'<p class="promo-tit">{e(a)}, <em>{e(b)}</em></p>'
+            f'<p class="promo-pie">{e(c)} Para pedidos confirmados hasta el 31-01-2027. Un regalo por pedido.</p>'
+            f'<a class="btn" href="#presupuesto">Pedir presupuesto <b>→</b></a></div></div>'
+            f'<script>if(new Date()>=new Date("2027-02-01T00:00:00+01:00"))document.getElementById("promo").remove()</script></section>')
+
+
 def heroe(*, etiqueta, h1, entrada, ejemplos, migas_html="", extra="", fuente="great-vibes"):
     tonos = "".join(f'<button type="button" data-c="{c}" style="--c:{c}" aria-label="{n}" aria-pressed="{str(i == 0).lower()}"></button>'
                     for i, (n, c, s2) in enumerate(TONOS))
@@ -303,6 +324,7 @@ def main():
                   migas_html=f'<nav class="migas" aria-label="Estás en"><span>SENVA Details</span> › <span>{e(c["nombre"])}</span></nav>',
                   fuente="great-vibes" if c["grupo"] == "Celebraciones" or c["ruta"] == "regalos" else "playfair-display",
                   extra=' <a class="btn linea" href="#tienda">Ver piezas y precios</a>' if mios else "")}
+{promo(c["ruta"])}
 {cinta(cats, "../", c)}
 {tienda}
 <section class="sec"><div class="ancho dos">
