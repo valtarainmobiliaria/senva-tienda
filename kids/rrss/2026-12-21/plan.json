@@ -1,0 +1,18 @@
+{
+ "fecha": "2026-12-21",
+ "pieza": "SK-EST",
+ "nombre": "Estrella con nombre",
+ "precio": 19,
+ "ficha": "https://senvakids.com/estrella-con-nombre/",
+ "historias": [
+  "https://senvakids.com/rrss/2026-12-21/h1.jpg",
+  "https://senvakids.com/rrss/2026-12-21/h2.jpg",
+  "https://senvakids.com/rrss/2026-12-21/h3.jpg",
+  "https://senvakids.com/rrss/2026-12-21/h4.jpg"
+ ],
+ "publicacion": {
+  "tipo": "reel",
+  "video_url": "https://senvakids.com/rrss/2026-12-21/reel.mp4",
+  "portada": "https://senvakids.com/rrss/2026-12-21/h1.jpg"
+ }
+}
