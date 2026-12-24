@@ -1,0 +1,22 @@
+{
+ "fecha": "2026-12-24",
+ "pieza": "SK-ANI",
+ "nombre": "Animalito de pared",
+ "precio": 15,
+ "ficha": "https://senvakids.com/animalitos-de-pared/",
+ "historias": [
+  "https://senvakids.com/rrss/2026-12-24/h1.jpg",
+  "https://senvakids.com/rrss/2026-12-24/h2.jpg",
+  "https://senvakids.com/rrss/2026-12-24/h3.jpg",
+  "https://senvakids.com/rrss/2026-12-24/h4.jpg"
+ ],
+ "publicacion": {
+  "tipo": "carrusel",
+  "image_urls": [
+   "https://senvakids.com/rrss/2026-12-24/c1.jpg",
+   "https://senvakids.com/rrss/2026-12-24/c2.jpg",
+   "https://senvakids.com/rrss/2026-12-24/c3.jpg",
+   "https://senvakids.com/rrss/2026-12-24/c4.jpg"
+  ]
+ }
+}
